@@ -579,7 +579,8 @@
     holdHeight(quoteEl);
   }
   function showQuotes(on) {
-    var dates = document.querySelector(".hero .dates");
+    // page CV : sous les dates de stage ; page Centres d'intérêt (pas de dates) : sous le sous-titre
+    var dates = document.querySelector(".hero .dates") || document.querySelector(".hero .subtitle") || document.querySelector(".hero h1");
     if (on && !quoteEl && dates) {
       quoteEl = document.createElement("blockquote");
       quoteEl.className = "pq";

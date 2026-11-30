@@ -181,18 +181,23 @@
   // =====================================================================
   var QUOTES = {
     lunesang: [
+      { a: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, fr: "Un cadavre… devrait rester bien sagement mort.", en: "A corpse… should be left well alone.", es: "Un cadáver… debería quedarse quieto." },
       { a: "Bloodborne", fr: "Craignez le sang ancien.", en: "Fear the Old Blood.", es: "Teme a la sangre antigua." },
       { a: { fr: "Eileen la Corneille", en: "Eileen the Crow", es: "Eileen la Cuerva" }, fr: "Un chasseur doit chasser.", en: "A hunter must hunt.", es: "Un cazador debe cazar." },
       { a: { fr: "Note d’un chasseur", en: "A hunter’s note", es: "Nota de un cazador" }, fr: "Cherche le sang pâle pour transcender la chasse.", en: "Seek paleblood to transcend the hunt.", es: "Busca la sangre pálida para trascender la caza." },
       { a: { fr: "La Poupée", en: "The Doll", es: "La Muñeca" }, fr: "Puisses-tu trouver ta valeur dans le monde éveillé.", en: "May you find your worth in the waking world.", es: "Que encuentres tu valía en el mundo de la vigilia." }
     ],
     gow3: [
+      { a: { fr: "Héraclite", en: "Heraclitus", es: "Heráclito" }, fr: "On ne se baigne jamais deux fois dans le même fleuve.", en: "No man ever steps in the same river twice.", es: "Nadie se baña dos veces en el mismo río." },
+      { a: { fr: "Socrate", en: "Socrates", es: "Sócrates" }, fr: "Je sais que je ne sais rien.", en: "I know that I know nothing.", es: "Solo sé que no sé nada." },
       { a: "Kratos", fr: "Zeus ! Ton fils est de retour ! J’apporte la destruction de l’Olympe !", en: "Zeus! Your son has returned! I bring the destruction of Olympus!", es: "¡Zeus! ¡Tu hijo ha vuelto! ¡Traigo la destrucción del Olimpo!" },
       { a: { fr: "Temple de Delphes", en: "Temple of Delphi", es: "Templo de Delfos" }, fr: "Connais-toi toi-même.", en: "Know thyself.", es: "Conócete a ti mismo." },
       { a: { fr: "Héraclite", en: "Heraclitus", es: "Heráclito" }, fr: "Le caractère d’un homme est son destin.", en: "A man’s character is his destiny.", es: "El carácter de un hombre es su destino." },
       { a: { fr: "Homère, l’Iliade", en: "Homer, the Iliad", es: "Homero, la Ilíada" }, fr: "Chante, déesse, la colère d’Achille…", en: "Sing, goddess, the anger of Achilles…", es: "Canta, oh diosa, la cólera de Aquiles…" }
     ],
     slime: [
+      { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "L’héroïne de Slime Rancher s’appelle Beatrix LeBeau.", en: "Slime Rancher’s heroine is called Beatrix LeBeau.", es: "La protagonista de Slime Rancher se llama Beatrix LeBeau." },
+      { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le jeu se passe sur la Far, Far Range, une planète très, très lointaine.", en: "The game takes place on the Far, Far Range, a very, very distant planet.", es: "El juego transcurre en la Far, Far Range, un planeta muy, muy lejano." },
       { a: { fr: "Conseil du ranch", en: "Ranch tip", es: "Consejo del rancho" }, fr: "Les slimes roses mangent de tout : légumes, fruits et viande.", en: "Pink slimes eat everything: veggies, fruit and meat.", es: "Los slimes rosas comen de todo: verduras, fruta y carne." },
       { a: { fr: "Conseil du ranch", en: "Ranch tip", es: "Consejo del rancho" }, fr: "Un slime bien nourri produit un plort, qu’on peut vendre au marché.", en: "A well-fed slime makes a plort, which you can sell at the market.", es: "Un slime bien alimentado produce un plort, que se puede vender en el mercado." },
       { a: { fr: "Conseil du ranch", en: "Ranch tip", es: "Consejo del rancho" }, fr: "Un slime qui mange le plort d’un autre slime devient un Largo !", en: "A slime that eats another slime’s plort becomes a Largo!", es: "¡Un slime que se come el plort de otro slime se convierte en un Largo!" },
@@ -200,30 +205,43 @@
     ]
   };
   QUOTES.bloodborne = [
+    { a: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, fr: "Des bêtes partout… Tu finiras comme elles, tôt ou tard.", en: "Beasts all over the shop… You’ll be one of them, sooner or later.", es: "Bestias por todas partes… Tú serás una de ellas, tarde o temprano." },
+    { a: "Micolash", fr: "Ah, Kos, ou certains disent Kosm… Entends-tu nos prières ?", en: "Ah, Kos, or some say Kosm… Do you hear our prayers?", es: "Ah, Kos, o algunos dicen Kosm… ¿Oyes nuestras plegarias?" },
     { a: { fr: "La Poupée", en: "The Doll", es: "La Muñeca" }, fr: "Bonjour, bon chasseur. Je suis une poupée, ici dans ce rêve pour veiller sur toi.", en: "Hello, good hunter. I am a Doll, here in this dream to look after you.", es: "Hola, buen cazador. Soy una muñeca, aquí en este sueño para cuidar de ti." },
     { a: { fr: "Maître Willem", en: "Master Willem", es: "Maestro Willem" }, fr: "Nous sommes nés du sang, faits hommes par le sang, défaits par le sang.", en: "We are born of the blood, made men by the blood, undone by the blood.", es: "Nacemos de la sangre, la sangre nos hace hombres, la sangre nos deshace." },
     { a: "Gehrman", fr: "Ce soir, Gehrman se joint à la chasse.", en: "Tonight, Gehrman joins the hunt.", es: "Esta noche, Gehrman se une a la caza." }
   ];
   QUOTES.astro = [
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro est apparu pour la première fois dans The Playroom, sur PS4, en 2013.", en: "Astro first appeared in The Playroom, on PS4, in 2013.", es: "Astro apareció por primera vez en The Playroom, en PS4, en 2013." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro Bot a été élu jeu de l’année aux Game Awards 2024.", en: "Astro Bot was named Game of the Year at The Game Awards 2024.", es: "Astro Bot fue elegido juego del año en The Game Awards 2024." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro est créé par Team Asobi, un studio PlayStation installé à Tokyo.", en: "Astro is made by Team Asobi, a PlayStation studio based in Tokyo.", es: "Astro está creado por Team Asobi, un estudio de PlayStation con sede en Tokio." },
     { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro’s Playroom se passe à l’intérieur d’une PlayStation 5.", en: "Astro’s Playroom takes place inside a PlayStation 5.", es: "Astro’s Playroom transcurre dentro de una PlayStation 5." },
     { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le jeu est installé sur chaque PS5 pour faire découvrir la manette DualSense.", en: "The game comes installed on every PS5 to show off the DualSense controller.", es: "El juego viene instalado en cada PS5 para descubrir el mando DualSense." },
     { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Les mondes portent le nom de pièces de la console : GPU Jungle, Cooling Springs, SSD Speedway, Memory Meadow.", en: "The worlds are named after parts of the console: GPU Jungle, Cooling Springs, SSD Speedway, Memory Meadow.", es: "Los mundos llevan el nombre de piezas de la consola: GPU Jungle, Cooling Springs, SSD Speedway, Memory Meadow." }
   ];
   QUOTES.ragnarok = [
+    { a: { fr: "Völuspá (poème nordique)", en: "Völuspá (Norse poem)", es: "Völuspá (poema nórdico)" }, fr: "Le soleil s’obscurcit, la terre sombre dans la mer, les étoiles brillantes tombent du ciel.", en: "The sun turns black, earth sinks into the sea, the bright stars fall from the sky.", es: "El sol se oscurece, la tierra se hunde en el mar, las estrellas brillantes caen del cielo." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "« Ragnarök » veut dire « le destin des dieux » en vieux norrois.", en: "“Ragnarök” means “the fate of the gods” in Old Norse.", es: "«Ragnarök» significa «el destino de los dioses» en nórdico antiguo." },
     { a: "Kratos", fr: "Ne sois pas désolé. Sois meilleur.", en: "Don’t be sorry. Be better.", es: "No lo sientas. Sé mejor." },
     { a: { fr: "Hávamál (poème nordique)", en: "Hávamál (Norse poem)", es: "Hávamál (poema nórdico)" }, fr: "Le bétail meurt, les parents meurent, et toi aussi tu mourras ; mais la renommée ne meurt jamais pour celui qui l’a bien gagnée.", en: "Cattle die, kinsmen die, you yourself will die; but fame never dies for the one who has earned it well.", es: "Muere el ganado, mueren los parientes, tú también morirás; pero la fama nunca muere para quien la ganó bien." },
     { a: { fr: "Mythologie nordique", en: "Norse mythology", es: "Mitología nórdica" }, fr: "Avant le Ragnarök vient le Fimbulvetr : trois hivers de suite, sans aucun été.", en: "Before Ragnarök comes Fimbulwinter: three winters in a row, with no summer.", es: "Antes del Ragnarök llega el Fimbulvetr: tres inviernos seguidos, sin ningún verano." }
   ];
   QUOTES.echecs = [
+    { a: "Siegbert Tarrasch", fr: "Quand tu ne sais pas quoi jouer, attends que ton adversaire ait une idée : elle sera sûrement mauvaise.", en: "When you don’t know what to do, wait for your opponent to get an idea: it’s sure to be wrong.", es: "Cuando no sepas qué jugar, espera a que tu rival tenga una idea: seguro que será mala." },
+    { a: "Marcel Duchamp", fr: "Tous les artistes ne sont pas des joueurs d’échecs, mais tous les joueurs d’échecs sont des artistes.", en: "While all artists are not chess players, all chess players are artists.", es: "No todos los artistas son ajedrecistas, pero todos los ajedrecistas son artistas." },
     { a: "Savielly Tartakower", fr: "La partie est gagnée par celui qui fait l’avant-dernière erreur.", en: "The winner of the game is the player who makes the next-to-last mistake.", es: "La partida la gana quien comete el penúltimo error." },
     { a: "José Raúl Capablanca", fr: "Pour progresser, il faut d’abord étudier les finales.", en: "To improve your game, you must study the endgame before everything else.", es: "Para mejorar, hay que estudiar los finales antes que nada." },
     { a: "Bobby Fischer", fr: "Les échecs, c’est la vie.", en: "Chess is life.", es: "El ajedrez es la vida." }
   ];
   QUOTES.halloween = [
+    { a: "H. P. Lovecraft", fr: "L’émotion la plus ancienne et la plus forte de l’humanité, c’est la peur.", en: "The oldest and strongest emotion of mankind is fear.", es: "La emoción más antigua y más fuerte de la humanidad es el miedo." },
+    { a: { fr: "Edgar Allan Poe, Le Corbeau", en: "Edgar Allan Poe, The Raven", es: "Edgar Allan Poe, El cuervo" }, fr: "Les ténèbres, là, et rien de plus.", en: "Darkness there and nothing more.", es: "Oscuridad allí, y nada más." },
     { a: "Edgar Allan Poe", fr: "Tout ce que nous voyons ou paraissons n’est qu’un rêve dans un rêve.", en: "All that we see or seem is but a dream within a dream.", es: "Todo lo que vemos o parecemos no es más que un sueño dentro de un sueño." },
     { a: { fr: "Mary Shelley, Frankenstein", en: "Mary Shelley, Frankenstein", es: "Mary Shelley, Frankenstein" }, fr: "Prends garde, car je suis sans peur, et donc puissant.", en: "Beware; for I am fearless, and therefore powerful.", es: "Ten cuidado, porque no tengo miedo, y por eso soy poderoso." }
   ];
   QUOTES.noel = [
+    { a: "Dr. Seuss", fr: "Et si Noël ne venait pas d’un magasin ?", en: "Maybe Christmas doesn’t come from a store.", es: "¿Y si la Navidad no viniera de una tienda?" },
+    { a: { fr: "Charles Dickens, Un chant de Noël", en: "Charles Dickens, A Christmas Carol", es: "Charles Dickens, Cuento de Navidad" }, fr: "Que Dieu nous bénisse, tous autant que nous sommes !", en: "God bless us, every one!", es: "¡Que Dios nos bendiga a todos!" },
     { a: { fr: "Charles Dickens, Un chant de Noël", en: "Charles Dickens, A Christmas Carol", es: "Charles Dickens, Cuento de Navidad" }, fr: "J’honorerai Noël dans mon cœur, et j’essaierai de le garder toute l’année.", en: "I will honour Christmas in my heart, and try to keep it all the year.", es: "Honraré la Navidad en mi corazón y trataré de conservarla todo el año." },
     { a: "Clement Clarke Moore", fr: "Joyeux Noël à tous, et à tous une bonne nuit !", en: "Happy Christmas to all, and to all a good night!", es: "¡Feliz Navidad a todos, y a todos buenas noches!" }
   ];
@@ -245,7 +263,7 @@
     holdHeight(quoteEl);
   }
   function showQuotes(on) {
-    var dates = document.querySelector(".hero .dates") || document.querySelector(".hero h1");
+    var dates = document.querySelector(".hero .dates") || document.querySelector(".hero .subtitle") || document.querySelector(".hero h1");
     if (on && dates) {
       if (!quoteEl) { quoteEl = el("blockquote", "pq fx-quote"); dates.parentNode.insertBefore(quoteEl, dates.nextSibling); }
       quoteI = Math.floor(Math.random() * QUOTES[theme()].length);
