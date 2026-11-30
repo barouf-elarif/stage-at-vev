@@ -69,7 +69,18 @@
     }
   });
 
-  // Changement de langue : réécrire le puzzle
-  new MutationObserver(draw).observe(html, { attributes: true, attributeFilter: ["lang"] });
-  draw();
+  // Le puzzle est caché au départ : un bouton l'affiche (ou le cache)
+  var BTN = { show: { fr: "♞ Jouer à un puzzle d’échecs", en: "♞ Play a chess puzzle", es: "♞ Jugar a un puzzle de ajedrez" },
+              hide: { fr: "✕ Masquer le puzzle", en: "✕ Hide the puzzle", es: "✕ Ocultar el puzzle" } };
+  var toggle = document.createElement("button");
+  toggle.type = "button"; toggle.className = "ep-toggle";
+  toggle.setAttribute("aria-controls", "ep-puzzle");
+  box.parentNode.insertBefore(toggle, box);
+  function paintToggle() { toggle.textContent = L(box.hidden ? BTN.show : BTN.hide); toggle.setAttribute("aria-expanded", box.hidden ? "false" : "true"); }
+  toggle.addEventListener("click", function () { box.hidden = !box.hidden; paintToggle(); });
+  box.hidden = true;
+
+  // Changement de langue : réécrire le puzzle et le bouton
+  new MutationObserver(function () { draw(); paintToggle(); }).observe(html, { attributes: true, attributeFilter: ["lang"] });
+  draw(); paintToggle();
 })();

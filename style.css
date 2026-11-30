@@ -2828,3 +2828,27 @@ html[data-theme="astrobot"] .card:hover { transform: translateY(-3px); box-shado
 .ep-msg.ko { color: #c0392b; }
 .ep-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
 .ep-next { font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; padding: 5px 10px; border-radius: 8px; background: var(--accent); color: #fff; border: 0; }
+
+/* Genres cliquables (Wikipédia) */
+a.genre { text-decoration: none; cursor: pointer; transition: background .15s, transform .1s; }
+a.genre:hover { background: var(--chip-hover); transform: translateY(-1px); text-decoration: underline; }
+.ep-puzzle[hidden] { display: none; }
+.ep-toggle { margin-top: 14px; padding: 8px 14px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; border-radius: 10px;
+  background: var(--card); color: var(--accent); border: 2px solid var(--accent); transition: background .15s, transform .1s; }
+.ep-toggle:hover { background: var(--chip-bg); transform: translateY(-1px); }
+.ep-toggle[aria-expanded="true"] { background: var(--accent); color: #fff; }
+
+/* Astro Bot : contours bleus */
+html[data-theme="astrobot"] .card { border: 2px solid #1f6bff; box-shadow: 0 6px 0 #c9d8f5; }
+html[data-theme="astrobot"] .card:hover { box-shadow: 0 9px 0 #c9d8f5; }
+html[data-theme="astrobot"] .skills li, html[data-theme="astrobot"] .top3 li { border: 1.5px solid #1f6bff; }
+html[data-theme="astrobot"] .skills li { border-left-width: 5px; }
+html[data-theme="astrobot"] .top3:not(.top-rest) > li { border-left-width: 5px; }
+html[data-theme="astrobot"] .genre, html[data-theme="astrobot"] .chips li { border-color: #1f6bff; }
+html[data-theme="astrobot"] .interest-why, html[data-theme="astrobot"] .ep-puzzle,
+html[data-theme="astrobot"] .sim-settings, html[data-theme="astrobot"] .sim-live, html[data-theme="astrobot"] .sim-compare,
+html[data-theme="astrobot"] .sim-scene, html[data-theme="astrobot"] .cmp-card, html[data-theme="astrobot"] .cmp-month-grid > div,
+html[data-theme="astrobot"] .carousel-track, html[data-theme="astrobot"] .photo img { border: 1.5px solid #1f6bff; }
+html[data-theme="astrobot"] .interest-why { border-left-width: 5px; }
+html[data-theme="astrobot"] .nav { box-shadow: 0 2px 0 #7fd0ff; }
+html[data-theme="astrobot"] .ab-fly svg [stroke="#c9d8f5"], html[data-theme="astrobot"] .ab-peek svg [stroke="#c9d8f5"] { stroke: #1f6bff; stroke-width: 2.2; }
