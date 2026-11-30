@@ -2893,3 +2893,17 @@ html[data-theme="lunesang"] .hero > .container { position: relative; z-index: 2;
 .secret-btn { width: 100%; height: 68px; box-sizing: border-box; }
 .secret-name { line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 html[data-theme="lunesang"] .card { background: rgba(23,15,18,.82); }
+
+/* Essence dans le comparatif */
+.cmp-bar-essence { background: #e67e22; }
+.cmp-month-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.cmp-table th small { color: var(--muted); font-weight: 600; }
+
+/* Palesang : le Monstre clérical retourné, à gauche */
+.ls-beast img, .ls-beast-bg img { transform: scaleX(-1); }
+.ls-beast { right: auto; left: 4%; }
+.ls-beast-bg { right: auto; left: -6vw; }
+@media (max-width: 700px) { .ls-beast { right: auto; left: -10%; } }
+/* à gauche, la bête passe derrière le texte : un peu plus transparente pour qu'il reste lisible */
+.ls-beast { opacity: .65; }
+@keyframes ls-beast { 50% { transform: translateY(-6px) scale(1.01); opacity: .75; } }

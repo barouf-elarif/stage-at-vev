@@ -599,17 +599,20 @@
         <details class="cmp-opts">
           <summary>⚙️ <span data-lang="fr">Prix et consommation (carburant, électricité à la maison)</span><span data-lang="en">Prices and consumption (fuel, home electricity)</span><span data-lang="es">Precios y consumo (combustible, electricidad en casa)</span></summary>
           <div class="set-grid cmp-settings">
-          <label class="set-field">⛽ <span data-lang="fr">Carburant</span><span data-lang="en">Fuel</span><span data-lang="es">Combustible</span><select autocomplete="off" class="set-fuel"><option value="diesel">Diesel</option><option value="essence">Essence</option></select></label>
-          <label class="set-field">💶 <span data-lang="fr">Prix du carburant (€/L)</span><span data-lang="en">Fuel price (€/L)</span><span data-lang="es">Precio del combustible (€/L)</span><input autocomplete="off" type="number" class="set-fuelprice" min="0.5" max="4" step="0.01"></label>
-          <label class="set-field">📉 <span data-lang="fr">Consommation (L/100 km)</span><span data-lang="en">Consumption (L/100 km)</span><span data-lang="es">Consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-fuelconso" min="2" max="20" step="0.1"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Diesel : prix (€/L)</span><span data-lang="en">Diesel: price (€/L)</span><span data-lang="es">Diésel: precio (€/L)</span><input autocomplete="off" type="number" class="set-dprice" min="0.5" max="4" step="0.01"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Diesel : conso (L/100 km)</span><span data-lang="en">Diesel: consumption (L/100 km)</span><span data-lang="es">Diésel: consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-dconso" min="2" max="20" step="0.1"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Essence : prix (€/L)</span><span data-lang="en">Petrol: price (€/L)</span><span data-lang="es">Gasolina: precio (€/L)</span><input autocomplete="off" type="number" class="set-eprice" min="0.5" max="4" step="0.01"></label>
+          <label class="set-field">⛽ <span data-lang="fr">Essence : conso (L/100 km)</span><span data-lang="en">Petrol: consumption (L/100 km)</span><span data-lang="es">Gasolina: consumo (L/100 km)</span><input autocomplete="off" type="number" class="set-econso" min="2" max="20" step="0.1"></label>
           <label class="set-field">🏠 <span data-lang="fr">Électricité à la maison (€/kWh)</span><span data-lang="en">Home electricity (€/kWh)</span><span data-lang="es">Electricidad en casa (€/kWh)</span><input autocomplete="off" type="number" class="set-home" min="0" max="1" step="0.01"></label>
         </div>
         </details>
         <div class="cmp-panel" data-panel="charge">
           <p class="cmp-km-line"><span data-lang="fr">Autonomie récupérée :</span><span data-lang="en">Range gained:</span><span data-lang="es">Autonomía recuperada:</span> <strong class="cmp-km">0 km</strong></p>
           <div class="cmp-rows">
-          <span class="cmp-name">⛽ <span class="cmp-fuel-name"></span></span>
+          <span class="cmp-name">⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span>
           <span class="cmp-track"><span class="cmp-bar cmp-bar-diesel"></span></span><strong class="cmp-diesel">0,00 €</strong>
+          <span class="cmp-name">⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span>
+          <span class="cmp-track"><span class="cmp-bar cmp-bar-essence"></span></span><strong class="cmp-essence">0,00 €</strong>
           <span class="cmp-name">⚡ <span data-lang="fr">Électrique, à la borne</span><span data-lang="en">Electric, at the charger</span><span data-lang="es">Eléctrico, en el cargador</span></span>
           <span class="cmp-track"><span class="cmp-bar cmp-bar-elec"></span></span><strong class="cmp-elec">0,00 €</strong>
           <span class="cmp-name">🏠 <span data-lang="fr">Électrique, à la maison</span><span data-lang="en">Electric, at home</span><span data-lang="es">Eléctrico, en casa</span></span>
@@ -631,16 +634,19 @@
               <input autocomplete="off" type="range" class="set-km" min="100" max="4000" step="100" value="1000"></label>
           </p>
           <div class="cmp-month-grid">
-            <div><span>⛽ <span class="cmp-fuel-name"></span></span><strong class="m-diesel">—</strong></div>
+            <div><span>⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span><strong class="m-diesel">—</strong></div><div><span>⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span><strong class="m-essence">—</strong></div>
             <div><span>⚡ <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></span><strong class="m-elec">—</strong></div>
             <div><span>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></span><strong class="m-home">—</strong></div>
           </div>
           <table class="cmp-table">
             <thead><tr><th></th><th><span data-lang="fr">par mois</span><span data-lang="en">per month</span><span data-lang="es">al mes</span></th><th><span data-lang="fr">par an</span><span data-lang="en">per year</span><span data-lang="es">al año</span></th><th><span data-lang="fr">en 5 ans</span><span data-lang="en">in 5 years</span><span data-lang="es">en 5 años</span></th></tr></thead>
             <tbody>
-              <tr><th>💰 <span data-lang="fr">Économie à la borne</span><span data-lang="en">Savings at the charger</span><span data-lang="es">Ahorro en el cargador</span></th><td class="s-b1"></td><td class="s-b12"></td><td class="s-b60"></td></tr>
-              <tr><th>🏠 <span data-lang="fr">Économie à la maison</span><span data-lang="en">Savings at home</span><span data-lang="es">Ahorro en casa</span></th><td class="s-h1"></td><td class="s-h12"></td><td class="s-h60"></td></tr>
-              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span></th><td class="s-c1"></td><td class="s-c12"></td><td class="s-c60"></td></tr>
+              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-b1"></td><td class="s-b12"></td><td class="s-b60"></td></tr>
+              <tr><th>💰 <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-be1"></td><td class="s-be12"></td><td class="s-be60"></td></tr>
+              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-h1"></td><td class="s-h12"></td><td class="s-h60"></td></tr>
+              <tr><th>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-he1"></td><td class="s-he12"></td><td class="s-he60"></td></tr>
+              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span> <small><span data-lang="fr">vs diesel</span><span data-lang="en">vs diesel</span><span data-lang="es">vs diésel</span></small></th><td class="s-c1"></td><td class="s-c12"></td><td class="s-c60"></td></tr>
+              <tr><th>🌱 <span data-lang="fr">CO₂ évité</span><span data-lang="en">CO₂ avoided</span><span data-lang="es">CO₂ evitado</span> <small><span data-lang="fr">vs essence</span><span data-lang="en">vs petrol</span><span data-lang="es">vs gasolina</span></small></th><td class="s-ce1"></td><td class="s-ce12"></td><td class="s-ce60"></td></tr>
             </tbody>
           </table>
         </div>
@@ -660,7 +666,7 @@
             <label class="sim-speed set-trip-custom" hidden><input autocomplete="off" type="number" class="set-tripkm" min="1" max="5000" step="1" value="100"> km</label>
           </p>
           <div class="cmp-month-grid">
-            <div><span>⛽ <span class="cmp-fuel-name"></span></span><strong class="t-fuel">—</strong></div>
+            <div><span>⛽ <span data-lang="fr">Diesel</span><span data-lang="en">Diesel</span><span data-lang="es">Diésel</span></span><strong class="t-diesel">—</strong></div><div><span>⛽ <span data-lang="fr">Essence</span><span data-lang="en">Petrol</span><span data-lang="es">Gasolina</span></span><strong class="t-essence">—</strong></div>
             <div><span>⚡ <span data-lang="fr">À la borne</span><span data-lang="en">At the charger</span><span data-lang="es">En el cargador</span></span><strong class="t-elec">—</strong></div>
             <div><span>🏠 <span data-lang="fr">À la maison</span><span data-lang="en">At home</span><span data-lang="es">En casa</span></span><strong class="t-home">—</strong></div>
           </div>
