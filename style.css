@@ -2863,3 +2863,13 @@ html[data-theme="astrobot"] .ab-fly svg [stroke="#c9d8f5"], html[data-theme="ast
 
 /* Astro Bot dans la liste des thèmes secrets : contour bleu, comme les autres thèmes spéciaux */
 .secret-btn[data-secret="astrobot"] { border-color: #1f6bff; background: linear-gradient(135deg, #f3f7ff, #e3edff); }
+
+/* ===== Thèmes secrets bien alignés : les thèmes de base sur une ligne, leurs thèmes cachés sur la ligne d'en dessous ===== */
+@supports (grid-template-rows: subgrid) {
+  .secret-grid { grid-template-rows: auto auto; row-gap: 12px; }
+  .secret-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; align-content: start; }
+  .secret-col > .secret-item { align-self: start; }
+}
+/* Les deux boutons du bas, centrés l'un sous l'autre */
+.secret-reset { display: block; margin: 18px auto 0; }
+.reset-all { margin-top: 8px; }
