@@ -2874,20 +2874,6 @@ html[data-theme="astrobot"] .ab-fly svg [stroke="#c9d8f5"], html[data-theme="ast
 .secret-reset { display: block; margin: 18px auto 0; }
 .reset-all { margin-top: 8px; }
 
-/* ===== Palesang : le Monstre clérical en arrière-plan =====
-   L'image est claire sur fond blanc : inversée puis mélangée en « screen », le blanc disparaît
-   et la bête devient une silhouette pâle et rouge, qui se fond dans la ville gothique par le bas. */
-.ls-beast, .ls-beast-bg { pointer-events: none; mix-blend-mode: screen;
-  filter: invert(1) sepia(1) saturate(7) hue-rotate(-50deg) brightness(.6) contrast(1.4);
-  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 40%); mask-image: linear-gradient(to top, transparent 0, #000 40%); }
-.ls-beast img, .ls-beast-bg img { display: block; height: 100%; width: auto; }
-.ls-beast { position: absolute; right: 12%; bottom: 0; height: 96%; z-index: 0; opacity: .9; animation: ls-beast 9s ease-in-out infinite; }
-@keyframes ls-beast { 50% { transform: translateY(-6px) scale(1.01); opacity: 1; } }
-html[data-theme="lunesang"] .hero > .container { position: relative; z-index: 2; }
-.ls-beast-bg { position: fixed; right: -6vw; bottom: 0; height: 90vh; z-index: -1; opacity: .4; }
-@media (max-width: 700px) { .ls-beast { height: 70%; right: -10%; opacity: .7; } .ls-beast-bg { height: 60vh; opacity: .3; } }
-@media (prefers-reduced-motion: reduce) { .ls-beast { animation: none; } }
-@media print { .ls-beast, .ls-beast-bg { display: none !important; } }
 
 /* Boutons des thèmes secrets tous de la même taille (les noms longs passent sur deux lignes sans grandir le bouton) */
 .secret-btn { width: 100%; height: 68px; box-sizing: border-box; }
@@ -2899,20 +2885,18 @@ html[data-theme="lunesang"] .card { background: rgba(23,15,18,.82); }
 .cmp-month-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 .cmp-table th small { color: var(--muted); font-weight: 600; }
 
-/* Palesang : le Monstre clérical retourné, à gauche */
-.ls-beast img, .ls-beast-bg img { transform: scaleX(-1); }
-.ls-beast { right: auto; left: 4%; }
-.ls-beast-bg { right: auto; left: -6vw; }
-@media (max-width: 700px) { .ls-beast { right: auto; left: -10%; } }
-/* à gauche, la bête passe derrière le texte : un peu plus transparente pour qu'il reste lisible */
-.ls-beast { opacity: .65; }
-@keyframes ls-beast { 50% { transform: translateY(-6px) scale(1.01); opacity: .75; } }
 
-/* Le Monstre clérical : dans le thème Bloodborne, en gris pâle (plus en rouge), et plus petit */
-.ls-beast, .ls-beast-bg { filter: invert(1) grayscale(1) brightness(.75) contrast(1.25); }
-.ls-beast { height: 62%; left: 4%; opacity: .5; }
-@keyframes ls-beast { 50% { transform: translateY(-5px) scale(1.01); opacity: .6; } }
-.ls-beast-bg { height: 55vh; opacity: .14; }
+
+/* ===== Bloodborne : le Monstre clérical surgit derrière les toits, sous la lune ===== */
+html[data-theme="bloodborne"] .hero { overflow: hidden; }
+.bb-beast { position: absolute; right: 9%; bottom: -2%; height: 80%; z-index: 0; pointer-events: none;
+  filter: brightness(.82) contrast(1.12) drop-shadow(0 0 14px rgba(200,215,230,.35)); animation: bb-breathe 6s ease-in-out infinite; transform-origin: 60% 100%; }
+.bb-beast img { display: block; height: 100%; width: auto; }
+@keyframes bb-breathe { 50% { transform: scale(1.015) translateY(-3px); } }
+.bb-city { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; pointer-events: none; }
+.bb-city svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 700px) { .bb-beast { right: -8%; height: 62%; opacity: .85; } .bb-city { height: 22%; } }
+@media (prefers-reduced-motion: reduce) { .bb-beast { animation: none; } }
+@media print { .bb-beast, .bb-city { display: none !important; } }
 html[data-theme="bloodborne"] .hero { position: relative; }
-html[data-theme="bloodborne"] .hero > .container { position: relative; z-index: 2; }
-@media (max-width: 700px) { .ls-beast { height: 45%; opacity: .4; } .ls-beast-bg { height: 40vh; opacity: .1; } }
+html[data-theme="bloodborne"] .hero > .container { position: relative; z-index: 3; }

@@ -399,21 +399,26 @@
     }
   }
 
-  // Bloodborne : le Monstre clérical en arrière-plan (image fournie, en gris pâle et transparente)
+  // Bloodborne : le Monstre clérical (image fournie, détourée) surgit derrière les toits de la ville, sous la lune
+  var CITY = '<svg viewBox="0 30 1200 140" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a0d12" d="M0 170 V120 L30 120 L30 95 L45 70 L60 95 L60 112 L95 112 L95 82 L110 82 L110 60 L118 30 L126 60 L126 82 L140 82 L140 118 ' +
+    'L190 118 L190 100 L215 76 L240 100 L240 124 L300 124 L300 90 L318 90 L318 52 L328 18 L338 52 L338 90 L356 90 L356 122 L420 122 L420 104 L445 84 L470 104 L470 128 ' +
+    'L530 128 L530 96 L548 96 L548 66 L558 40 L568 66 L568 96 L586 96 L586 118 L640 118 L640 100 L700 100 L700 88 L716 64 L732 88 L732 116 ' +
+    'L770 116 L770 78 L786 78 L786 44 L796 8 L806 44 L806 78 L822 78 L822 110 L870 110 L870 92 L900 66 L930 92 L930 120 ' +
+    'L985 120 L985 84 L1000 84 L1000 56 L1010 28 L1020 56 L1020 84 L1036 84 L1036 116 L1090 116 L1090 98 L1112 78 L1134 98 L1134 122 L1200 122 V170Z"/>' +
+    '<g fill="#e0a040" opacity=".75"><rect x="117" y="70" width="3" height="6"/><rect x="326" y="62" width="3" height="7"/><rect x="794" y="56" width="3" height="7"/><rect x="1008" y="66" width="3" height="6"/><rect x="556" y="76" width="3" height="6"/></g></svg>';
   var beastEls = [];
   function showBeast(on) {
     beastEls.forEach(function (e) { e.remove(); });
     beastEls = [];
     if (!on) return;
     var hero = document.querySelector(".hero");
-    if (hero) {
-      var h = el("div", "ls-beast", '<img src="images/monstre-clerical.webp" alt="">');
-      h.setAttribute("aria-hidden", "true");
-      hero.insertBefore(h, hero.firstChild); beastEls.push(h);
-    }
-    var bg = el("div", "ls-beast-bg", '<img src="images/monstre-clerical.webp" alt="">');
-    bg.setAttribute("aria-hidden", "true");
-    document.body.appendChild(bg); beastEls.push(bg);
+    if (!hero) return;
+    var b = el("div", "bb-beast", '<img src="images/monstre-clerical-detoure.webp" alt="">');
+    b.setAttribute("aria-hidden", "true");
+    var c = el("div", "bb-city", CITY);
+    hero.insertBefore(c, hero.firstChild);
+    hero.insertBefore(b, hero.firstChild);
+    beastEls.push(b, c);
   }
 
   // Petit message au-dessus du compteur
