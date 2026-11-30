@@ -997,7 +997,10 @@
     score: { fr: "Bots sauvés", en: "Bots rescued", es: "Bots rescatados" },
     best: { fr: "Record", en: "Best", es: "Récord" },
     record: { fr: " Nouveau record !", en: " New record!", es: " ¡Nuevo récord!" },
-    alien: { fr: "Aïe, un alien ! −2 s", en: "Ouch, an alien! −2 s", es: "¡Ay, un alienígena! −2 s" }
+    alien: { fr: "Aïe, un alien ! −2 s", en: "Ouch, an alien! −2 s", es: "¡Ay, un alienígena! −2 s" },
+    gold: { fr: "✨ Bot doré ! +5", en: "✨ Golden bot! +5", es: "✨ ¡Bot dorado! +5" },
+    combo: { fr: "🔥 Combo ×2 !", en: "🔥 Combo ×2!", es: "🔥 ¡Combo ×2!" },
+    tip: { fr: "Astuce : 5 bots d’affilée sans toucher d’alien = combo ×2. Les bots dorés valent 5.", en: "Tip: 5 bots in a row without hitting an alien = combo ×2. Golden bots are worth 5.", es: "Consejo: 5 bots seguidos sin tocar un alienígena = combo ×2. Los bots dorados valen 5." }
   };
   function rsEnd(n) {
     var s = n > 1 ? "s" : "";
@@ -1011,7 +1014,7 @@
     panel.className = "fx-panel fx-ui fx-rescue";
     panel.innerHTML = closeBtn() +
       '<p class="fx-title">🚀 ' + L(RS.title) + "</p>" +
-      '<p class="fx-help">' + L(RS.help) + "</p>" +
+      '<p class="fx-help">' + L(RS.help) + "<br>" + L(RS.tip) + "</p>" +
       '<div class="rs-time"><span></span></div><div class="rs-grid">' + holes + "</div>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
       '<div class="fx-foot"><span class="rs-score">' + L(RS.score) + " : 0</span><span class=\"rs-best\">" + L(RS.best) + " : " + best + "</span></div>" +
@@ -1022,7 +1025,7 @@
     gameStop = function () { if (rescue) cancelAnimationFrame(rescue.raf); rescue = null; };
   }
   function rescueStart() {
-    rescue.on = true; rescue.score = 0; rescue.total = 20 + (owned("jetpack") ? 5 : 0); rescue.left = rescue.total; rescue.last = 0; rescue.spawnT = 0;
+    rescue.on = true; rescue.score = 0; rescue.combo = 0; rescue.total = 20 + (owned("jetpack") ? 5 : 0); rescue.left = rescue.total; rescue.last = 0; rescue.spawnT = 0;
     panel.querySelector(".fx-msg").textContent = "";
     panel.querySelector(".rs-score").textContent = L(RS.score) + " : 0";
     panel.querySelectorAll(".rs-hole").forEach(function (h) { h.dataset.kind = ""; h.classList.remove("up"); });
@@ -1044,9 +1047,10 @@
       if (free.length) {
         // les bots restent moins longtemps quand le temps passe (plus longtemps avec le radar)
         var stay = (owned("radar") ? 1.6 : 1.1) * (.6 + .4 * rescue.left / rescue.total);
-        var h = pick(free), alien = Math.random() < .15;
-        h.dataset.kind = alien ? "alien" : "bot";
-        h.querySelector(".rs-pop").textContent = alien ? "👾" : "🤖";
+        var h = pick(free), roll = Math.random(), kind = roll < .15 ? "alien" : roll < .21 ? "gold" : "bot";
+        h.dataset.kind = kind;
+        h.classList.toggle("gold", kind === "gold");
+        h.querySelector(".rs-pop").textContent = kind === "alien" ? "👾" : "🤖";
         h.dataset.until = now + stay;
         h.classList.add("up");
       }
@@ -1059,17 +1063,20 @@
     var msg = panel.querySelector(".fx-msg");
     h.classList.remove("up");
     if (h.dataset.kind === "alien") {
-      rescue.left = Math.max(0, rescue.left - 2); snd("miss"); shake();
+      rescue.left = Math.max(0, rescue.left - 2); rescue.combo = 0; snd("miss"); shake();
       msg.textContent = L(RS.alien); msg.className = "fx-msg bad";
     } else {
-      var n = owned("gant") ? 2 : 1, r = h.getBoundingClientRect();
-      rescue.score += n; snd("hit");
+      var gold = h.dataset.kind === "gold", r = h.getBoundingClientRect();
+      rescue.combo++;
+      var n = (gold ? 5 : 1) * (owned("gant") ? 2 : 1) * (rescue.combo >= 5 ? 2 : 1);
+      rescue.score += n; snd(gold ? "win" : "hit");
+      if (gold) { msg.textContent = L(RS.gold); msg.className = "fx-msg good"; }
+      else if (rescue.combo === 5) { msg.textContent = L(RS.combo); msg.className = "fx-msg good"; }
       burst(r.left + r.width / 2, r.top + r.height / 2, 16, 3);
       flyTo(r.left + r.width / 2, r.top + r.height / 2, "bot", function () { addPoints(n); });
-      panel.querySelector(".rs-score").textContent = L(RS.score) + " : " + rescue.score;
-      msg.textContent = "";
+      panel.querySelector(".rs-score").textContent = L(RS.score) + " : " + rescue.score + (rescue.combo >= 5 ? " 🔥" : "");
     }
-    h.dataset.kind = "";
+    h.dataset.kind = ""; h.classList.remove("gold");
   }
   function rescueEnd() {
     rescue.on = false;
@@ -1078,12 +1085,106 @@
     if (rec) save("fx-bots-best", rescue.score);
     snd("win");
     var msg = panel.querySelector(".fx-msg");
-    msg.innerHTML = '<span class="fx-big win">' + rsEnd(rescue.score) + "</span>" + (rec ? L(RS.record) : "");
+    var stars = rescue.score >= 25 ? 3 : rescue.score >= 12 ? 2 : 1;
+    msg.innerHTML = '<span class="rs-stars">' + pips(stars, 3, "⭐", '<span class="off">⭐</span>') + '</span><span class="fx-big win">' + rsEnd(rescue.score) + "</span>" + (rec ? L(RS.record) : "");
     msg.className = "fx-msg good";
     panel.querySelector(".rs-best").textContent = L(RS.best) + " : " + Math.max(best, rescue.score);
     var b = panel.querySelector(".fx-next");
     b.textContent = L(RS.again); b.hidden = false;
     b.onclick = function () { this.hidden = true; rescueStart(); };
+  }
+
+  // =====================================================================
+  // Astro Bot : l'en-tête vivant (robot qui vole, étoiles filantes) et les bots cachés dans le site
+  // Le robot est un dessin original (antenne, visière avec un sourire, joues orange)
+  // =====================================================================
+  var ROBOT = '<svg viewBox="0 0 60 78" aria-hidden="true">' +
+    '<line x1="30" y1="10" x2="30" y2="3" stroke="#c9d8f5" stroke-width="2.5" stroke-linecap="round"/><circle class="ab-tip" cx="30" cy="3" r="3.2" fill="#ffb347"/>' +
+    '<rect x="11" y="10" width="38" height="30" rx="11" fill="#f4f7ff" stroke="#c9d8f5" stroke-width="1.5"/>' +
+    '<rect x="16" y="16" width="28" height="16" rx="7" fill="#0f1a3d"/>' +
+    '<circle cx="24" cy="23" r="2.6" fill="#7fd0ff"/><circle cx="36" cy="23" r="2.6" fill="#7fd0ff"/>' +
+    '<path d="M26 28 Q30 31 34 28" stroke="#7fd0ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="14.5" cy="30" r="2.4" fill="#ff9f43" opacity=".9"/><circle cx="45.5" cy="30" r="2.4" fill="#ff9f43" opacity=".9"/>' +
+    '<rect x="19" y="41" width="22" height="17" rx="6" fill="#f4f7ff" stroke="#c9d8f5" stroke-width="1.5"/><circle cx="30" cy="49" r="3" fill="#1f6bff"/>' +
+    '<rect x="12" y="43" width="6" height="11" rx="3" fill="#ff9f43"/><rect x="42" y="43" width="6" height="11" rx="3" fill="#ff9f43"/>' +
+    '<path class="ab-flame" d="M23 58 Q26 74 29 58 Z M31 58 Q34 74 37 58 Z" fill="#7fd0ff"/></svg>';
+  var abFly = null, abRaf = 0, abX = 70, abTarget = 70, abStarT = 0, abPeekT = 0;
+  function startAstro() {
+    var hero = document.querySelector(".hero");
+    if (!hero || abFly) return;
+    abFly = el("button", "ab-fly", ROBOT);
+    abFly.type = "button"; abFly.setAttribute("aria-label", "robot");
+    abFly.addEventListener("click", function (e) {
+      e.stopPropagation();
+      abFly.classList.remove("flip"); void abFly.offsetWidth; abFly.classList.add("flip");
+      snd("hit");
+      var r = abFly.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 24, 3.5);
+    });
+    hero.appendChild(abFly);
+    abX = abTarget = 70;
+    if (!calm) {
+      abRaf = requestAnimationFrame(abLoop);
+      abStarT = setTimeout(shootingStar, 2500);
+      abPeekT = setTimeout(peekBot, rnd(9000, 15000));
+    }
+  }
+  function stopAstro() {
+    cancelAnimationFrame(abRaf); clearTimeout(abStarT); clearTimeout(abPeekT);
+    if (abFly) { abFly.remove(); abFly = null; }
+    document.querySelectorAll(".ab-shoot, .ab-peek").forEach(function (e) { e.remove(); });
+  }
+  // Le robot suit doucement la souris de gauche à droite, et penche selon sa vitesse
+  function abLoop() {
+    if (!abFly) return;
+    var v = (abTarget - abX) * .04;
+    abX += v;
+    abFly.style.left = abX + "%";
+    abFly.style.setProperty("--tilt", Math.max(-18, Math.min(18, v * 12)).toFixed(1) + "deg");
+    abRaf = requestAnimationFrame(abLoop);
+  }
+  if (finePointer) document.addEventListener("mousemove", function (e) {
+    if (!abFly) return;
+    var hero = abFly.parentNode, r = hero.getBoundingClientRect();
+    if (e.clientY > r.bottom) return;   // seulement quand la souris est sur l'en-tête
+    abTarget = Math.max(45, Math.min(92, (e.clientX - r.left) / r.width * 100));
+  }, { passive: true });
+  function shootingStar() {
+    var hero = document.querySelector(".hero");
+    if (!hero || theme() !== "astrobot") return;
+    var s = el("span", "ab-shoot");
+    s.style.top = rnd(4, 40) + "%"; s.style.left = rnd(30, 90) + "%";
+    hero.appendChild(s);
+    setTimeout(function () { s.remove(); }, 1300);
+    abStarT = setTimeout(shootingStar, rnd(3500, 8000));
+  }
+  // Un bot caché sort la tête d'une partie du site : l'attraper rapporte des bots
+  function peekBot() {
+    if (theme() !== "astrobot") return;
+    var cards = [].filter.call(document.querySelectorAll("main .card"), function (c) {
+      var r = c.getBoundingClientRect(); return r.top < innerHeight - 60 && r.bottom > 80 && r.width > 0;
+    });
+    if (cards.length) {
+      var card = pick(cards);
+      if (getComputedStyle(card).position === "static") card.style.position = "relative";
+      var p = el("button", "ab-peek", ROBOT);
+      p.type = "button"; p.setAttribute("aria-label", "bot");
+      p.style.left = rnd(55, 85) + "%";
+      p.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (p.classList.contains("got")) return;
+        p.classList.add("got");
+        var r = p.getBoundingClientRect(), n = 3;
+        burst(r.left + r.width / 2, r.top + r.height / 2, 30, 4);
+        snd("win");
+        bubble({ fr: "🤖 Bot caché trouvé ! +3", en: "🤖 Hidden bot found! +3", es: "🤖 ¡Bot escondido encontrado! +3" }[html.lang]);
+        flyTo(r.left + r.width / 2, r.top + r.height / 2, "bot", function () { addPoints(n); });
+        setTimeout(function () { p.remove(); }, 400);
+      });
+      card.appendChild(p);
+      setTimeout(function () { p.classList.add("bye"); }, 4200);
+      setTimeout(function () { p.remove(); }, 4800);
+    }
+    abPeekT = setTimeout(peekBot, rnd(15000, 25000));
   }
 
   var GAMES = { lunesang: { open: function () { huntOpen(); } }, gow3: { open: function () { fightOpen(); } }, slime: { open: ranchOpen }, astrobot: { open: rescueOpen } };
@@ -1125,6 +1226,17 @@
     var th = theme(), band = el("div", "fx-end fx-end-" + th, "<span>" + L(END[th]) + "</span>");
     document.body.appendChild(band);
     snd("win");
+    if (th === "astrobot" && !calm) {
+      for (var j = 0; j < 14; j++) (function (k) {
+        setTimeout(function () {
+          var b = el("span", "sl-rain ab-rain", ROBOT);
+          b.style.left = rnd(4, 92) + "vw";
+          b.style.animationDuration = rnd(1.6, 2.6).toFixed(2) + "s";
+          document.body.appendChild(b);
+          setTimeout(function () { b.remove(); }, 3200);
+        }, k * 110);
+      })(j);
+    }
     if (th === "slime" && !calm) {
       for (var i = 0; i < 14; i++) (function (k) {
         setTimeout(function () {
@@ -1160,13 +1272,14 @@
     var now = theme();
     if (now === was) return;
     var fxNow = FX.indexOf(now) > -1, fxWas = FX.indexOf(was) > -1;
-    if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); showInsight(false); endShown = false; }
+    if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); showInsight(false); stopAstro(); endShown = false; }
     if (QUOTE_ONLY.indexOf(was) > -1) showQuotes(false);
     if (QUOTE_ONLY.indexOf(now) > -1) showQuotes(true);
     if (fxNow) {
       startCanvas(); showQuotes(true); showUi(true);
       if (now === "slime") startSlimes();
       if (now === "lunesang") showInsight(true);
+      if (now === "astrobot") startAstro();
       if (was !== null) sweep();   // pas d'éclair au chargement de la page
     }
     was = now;

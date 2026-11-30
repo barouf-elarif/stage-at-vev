@@ -2720,9 +2720,9 @@ html[data-theme="astrobot"] .chip-pop::after { border-top-color: #0b1640; }
 html[data-theme="astrobot"] .fx-quote { border-left-color: #7fd0ff; color: #eaf2ff; }
 html[data-theme="astrobot"] .fx-quote cite { color: #7fd0ff; }
 @media (pointer: fine) {
-  html[data-theme="astrobot"] body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='13' r='10' fill='%23f4f7ff' stroke='%231f6bff' stroke-width='2'/%3E%3Crect x='7' y='9' width='14' height='8' rx='4' fill='%23111a33'/%3E%3Ccircle cx='11' cy='13' r='2' fill='%237fd0ff'/%3E%3Ccircle cx='17' cy='13' r='2' fill='%237fd0ff'/%3E%3C/svg%3E") 14 13, auto; }
+  html[data-theme="astrobot"] body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cline x1='14' y1='6' x2='14' y2='2' stroke='%23c9d8f5' stroke-width='2'/%3E%3Ccircle cx='14' cy='2.5' r='2' fill='%23ffb347'/%3E%3Crect x='3' y='6' width='22' height='18' rx='7' fill='%23f4f7ff' stroke='%231f6bff' stroke-width='1.5'/%3E%3Crect x='6' y='10' width='16' height='9' rx='4' fill='%230f1a3d'/%3E%3Ccircle cx='10.5' cy='14' r='1.6' fill='%237fd0ff'/%3E%3Ccircle cx='17.5' cy='14' r='1.6' fill='%237fd0ff'/%3E%3C/svg%3E") 14 14, auto; }
 }
-.sw-astrobot { background: radial-gradient(circle at 50% 46%, #111a33 0 18%, #f4f7ff 19% 38%, transparent 39%), radial-gradient(circle at 70% 75%, #2d6cff 0 22%, transparent 23%), linear-gradient(180deg, #050b24, #1f3f9c); }
+.sw-astrobot { background: radial-gradient(circle at 50% 34%, #ffb347 0 6%, transparent 7%), linear-gradient(#0f1a3d, #0f1a3d) 50% 52% / 44% 18% no-repeat, linear-gradient(#f4f7ff, #f4f7ff) 50% 50% / 60% 40% no-repeat, radial-gradient(circle at 70% 75%, #2d6cff 0 22%, transparent 23%), linear-gradient(180deg, #050b24, #1f3f9c); }
 .fx-sweep-astrobot { background: radial-gradient(circle at 50% 40%, rgba(127,208,255,.85), rgba(31,107,255,.4) 40%, transparent 75%); animation: fx-fade 1.3s ease-out forwards; }
 .fx-end-astrobot { background: linear-gradient(180deg, transparent, rgba(11,22,64,.85) 25%, rgba(11,22,64,.85) 75%, transparent); }
 .fx-end-astrobot span { color: #fff; font-family: inherit; font-weight: 900; letter-spacing: .06em; text-shadow: 0 0 18px #7fd0ff, 0 4px 0 #1f6bff; }
@@ -2761,3 +2761,40 @@ html[data-theme="astrobot"] .fx-quote cite { color: #7fd0ff; }
 /* Astro Bot n'apparaît dans les thèmes secrets qu'après avoir débloqué Astro's Playroom */
 .secret-item[data-needs="astro"] { display: none; }
 html.has-astro .secret-item[data-needs="astro"] { display: flex; }
+
+/* ===== Astro Bot : en-tête vivant, bots cachés, mini-jeu (effets.js) ===== */
+html[data-theme="astrobot"] .hero { animation: ab-ship 6s ease-in-out infinite; }
+@keyframes ab-ship { 50% { background-position: right 8% bottom 19%, center, 0 0; } }
+html[data-theme="astrobot"] .hero h1 { background-image: linear-gradient(100deg, #fff 35%, #7fd0ff 48%, #fff 50%, #7fd0ff 52%, #fff 65%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 4px 0 #1f6bff) drop-shadow(0 0 14px rgba(127,208,255,.7));
+  animation: premium-shine 6s ease-in-out infinite; }
+html[data-theme="astrobot"] .card { transition: transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s; }
+html[data-theme="astrobot"] .card:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #dbe6fb; }
+.ab-fly { position: absolute; top: 18%; left: 70%; z-index: 2; width: clamp(46px, 6vw, 70px); padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg)); animation: ab-hover 2.2s ease-in-out infinite; }
+.ab-fly svg { display: block; width: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.ab-fly.flip svg { animation: ab-flip .7s cubic-bezier(.3,1.4,.5,1); }
+@keyframes ab-hover { 50% { margin-top: -10px; } }
+@keyframes ab-flip { to { transform: rotate(360deg) scale(1.1); } }
+.ab-flame { transform-origin: 30px 58px; animation: ab-flame .18s ease-in-out infinite alternate; }
+@keyframes ab-flame { from { transform: scaleY(.7); opacity: .7; } to { transform: scaleY(1.15); opacity: 1; } }
+.ab-tip { animation: ab-tip 1.6s ease-in-out infinite; }
+@keyframes ab-tip { 50% { fill: #fff3c4; } }
+.ab-shoot { position: absolute; z-index: 1; width: 120px; height: 2px; pointer-events: none; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fff); transform: rotate(-20deg); animation: ab-shoot 1.2s ease-out forwards; }
+@keyframes ab-shoot { from { opacity: 0; translate: 0 0; } 15% { opacity: 1; } to { opacity: 0; translate: -260px 95px; } }
+.ab-peek { position: absolute; top: -30px; z-index: 3; width: 42px; padding: 0; border: 0; background: none; cursor: pointer;
+  animation: ab-peek .5s cubic-bezier(.3,1.6,.5,1) both, ab-wiggle 1.2s .5s ease-in-out infinite; }
+.ab-peek svg { display: block; width: 100%; }
+.ab-peek .ab-flame { display: none; }
+.ab-peek.bye { animation: ab-peek-out .5s ease-in forwards; }
+.ab-peek.got { animation: ab-found .4s ease-out forwards; }
+@keyframes ab-peek { from { transform: translateY(26px) scale(.4); opacity: 0; } }
+@keyframes ab-peek-out { to { transform: translateY(26px) scale(.4); opacity: 0; } }
+@keyframes ab-wiggle { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.ab-rain { width: 40px; }
+.rs-hole.gold .rs-pop { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.15) drop-shadow(0 0 6px #ffd36b); }
+.rs-stars { display: block; text-align: center; font-size: 1.6rem; letter-spacing: .2em; }
+.rs-stars .off { filter: grayscale(1); opacity: .3; }
+@media (prefers-reduced-motion: reduce) { html[data-theme="astrobot"] .hero, .ab-fly, .ab-flame, .ab-tip, .ab-peek { animation: none; } }
+@media print { .ab-fly, .ab-shoot, .ab-peek { display: none !important; } }
