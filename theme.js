@@ -130,6 +130,7 @@
     if (btn) { btn.classList.remove("just-unlocked"); void btn.offsetWidth; btn.classList.add("just-unlocked"); }
     var name = typeof NAMES[id] === "string" ? NAMES[id] : NAMES[id][lang()];
     toast(MSG.unlocked[lang()] + name);
+    if (window.vibe) window.vibe([50, 30, 50, 30, 150]);
   }
 
 

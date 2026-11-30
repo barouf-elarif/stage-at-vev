@@ -279,8 +279,14 @@
       o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1.5);
     });
   }
-  window.premiumChime = chime;
-  window.premiumClack = clack;
+  window.premiumChime = function () { chime(); if (window.vibe) window.vibe([40, 30, 40, 30, 120]); };
+  window.premiumClack = function () { clack(); if (window.vibe) window.vibe(12); };
+  // Secouer le téléphone : nouvelle citation
+  window.addEventListener("site-shake", function () {
+    if (!quoteEl) return;
+    quoteEl.classList.add("pq-out");
+    setTimeout(function () { if (!quoteEl) return; quoteI = (quoteI + 1) % QUOTES.length; paintQuote(); quoteEl.classList.remove("pq-out"); }, 300);
+  });
   function showMute(on) {
     if (on && !muteBtn) {
       muteBtn = document.createElement("button");
@@ -343,7 +349,7 @@
     mateEl.innerHTML = '<span class="gm-king">♚</span><span class="gm-text">' +
       ({ fr: "Échec et mat !", en: "Checkmate!", es: "¡Jaque mate!" }[html.lang] || "Checkmate!") + "</span>";
     document.body.appendChild(mateEl);
-    chime();
+    window.premiumChime();
     setTimeout(function () { if (mateEl) { mateEl.classList.add("gm-out"); } }, 3200);
     setTimeout(function () { if (mateEl) { mateEl.remove(); mateEl = null; } }, 3900);
   }
@@ -512,7 +518,7 @@
     }
     pzSel = null;
     var z = pzMove(mv.slice(0, 2), mv.slice(2, 4));
-    clack();
+    window.premiumClack();
     if (pzStep + 1 < P.line.length) {
       // bon premier coup : les Noirs répondent tout seuls
       pzBusy = true;
@@ -521,7 +527,7 @@
       pzTimer = setTimeout(function () {
         if (pzPanel !== panel) return;
         pzMove(reply.slice(0, 2), reply.slice(2, 4));
-        clack();
+        window.premiumClack();
         pzStep += 2; pzBusy = false;
       }, 900);
       return;
@@ -536,7 +542,7 @@
     if (done.length === PUZZLES[pzMode].length) msg.textContent += " " + pt().all;
     var rc = z.getBoundingClientRect();
     if (running) burst(rc.left + rc.width / 2, rc.top + rc.height / 2, 60, 5);
-    chime();
+    window.premiumChime();
   }
   document.addEventListener("click", function (e) {   // clic en dehors : on ferme
     if (pzPanel && !pzPanel.contains(e.target) && e.target !== pzBtn) closePuzzle();

@@ -78,7 +78,9 @@
     win: function () { [523, 784, 1046, 1568].forEach(function (f, i) { tone(f, 0, .3, .12, "square", i * .09); }); },
     coin: function () { tone(1568, 2093, .08, .07, "square"); }
   };
-  function snd(name) { var s = SND[theme()]; if (s && s[name]) s[name](); }
+  // vibrations au téléphone (tactile.js), en même temps que les sons
+  var VIBE = { hit: 20, miss: [90], win: [60, 40, 60, 40, 120], coin: 8 };
+  function snd(name) { var s = SND[theme()]; if (s && s[name]) s[name](); if (window.vibe) window.vibe(VIBE[name]); }
 
   // =====================================================================
   // Particules sur toute la page (une toile transparente au-dessus du site)
@@ -294,6 +296,16 @@
       }, 7000);
     } else if (!on && quoteEl) { clearInterval(quoteTimer); quoteEl.remove(); quoteEl = null; }
   }
+
+  // Secouer le téléphone (tactile.js) : nouvelle citation, et le thème réagit
+  window.addEventListener("site-shake", function () {
+    if (quoteEl) { quoteEl.classList.add("pq-out"); setTimeout(function () { if (!quoteEl) return; quoteI++; paintQuote(); quoteEl.classList.remove("pq-out"); }, 300); }
+    var th = theme();
+    if (th === "slime" && slimeField) slimeField.querySelectorAll(".sl-slime").forEach(function (s) { s.classList.remove("squish"); void s.offsetWidth; s.classList.add("squish"); });
+    if (th === "astrobot" && abFly) { abFly.classList.remove("flip"); void abFly.offsetWidth; abFly.classList.add("flip"); }
+    if (isFx()) { burst(innerWidth / 2, innerHeight / 3, 40, 5); snd("hit"); }
+    if (th === "gow3") { var f = el("div", "fx-sweep fx-sweep-gow3"); document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1300); }
+  });
 
   // =====================================================================
   // Compteur en bas à droite : Échos de sang, Orbes rouges, Newbucks
