@@ -2907,3 +2907,12 @@ html[data-theme="lunesang"] .card { background: rgba(23,15,18,.82); }
 /* à gauche, la bête passe derrière le texte : un peu plus transparente pour qu'il reste lisible */
 .ls-beast { opacity: .65; }
 @keyframes ls-beast { 50% { transform: translateY(-6px) scale(1.01); opacity: .75; } }
+
+/* Le Monstre clérical : dans le thème Bloodborne, en gris pâle (plus en rouge), et plus petit */
+.ls-beast, .ls-beast-bg { filter: invert(1) grayscale(1) brightness(.75) contrast(1.25); }
+.ls-beast { height: 62%; left: 4%; opacity: .5; }
+@keyframes ls-beast { 50% { transform: translateY(-5px) scale(1.01); opacity: .6; } }
+.ls-beast-bg { height: 55vh; opacity: .14; }
+html[data-theme="bloodborne"] .hero { position: relative; }
+html[data-theme="bloodborne"] .hero > .container { position: relative; z-index: 2; }
+@media (max-width: 700px) { .ls-beast { height: 45%; opacity: .4; } .ls-beast-bg { height: 40vh; opacity: .1; } }

@@ -399,7 +399,7 @@
     }
   }
 
-  // Palesang : le Monstre clérical en arrière-plan (image fournie, teintée en rouge et transparente)
+  // Bloodborne : le Monstre clérical en arrière-plan (image fournie, en gris pâle et transparente)
   var beastEls = [];
   function showBeast(on) {
     beastEls.forEach(function (e) { e.remove(); });
@@ -1299,10 +1299,11 @@
     if (fxNow) {
       startCanvas(); showQuotes(true); showUi(true);
       if (now === "slime") startSlimes();
-      if (now === "lunesang") { showInsight(true); showBeast(true); }
+      if (now === "lunesang") showInsight(true);
       if (now === "astrobot") startAstro();
       if (was !== null) sweep();   // pas d'éclair au chargement de la page
     }
+    showBeast(now === "bloodborne");   // le Monstre clérical vit dans le thème Bloodborne
     was = now;
   }
   new MutationObserver(update).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
