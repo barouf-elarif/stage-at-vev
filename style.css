@@ -2798,3 +2798,33 @@ html[data-theme="astrobot"] .card:hover { transform: translateY(-3px); box-shado
 .rs-stars .off { filter: grayscale(1); opacity: .3; }
 @media (prefers-reduced-motion: reduce) { html[data-theme="astrobot"] .hero, .ab-fly, .ab-flame, .ab-tip, .ab-peek { animation: none; } }
 @media print { .ab-fly, .ab-shoot, .ab-peek { display: none !important; } }
+
+/* ===== Centres d'intérêt : genres, « ce que ça m'apporte », faits sur les échecs ===== */
+.genres { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 0; }
+.genre { padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--border); }
+.top3:not(.top-rest) > li { border-left: 4px solid var(--accent); }
+.interest-why { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--chip-bg); border-left: 4px solid var(--accent); font-size: .92rem; }
+.interest-why strong { color: var(--heading); }
+.interest-facts { display: grid; gap: 6px; margin-top: 12px; }
+.interest-facts p { margin: 0; }
+
+/* Puzzle « mat en 1 » ouvert à tous (echecs-puzzle.js) */
+.ep-puzzle { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); max-width: 380px; }
+.ep-title { margin: 0 0 2px; font-weight: 800; color: var(--heading); }
+.ep-sub { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+.ep-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; border: 3px solid #5b4636; border-radius: 4px; overflow: hidden; }
+.ep-board.shake { animation: pz-shake .4s; }
+.ep-sq { padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; font: inherit; }
+.ep-sq.light { background: #f0d9b5; }
+.ep-sq.dark { background: #b58863; }
+.ep-sq:hover { box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
+.ep-sq.sel { box-shadow: inset 0 0 0 3px #2ecc71; }
+.ep-sq.mate { background: #f6e27a; }
+.ep-piece { font-size: clamp(20px, 6vw, 30px); line-height: 1; }
+.ep-piece.w { color: #fffdf2; text-shadow: 0 0 2px #1d1d1d, 0 1px 0 #1d1d1d, 0 0 1px #1d1d1d; }
+.ep-piece.b { color: #1d1d1d; }
+.ep-msg { min-height: 1.4em; margin: 8px 0 4px; font-size: .88rem; font-weight: 700; }
+.ep-msg.ok { color: #2e9e5b; }
+.ep-msg.ko { color: #c0392b; }
+.ep-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
+.ep-next { font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; padding: 5px 10px; border-radius: 8px; background: var(--accent); color: #fff; border: 0; }
