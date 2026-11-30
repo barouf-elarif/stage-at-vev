@@ -514,6 +514,7 @@
   // Une lame va et vient sur une barre ; il faut frapper quand elle est dans la zone rouge.
   // =====================================================================
   var BOSSES = [
+    { n: { fr: "Le Monstre clérical", en: "Cleric Beast", es: "Bestia clerical" }, speed: .6, zone: .26, img: "images/monstre-clerical.webp" },
     { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .7, zone: .24 },
     { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: .9, zone: .21 },
     { n: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, speed: 1.1, zone: .18 },
@@ -550,6 +551,7 @@
     panel.innerHTML = closeBtn() +
       '<p class="fx-title">🩸 ' + L(HT.title) + "</p>" +
       '<p class="fx-foe">' + L(B.n) + '</p><p class="fx-foe-hp"></p>' +
+      (B.img ? '<figure class="hunt-portrait"><img src="' + B.img + '" alt="' + L(B.n) + '"><figcaption>Bloodborne © FromSoftware / Sony Interactive Entertainment</figcaption></figure>' : "") +
       '<p class="fx-help">' + L(HT.help) + "</p>" +
       '<div class="hunt-bar"><span class="hunt-zone"></span><span class="hunt-blade"></span></div>' +
       '<button type="button" class="fx-action hunt-strike">' + L(HT.strike) + "</button>" +
@@ -595,6 +597,8 @@
       var r = panel.querySelector(".hunt-bar").getBoundingClientRect();
       burst(r.left + hunt.p * r.width, r.top + r.height / 2, 30, 4);
       msg.textContent = L(HT.hit); msg.className = "fx-msg good";
+      var pic = panel.querySelector(".hunt-portrait");
+      if (pic) { pic.classList.remove("hurt"); void pic.offsetWidth; pic.classList.add("hurt"); if (hunt.boss <= 0) pic.classList.add("down"); }
       hunt.zl = rnd(.08, .92 - hunt.zone);
       if (hunt.boss <= 0 && hunt.B.hidden) {
         hunt.over = true;
