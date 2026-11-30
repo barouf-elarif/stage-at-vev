@@ -2908,3 +2908,5 @@ html[data-theme="bloodborne"] .hero h1, html[data-theme="bloodborne"] .subtitle,
 html[data-theme="bloodborne"] .fx-quote { text-shadow: 0 2px 6px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.8); }
 /* Le Monstre clérical en ombre : silhouette sombre qui se découpe sur le ciel, avec un léger halo de lune */
 .bb-beast { filter: brightness(0) drop-shadow(0 0 10px rgba(190,205,220,.45)); opacity: .92; }
+/* Le Monstre clérical : ombre immobile, sans halo */
+.bb-beast { animation: none; filter: brightness(0); }
