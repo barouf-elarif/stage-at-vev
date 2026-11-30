@@ -272,7 +272,9 @@
   function paintCounter() {
     var c = COUNTER[theme()]; if (!counterEl || !c) return;
     counterEl.innerHTML = '<span class="fx-c-icon">' + c.icon + "</span><b>" + load(c.key, 0).toLocaleString(html.lang || "fr") +
-                          '</b><span class="fx-c-label">' + L(c.label) + "</span>";
+                          '</b><span class="fx-c-label">' + L(c.label) + "</span>" +
+                          (theme() === "lunesang" ? '<span class="fx-c-sep">·</span><span class="fx-c-icon">👁️</span><b class="fx-insight">' + load("fx-insight", 0) +
+                          '</b><span class="fx-c-label">' + L(INSIGHT_NAME) + "</span>" : "");
   }
   function addPoints(n) {
     var c = COUNTER[theme()]; if (!c) return;
@@ -289,9 +291,7 @@
       bubble({ fr: "⚔️ Lames du Chaos : niveau ", en: "⚔️ Blades of Chaos: level ", es: "⚔️ Espadas del Caos: nivel " }[html.lang] + (Math.floor(after / 250) + 1) + " !");
       snd("win");
     }
-    if (th === "lunesang" && Math.floor(after / 1000) > Math.floor(before / 1000)) {
-      bubble({ fr: "👁️ Tu gagnes une Révélation…", en: "👁️ You gain Insight…", es: "👁️ Ganas Perspicacia…" }[html.lang]);
-    }
+    if (th === "lunesang" && Math.floor(after / 1000) > Math.floor(before / 1000)) gainInsight(Math.floor(after / 1000) - Math.floor(before / 1000));
     if (th === "slime" && before < 250 && after >= 250 && !load("fx-largo", false)) {
       save("fx-largo", true);
       bubble({ fr: "🎉 Ton premier Largo est né dans le ranch !", en: "🎉 Your first Largo was born on the ranch!", es: "🎉 ¡Tu primer Largo ha nacido en el rancho!" }[html.lang]);
@@ -299,6 +299,70 @@
       if (slimeField) addHeroSlime(LARGO, 46, true);
     }
   }
+  // =====================================================================
+  // Palesang : la Lucidité (comme dans Bloodborne : plus on en a, plus on voit ce qui est caché)
+  //   1 : des silhouettes dans la brume   3 : des messages d'autres chasseurs dans le site
+  //   5 : un œil géant dans le ciel       7 : un boss caché dans la chasse (l'Orphelin de Kos)
+  // On en gagne : tous les 1 000 Échos de sang, la première fois qu'on bat chaque boss, et 3 avec le boss caché.
+  // =====================================================================
+  var INSIGHT_NAME = { fr: "Lucidité", en: "Insight", es: "Perspicacia" };
+  var INSIGHT_STEPS = [
+    { lv: 1, n: { fr: "des silhouettes dans la brume", en: "figures in the fog", es: "siluetas en la niebla" } },
+    { lv: 3, n: { fr: "des messages laissés par d’autres chasseurs", en: "messages left by other hunters", es: "mensajes dejados por otros cazadores" } },
+    { lv: 5, n: { fr: "un œil dans le ciel", en: "an eye in the sky", es: "un ojo en el cielo" } },
+    { lv: 7, n: { fr: "une proie cachée dans la chasse", en: "a hidden prey in the hunt", es: "una presa oculta en la caza" } }
+  ];
+  function insight() { return load("fx-insight", 0); }
+  function gainInsight(n) {
+    var before = insight(), after = before + n;
+    save("fx-insight", after);
+    paintCounter();
+    var text = { fr: "👁️ Lucidité +", en: "👁️ Insight +", es: "👁️ Perspicacia +" }[html.lang] + n + " (" + after + ")";
+    INSIGHT_STEPS.forEach(function (s) {
+      if (before < s.lv && after >= s.lv) text += { fr: " · Tu vois maintenant ", en: " · You can now see ", es: " · Ahora ves " }[html.lang] + L(s.n) + "…";
+    });
+    bubble(text);
+    if (theme() === "lunesang") showInsight(true);
+  }
+  function nextInsightStep() {
+    var lv = insight();
+    for (var i = 0; i < INSIGHT_STEPS.length; i++) if (INSIGHT_STEPS[i].lv > lv) return INSIGHT_STEPS[i];
+    return null;
+  }
+  var NOTES = [
+    { fr: "Méfie-toi : une bête rôde plus loin.", en: "Beware: a beast lurks ahead.", es: "Cuidado: una bestia acecha más adelante." },
+    { fr: "Lève les yeux… le ciel te regarde.", en: "Look up… the sky is watching you.", es: "Mira arriba… el cielo te observa." },
+    { fr: "La chasse ne finit jamais vraiment.", en: "The hunt never truly ends.", es: "La caza nunca termina de verdad." },
+    { fr: "Un secret attend tout en bas…", en: "A secret awaits at the very bottom…", es: "Un secreto espera abajo del todo…" }
+  ];
+  var FIGURE = '<svg viewBox="0 0 40 120" aria-hidden="true"><path d="M20 4 C27 4 30 10 29 17 C28 23 25 26 25 28 C33 31 36 40 36 58 L34 82 L30 84 L29 116 L22 116 L20 90 L18 116 L11 116 L10 84 L6 82 L4 58 C4 40 7 31 15 28 C15 26 12 23 11 17 C10 10 13 4 20 4Z" fill="#05020a"/></svg>';
+  var EYE = '<svg viewBox="0 0 200 100" aria-hidden="true"><path d="M5 50 Q100 -20 195 50 Q100 120 5 50Z" fill="#f0d8d0" opacity=".85"/>' +
+            '<circle cx="100" cy="50" r="30" fill="#b3121f"/><circle cx="100" cy="50" r="14" fill="#05020a"/><circle cx="92" cy="42" r="5" fill="#fff" opacity=".8"/></svg>';
+  var insightEls = [];
+  function showInsight(on) {
+    insightEls.forEach(function (e) { e.remove(); });
+    insightEls = [];
+    if (!on) return;
+    var lv = insight();
+    if (lv >= 1) {
+      var f = el("div", "ls-figures", FIGURE + FIGURE + FIGURE);
+      f.setAttribute("aria-hidden", "true");
+      document.body.appendChild(f); insightEls.push(f);
+    }
+    if (lv >= 3) {
+      document.querySelectorAll("main .card").forEach(function (card, i) {
+        if (i % 2 || i / 2 >= NOTES.length) return;
+        var n = el("p", "ls-note");
+        n.textContent = "✒️ " + L(NOTES[i / 2]);
+        card.appendChild(n); insightEls.push(n);
+      });
+    }
+    if (lv >= 5) {
+      var hero = document.querySelector(".hero");
+      if (hero) { var e = el("div", "ls-eye", EYE); hero.appendChild(e); insightEls.push(e); }
+    }
+  }
+
   // Petit message au-dessus du compteur
   function bubble(text) {
     var b = el("div", "fx-bubble", null);
@@ -399,6 +463,7 @@
     { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.3, zone: .16 },
     { n: { fr: "La Présence de la Lune", en: "Moon Presence", es: "La Presencia Lunar" }, speed: 1.55, zone: .14 }
   ];
+  var KOS = { hidden: true, n: { fr: "L’Orphelin de Kos", en: "The Orphan of Kos", es: "El Huérfano de Kos" }, speed: 1.8, zone: .12 };
   var HT = {
     title: { fr: "La chasse", en: "The hunt", es: "La caza" },
     help: { fr: "Frappe quand la lame est dans la zone rouge (clic, ou barre d’espace) : attaque viscérale !", en: "Strike when the blade is in the red zone (click, or space bar): visceral attack!", es: "Golpea cuando la hoja esté en la zona roja (clic o barra espaciadora): ¡ataque visceral!" },
@@ -411,16 +476,20 @@
     retry: { fr: "Réessayer", en: "Try again", es: "Reintentar" },
     all: { fr: "Tu as vaincu toute la chasse. Le cauchemar est terminé.", en: "You have conquered the whole hunt. The nightmare is over.", es: "Has vencido toda la caza. La pesadilla ha terminado." },
     count: { fr: "Proies abattues", en: "Prey slaughtered", es: "Presas abatidas" },
-    vials: { fr: "Fioles de sang", en: "Blood vials", es: "Viales de sangre" }
+    vials: { fr: "Fioles de sang", en: "Blood vials", es: "Viales de sangre" },
+    kos: { fr: "👁️ Affronter la proie cachée", en: "👁️ Face the hidden prey", es: "👁️ Enfrentar la presa oculta" },
+    kosWin: { fr: "L’Orphelin de Kos est vaincu. Ta Lucidité grandit…", en: "The Orphan of Kos is defeated. Your Insight grows…", es: "El Huérfano de Kos ha sido derrotado. Tu Perspicacia crece…" },
+    next7: { fr: "Prochain secret à ", en: "Next secret at ", es: "Próximo secreto con " }
   };
   var hunt = null;
   function huntOpen(i) {
     var kills = load("fx-hunt", 0);
     if (i === undefined) i = Math.min(kills, BOSSES.length - 1);
-    var B = BOSSES[i];
+    var B = i === "kos" ? KOS : BOSSES[i];
     var zone = B.zone * (owned("rune") ? 1.4 : 1), vials = owned("fiole") ? 4 : 3;
-    hunt = { i: i, boss: 3, hp: vials, maxHp: vials, dmg: owned("lame") ? 2 : 1, p: 0, dir: 1, zone: zone, zl: rnd(.1, .9 - zone), over: false, last: 0, raf: 0 };
-    panel.className = "fx-panel fx-ui fx-hunt";
+    hunt = { i: i, B: B, boss: B.hidden ? 5 : 3, maxBoss: B.hidden ? 5 : 3, hp: vials, maxHp: vials, dmg: owned("lame") ? 2 : 1, p: 0, dir: 1, zone: zone, zl: rnd(.1, .9 - zone), over: false, last: 0, raf: 0 };
+    panel.className = "fx-panel fx-ui fx-hunt" + (B.hidden ? " fx-kos" : "");
+    var step = nextInsightStep();
     panel.innerHTML = closeBtn() +
       '<p class="fx-title">🩸 ' + L(HT.title) + "</p>" +
       '<p class="fx-foe">' + L(B.n) + '</p><p class="fx-foe-hp"></p>' +
@@ -429,8 +498,12 @@
       '<button type="button" class="fx-action hunt-strike">' + L(HT.strike) + "</button>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
       '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(HT.count) + " : " + kills + " / " + BOSSES.length + '</span></div>' +
-      '<button type="button" class="fx-next" hidden></button>' + shopButton();
+      '<p class="fx-insight-line">👁️ ' + L(INSIGHT_NAME) + " : <b>" + insight() + "</b>" + (step ? " · " + L(HT.next7) + step.lv + " : " + L(step.n) : "") + "</p>" +
+      '<button type="button" class="fx-next" hidden></button>' +
+      (insight() >= 7 && !B.hidden ? '<button type="button" class="fx-next fx-kos-btn">' + L(HT.kos) + "</button>" : "") + shopButton();
     wireClose(); wireShop();
+    var kb = panel.querySelector(".fx-kos-btn");
+    if (kb) kb.addEventListener("click", function () { cancelAnimationFrame(hunt.raf); huntOpen("kos"); });
     panel.querySelector(".hunt-strike").addEventListener("click", huntStrike);
     huntPaint();
     hunt.raf = requestAnimationFrame(huntLoop);
@@ -438,7 +511,7 @@
   }
   function huntPaint() {
     if (!panel || !hunt) return;
-    panel.querySelector(".fx-foe-hp").innerHTML = pips(Math.max(0, hunt.boss), 3, '<i class="on"></i>', "<i></i>");
+    panel.querySelector(".fx-foe-hp").innerHTML = pips(Math.max(0, hunt.boss), hunt.maxBoss, '<i class="on"></i>', "<i></i>");
     panel.querySelector(".fx-me").innerHTML = L(HT.vials) + " " + pips(hunt.hp, hunt.maxHp, "🩸", '<span class="off">🩸</span>');
     var z = panel.querySelector(".hunt-zone");
     z.style.left = (hunt.zl * 100) + "%"; z.style.width = (hunt.zone * 100) + "%";
@@ -448,7 +521,7 @@
     if (!hunt.last) hunt.last = t;
     var dt = Math.min(.05, (t - hunt.last) / 1000); hunt.last = t;
     if (!hunt.over) {
-      hunt.p += hunt.dir * BOSSES[hunt.i].speed * dt;
+      hunt.p += hunt.dir * hunt.B.speed * dt;
       if (hunt.p > 1) { hunt.p = 1; hunt.dir = -1; } else if (hunt.p < 0) { hunt.p = 0; hunt.dir = 1; }
       panel.querySelector(".hunt-blade").style.left = (hunt.p * 100) + "%";
     }
@@ -464,8 +537,15 @@
       burst(r.left + hunt.p * r.width, r.top + r.height / 2, 30, 4);
       msg.textContent = L(HT.hit); msg.className = "fx-msg good";
       hunt.zl = rnd(.08, .92 - hunt.zone);
-      if (hunt.boss <= 0) {
+      if (hunt.boss <= 0 && hunt.B.hidden) {
         hunt.over = true;
+        addPoints(3000); snd("win");
+        msg.innerHTML = '<span class="fx-big win">' + L(HT.win) + "</span> " + L(HT.kosWin);
+        gainInsight(3);
+        huntNext(L(HT.retry), "kos");
+      } else if (hunt.boss <= 0) {
+        hunt.over = true;
+        var firstTime = load("fx-hunt", 0) < hunt.i + 1;
         var kills = Math.max(load("fx-hunt", 0), hunt.i + 1);
         save("fx-hunt", kills);
         addPoints(300 * (hunt.i + 1));
@@ -473,6 +553,7 @@
         msg.innerHTML = '<span class="fx-big win">' + L(HT.win) + "</span>" + (kills >= BOSSES.length && hunt.i === BOSSES.length - 1 ? " " + L(HT.all) : "");
         panel.querySelector(".fx-count").textContent = L(HT.count) + " : " + kills + " / " + BOSSES.length;
         huntNext(hunt.i + 1 < BOSSES.length ? L(HT.next) : L(HT.retry), hunt.i + 1 < BOSSES.length ? hunt.i + 1 : hunt.i);
+        if (firstTime) gainInsight(1);   // première victoire contre ce boss
       }
     } else {
       hunt.hp--; snd("miss"); shake();
@@ -912,12 +993,13 @@
     var now = theme();
     if (now === was) return;
     var fxNow = FX.indexOf(now) > -1, fxWas = FX.indexOf(was) > -1;
-    if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); endShown = false; }
+    if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); showInsight(false); endShown = false; }
     if (QUOTE_ONLY.indexOf(was) > -1) showQuotes(false);
     if (QUOTE_ONLY.indexOf(now) > -1) showQuotes(true);
     if (fxNow) {
       startCanvas(); showQuotes(true); showUi(true);
       if (now === "slime") startSlimes();
+      if (now === "lunesang") showInsight(true);
       if (was !== null) sweep();   // pas d'éclair au chargement de la page
     }
     was = now;
@@ -926,6 +1008,7 @@
   new MutationObserver(function () {
     paintQuote();
     if (!isFx()) return; paintCounter(); paintMute();
+    if (theme() === "lunesang") showInsight(true);
     if (gameBtn) { gameBtn.title = L(GAME_NAME[theme()]); gameBtn.setAttribute("aria-label", gameBtn.title); }
     if (panel) openPanel();
   }).observe(html, { attributes: true, attributeFilter: ["lang"] });

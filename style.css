@@ -2657,3 +2657,23 @@ html[data-theme="gow3"] .hero h1 { background-image: linear-gradient(100deg, #f4
 .sim[data-brand="tesla"] .sim-body { fill: #c8102e; }
 .sim-left { display: grid; gap: 12px; }
 .set-field output { white-space: nowrap; }
+
+/* ===== Palesang : la Lucidité (effets.js) ===== */
+.fx-c-sep { color: var(--fx-muted); margin: 0 2px; }
+.fx-insight-line { margin: 8px 0 0; font-size: .8rem; color: var(--fx-muted); }
+.fx-insight-line b { color: #f0d8d0; }
+.fx-kos-btn { border-color: #f0d8d0; color: #f0d8d0; }
+.fx-kos { box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 30px rgba(240,216,208,.25); }
+.ls-figures { position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: 3; pointer-events: none; opacity: .35; filter: blur(1.5px);
+  display: flex; justify-content: space-around; align-items: flex-end; animation: ls-figures 14s ease-in-out infinite alternate; }
+.ls-figures svg { height: 70%; }
+.ls-figures svg:nth-child(2) { height: 85%; opacity: .7; }
+@keyframes ls-figures { from { transform: translateX(-3vw); opacity: .2; } to { transform: translateX(3vw); opacity: .4; } }
+.ls-note { margin: 14px 0 0; padding: 8px 12px; border-left: 3px solid #b3121f; background: rgba(179,18,31,.08);
+  font-family: Georgia, serif; font-style: italic; font-size: .9rem; color: #ff9a8a; text-shadow: 0 0 8px rgba(255,74,61,.4); }
+.ls-eye { position: absolute; left: 50%; top: 8%; width: min(220px, 28vw); transform: translateX(-50%); z-index: 1; pointer-events: none; opacity: .55;
+  filter: drop-shadow(0 0 18px rgba(196,20,31,.8)); animation: ls-blink 6s ease-in-out infinite; }
+.ls-eye svg { display: block; width: 100%; }
+@keyframes ls-blink { 0%, 44%, 52%, 100% { transform: translateX(-50%) scaleY(1); } 48% { transform: translateX(-50%) scaleY(.05); } }
+@media (prefers-reduced-motion: reduce) { .ls-figures, .ls-eye { animation: none; } }
+@media print { .ls-figures, .ls-eye, .ls-note { display: none !important; } }
