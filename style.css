@@ -2677,3 +2677,7 @@ html[data-theme="gow3"] .hero h1 { background-image: linear-gradient(100deg, #f4
 @keyframes ls-blink { 0%, 44%, 52%, 100% { transform: translateX(-50%) scaleY(1); } 48% { transform: translateX(-50%) scaleY(.05); } }
 @media (prefers-reduced-motion: reduce) { .ls-figures, .ls-eye { animation: none; } }
 @media print { .ls-figures, .ls-eye, .ls-note { display: none !important; } }
+.fx-reset { margin-top: 6px; width: 100%; padding: 6px; font: inherit; font-size: .78rem; cursor: pointer; border-radius: 8px;
+  background: transparent; color: var(--fx-muted); border: 1px dashed transparent; }
+.fx-reset:hover { border-color: var(--fx-muted); }
+.fx-reset.armed { color: #ff8a7a; border-color: #ff8a7a; font-weight: 700; }

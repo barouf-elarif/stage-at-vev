@@ -555,7 +555,13 @@
     { a: "Aron Nimzowitsch", fr: "La menace est plus forte que son exécution.", en: "The threat is stronger than the execution.", es: "La amenaza es más fuerte que su ejecución." },
     { a: "Wilhelm Steinitz", fr: "Le roi est une pièce qui se bat : utilise-le !", en: "The king is a fighting piece. Use it!", es: "El rey es una pieza que lucha: ¡úsalo!" },
     { a: "Garry Kasparov", fr: "Les échecs sont une torture mentale.", en: "Chess is mental torture.", es: "El ajedrez es una tortura mental." },
-    { a: "Benjamin Franklin", fr: "La vie est une sorte de partie d’échecs.", en: "Life is a kind of chess.", es: "La vida es una especie de partida de ajedrez." }
+    { a: "Benjamin Franklin", fr: "La vie est une sorte de partie d’échecs.", en: "Life is a kind of chess.", es: "La vida es una especie de partida de ajedrez." },
+    { a: "Johannes Zukertort", fr: "Les échecs sont le combat contre l’erreur.", en: "Chess is the struggle against error.", es: "El ajedrez es la lucha contra el error." },
+    { a: "Goethe", fr: "Les échecs sont la pierre de touche de l’intelligence.", en: "Chess is the touchstone of the intellect.", es: "El ajedrez es la piedra de toque del intelecto." },
+    { a: "Bobby Fischer", fr: "Je ne crois pas à la psychologie. Je crois aux bons coups.", en: "I don’t believe in psychology. I believe in good moves.", es: "No creo en la psicología. Creo en las buenas jugadas." },
+    { a: "Savielly Tartakower", fr: "La tactique, c’est savoir quoi faire quand il y a quelque chose à faire ; la stratégie, c’est savoir quoi faire quand il n’y a rien à faire.", en: "Tactics is knowing what to do when there is something to do; strategy is knowing what to do when there is nothing to do.", es: "La táctica es saber qué hacer cuando hay algo que hacer; la estrategia es saber qué hacer cuando no hay nada que hacer." },
+    { a: "Israel Horowitz", fr: "Un seul mauvais coup efface quarante bons coups.", en: "One bad move nullifies forty good ones.", es: "Una sola mala jugada anula cuarenta buenas." },
+    { a: "Emanuel Lasker", fr: "Sur l’échiquier, le mensonge et l’hypocrisie ne survivent pas longtemps.", en: "On the chessboard, lies and hypocrisy do not survive long.", es: "En el tablero, la mentira y la hipocresía no sobreviven mucho tiempo." }
   ];
   // La citation garde la hauteur de la plus longue déjà affichée : la page ne bouge plus quand elle change
   // (sinon un menu déroulant ouvert plus bas, comme « Voiture » du simulateur, se refermait tout seul)

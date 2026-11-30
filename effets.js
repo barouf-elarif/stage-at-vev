@@ -450,6 +450,25 @@
   function closeBtn() { return '<button type="button" class="fx-close" aria-label="' + L({ fr: "Fermer", en: "Close", es: "Cerrar" }) + '">×</button>'; }
   function wireClose() { var c = panel.querySelector(".fx-close"); if (c) c.addEventListener("click", closePanel); }
   function shake() { if (!panel) return; panel.classList.remove("fx-shake"); void panel.offsetWidth; panel.classList.add("fx-shake"); }
+  // Bouton pour recommencer les boss depuis le début (l'argent, la boutique et la Lucidité sont gardés)
+  var RESET = {
+    label: { fr: "↺ Recommencer depuis le premier boss", en: "↺ Start again from the first boss", es: "↺ Empezar de nuevo desde el primer jefe" },
+    sure: { fr: "Sûr ? Clique encore pour tout recommencer", en: "Sure? Click again to start over", es: "¿Seguro? Haz clic otra vez para empezar de nuevo" },
+    done: { fr: "Les boss sont réinitialisés. Ton argent et tes achats sont gardés.", en: "Bosses reset. Your money and purchases are kept.", es: "Jefes reiniciados. Tu dinero y tus compras se conservan." }
+  };
+  function resetButton() { return '<button type="button" class="fx-reset">' + L(RESET.label) + "</button>"; }
+  function wireReset(key, reopen) {
+    var b = panel.querySelector(".fx-reset");
+    if (!b) return;
+    var armed = false;
+    b.addEventListener("click", function () {
+      if (!armed) { armed = true; b.textContent = L(RESET.sure); b.classList.add("armed"); return; }
+      save(key, 0);
+      reopen();
+      var m = panel.querySelector(".fx-msg");
+      if (m) { m.textContent = L(RESET.done); m.className = "fx-msg good"; }
+    });
+  }
   function pips(n, max, on, off) { var s = ""; for (var i = 0; i < max; i++) s += i < n ? on : off; return s; }
 
   // =====================================================================
@@ -500,8 +519,10 @@
       '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(HT.count) + " : " + kills + " / " + BOSSES.length + '</span></div>' +
       '<p class="fx-insight-line">👁️ ' + L(INSIGHT_NAME) + " : <b>" + insight() + "</b>" + (step ? " · " + L(HT.next7) + step.lv + " : " + L(step.n) : "") + "</p>" +
       '<button type="button" class="fx-next" hidden></button>' +
-      (insight() >= 7 && !B.hidden ? '<button type="button" class="fx-next fx-kos-btn">' + L(HT.kos) + "</button>" : "") + shopButton();
+      (insight() >= 7 && !B.hidden ? '<button type="button" class="fx-next fx-kos-btn">' + L(HT.kos) + "</button>" : "") + shopButton() +
+      (kills > 0 ? resetButton() : "");
     wireClose(); wireShop();
+    wireReset("fx-hunt", function () { cancelAnimationFrame(hunt.raf); huntOpen(0); });
     var kb = panel.querySelector(".fx-kos-btn");
     if (kb) kb.addEventListener("click", function () { cancelAnimationFrame(hunt.raf); huntOpen("kos"); });
     panel.querySelector(".hunt-strike").addEventListener("click", huntStrike);
@@ -618,8 +639,9 @@
       '<div class="gods-pad">' + SYMS.map(function (s) { return '<button type="button" class="gods-key k-' + s.k + '" data-k="' + s.k + '">' + s.g + "</button>"; }).join("") + "</div>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
       '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(GT.count) + " : " + won + " / " + GODS.length + "</span></div>" +
-      '<button type="button" class="fx-next">' + L(GT.start) + "</button>" + shopButton();
+      '<button type="button" class="fx-next">' + L(GT.start) + "</button>" + shopButton() + (won > 0 ? resetButton() : "");
     wireClose(); wireShop();
+    wireReset("fx-gods", function () { cancelAnimationFrame(fight.raf); fightOpen(0); });
     panel.querySelectorAll(".gods-key").forEach(function (b) { b.addEventListener("click", function () { fightPress(b.dataset.k, b); }); });
     panel.querySelector(".fx-next").onclick = function () { this.hidden = true; fight.started = true; fightPrompt(); };
     fightPaint();
