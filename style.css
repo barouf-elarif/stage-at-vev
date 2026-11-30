@@ -2757,3 +2757,7 @@ html[data-theme="astrobot"] .fx-quote cite { color: #7fd0ff; }
 .reset-all.armed { background: #c0392b; color: #fff; border-style: solid; }
 .reset-all.armed .ra-1 { display: none; }
 .reset-all.armed .ra-2 { display: inline; }
+
+/* Astro Bot n'apparaît dans les thèmes secrets qu'après avoir débloqué Astro's Playroom */
+.secret-item[data-needs="astro"] { display: none; }
+html.has-astro .secret-item[data-needs="astro"] { display: flex; }
