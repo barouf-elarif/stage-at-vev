@@ -399,6 +399,23 @@
     }
   }
 
+  // Palesang : le Monstre clérical en arrière-plan (image fournie, teintée en rouge et transparente)
+  var beastEls = [];
+  function showBeast(on) {
+    beastEls.forEach(function (e) { e.remove(); });
+    beastEls = [];
+    if (!on) return;
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      var h = el("div", "ls-beast", '<img src="images/monstre-clerical.webp" alt="">');
+      h.setAttribute("aria-hidden", "true");
+      hero.insertBefore(h, hero.firstChild); beastEls.push(h);
+    }
+    var bg = el("div", "ls-beast-bg", '<img src="images/monstre-clerical.webp" alt="">');
+    bg.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bg); beastEls.push(bg);
+  }
+
   // Petit message au-dessus du compteur
   function bubble(text) {
     var b = el("div", "fx-bubble", null);
@@ -1276,13 +1293,13 @@
     var now = theme();
     if (now === was) return;
     var fxNow = FX.indexOf(now) > -1, fxWas = FX.indexOf(was) > -1;
-    if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); showInsight(false); stopAstro(); endShown = false; }
+    if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); showInsight(false); showBeast(false); stopAstro(); endShown = false; }
     if (QUOTE_ONLY.indexOf(was) > -1) showQuotes(false);
     if (QUOTE_ONLY.indexOf(now) > -1) showQuotes(true);
     if (fxNow) {
       startCanvas(); showQuotes(true); showUi(true);
       if (now === "slime") startSlimes();
-      if (now === "lunesang") showInsight(true);
+      if (now === "lunesang") { showInsight(true); showBeast(true); }
       if (now === "astrobot") startAstro();
       if (was !== null) sweep();   // pas d'éclair au chargement de la page
     }
