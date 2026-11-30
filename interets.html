@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elarif Barouf — Centres d’intérêt</title>
   <meta name="description" content="Les centres d’intérêt d’Elarif Barouf : échecs, jeux vidéo et animés.">
-  <script>try { var m = location.search.match(/[?&]theme=([a-z]+)/); var t = m ? m[1] : localStorage.getItem("theme"); var u = JSON.parse(localStorage.getItem("unlocked") || "[]"); if (["noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","gow3","slime"].indexOf(t) > -1 && u.indexOf(t) < 0) t = null; if (["duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","mur"].indexOf(t) > -1 && u.indexOf("labo") < 0) t = null; if (["light","dark","violet","vert","orange","eclipse","duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","mur","gow3","slime"].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>try { var m = location.search.match(/[?&]theme=([a-z]+)/); var t = m ? m[1] : localStorage.getItem("theme"); var u = JSON.parse(localStorage.getItem("unlocked") || "[]"); if (["noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","gow3","astrobot"].indexOf(t) > -1 && u.indexOf(t) < 0) t = null; if (["duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","mur","slime"].indexOf(t) > -1 && u.indexOf("labo") < 0) t = null; if (["light","dark","violet","vert","orange","eclipse","duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","mur","gow3","slime","astrobot"].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -254,8 +254,8 @@
             <p class="secret-hint"><span data-lang="fr">Énigme : le petit robot a peur du noir. Allume la lumière sur le site, puis réveille-le en l’appelant par son nom : une pression par lettre, à sa place.</span><span data-lang="en">Riddle: the little robot is afraid of the dark. Turn the lights on for the site, then wake it up by calling its name: one press per letter, on its spot.</span><span data-lang="es">Enigma: el pequeño robot tiene miedo a la oscuridad. Enciende la luz del sitio y despiértalo llamándolo por su nombre: una pulsación por letra, en su puesto.</span></p>
           </div>
           <div class="secret-item">
-            <button type="button" class="secret-btn" data-theme-choice="slime" data-secret="slime"><span class="swatch sw-slime"></span><span class="secret-name">Slime Rancher</span></button>
-            <p class="secret-hint"><span data-lang="fr">Énigme : au ranch, les slimes ont toujours faim. Choisis le thème de la couleur de leur légume préféré, puis trouve le slime caché dans mes jeux (il faut voir plus loin que le top 3) et donne-lui trois carottes.</span><span data-lang="en">Riddle: on the ranch, slimes are always hungry. Choose the theme in the colour of their favourite vegetable, then find the slime hidden in my games (look beyond the top 3) and give it three carrots.</span><span data-lang="es">Enigma: en el rancho, los slimes siempre tienen hambre. Elige el tema del color de su verdura favorita, luego encuentra el slime escondido en mis juegos (hay que mirar más allá del top 3) y dale tres zanahorias.</span></p>
+            <button type="button" class="secret-btn" data-theme-choice="astrobot" data-secret="astrobot"><span class="swatch sw-astrobot"></span><span class="secret-name">Astro Bot</span></button>
+            <p class="secret-hint"><span data-lang="fr">Énigme : le vaisseau d’Astro s’est écrasé et ses bots sont perdus ! Avec le thème Astro’s Playroom, retrouve les 3 petits bots cachés dans la page : un en haut, un dans la première partie et un tout en bas.</span><span data-lang="en">Riddle: Astro’s ship has crashed and its bots are lost! With the Astro’s Playroom theme, find the 3 little bots hidden on the page: one at the top, one in the first section and one at the very bottom.</span><span data-lang="es">Enigma: ¡la nave de Astro se ha estrellado y sus bots están perdidos! Con el tema Astro’s Playroom, encuentra los 3 pequeños bots escondidos en la página: uno arriba, uno en la primera sección y uno abajo del todo.</span></p>
           </div>
         </div>
         <div class="secret-col">
@@ -281,6 +281,7 @@
         </div>
       </div>
       <button type="button" class="secret-reset">🔒 <span data-lang="fr">Tout reverrouiller et recommencer</span><span data-lang="en">Lock everything and start again</span><span data-lang="es">Bloquear todo y empezar de nuevo</span></button>
+      <button type="button" class="reset-all">🗑️ <span class="ra-1"><span data-lang="fr">Réinitialiser toute ma progression</span><span data-lang="en">Reset all my progress</span><span data-lang="es">Reiniciar todo mi progreso</span></span><span class="ra-2"><span data-lang="fr">Sûr ? Clique encore : tout sera effacé</span><span data-lang="en">Sure? Click again: everything will be erased</span><span data-lang="es">¿Seguro? Haz clic otra vez: se borrará todo</span></span></button>
       <p class="secret-toast" role="status" aria-live="polite" hidden></p>
     </section>
 
@@ -343,7 +344,9 @@
       <button type="button" class="labo-theme" data-theme-choice="vev">⚡ <span>VEV</span></button>
       <button type="button" class="labo-theme" data-theme-choice="lego">🧱 <span>Lego</span></button>
       <button type="button" class="labo-theme" data-theme-choice="mur">🛡️ <span data-lang="fr">Le Mur</span><span data-lang="en">The Wall</span><span data-lang="es">El Muro</span></button>
+      <button type="button" class="labo-theme" data-theme-choice="slime">🫧 <span>Slime Rancher</span></button>
     </div>
+    <button type="button" class="reset-all">🗑️ <span class="ra-1"><span data-lang="fr">Réinitialiser toute ma progression</span><span data-lang="en">Reset all my progress</span><span data-lang="es">Reiniciar todo mi progreso</span></span><span class="ra-2"><span data-lang="fr">Sûr ? Clique encore : tout sera effacé</span><span data-lang="en">Sure? Click again: everything will be erased</span><span data-lang="es">¿Seguro? Haz clic otra vez: se borrará todo</span></span></button>
   </div>
   <script src="theme.js"></script>
   <script src="premium.js"></script>

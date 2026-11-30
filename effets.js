@@ -14,7 +14,7 @@
   var html = document.documentElement;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
-  var FX = ["lunesang", "gow3", "slime"];
+  var FX = ["lunesang", "gow3", "slime", "astrobot"];
   function theme() { return html.dataset.theme || "auto"; }
   function isFx() { return FX.indexOf(theme()) > -1; }
   function L(o) { return typeof o === "string" ? o : (o[html.lang] || o.fr); }
@@ -72,6 +72,12 @@
       coin: function () { tone(1046, 1568, .1, .1, "square"); }
     }
   };
+  SND.astrobot = {
+    hit: function () { tone(660, 1320, .1, .18, "square"); },
+    miss: function () { tone(220, 90, .3, .2, "sawtooth"); },
+    win: function () { [523, 784, 1046, 1568].forEach(function (f, i) { tone(f, 0, .3, .12, "square", i * .09); }); },
+    coin: function () { tone(1568, 2093, .08, .07, "square"); }
+  };
   function snd(name) { var s = SND[theme()]; if (s && s[name]) s[name](); }
 
   // =====================================================================
@@ -91,6 +97,11 @@
       trail: { shape: "dot", colors: ["#ff7ac8", "#ffd0ec", "#8fd3ff"], g: .05, every: 45 },
       burst: { shape: "dot", colors: ["#ff7ac8", "#ffd0ec", "#8fd3ff", "#ffd36b"], n: 14, power: 3, g: .1 } }
   };
+  // Astro Bot : des étoiles qui scintillent
+  CFG.astrobot = { glow: 6,
+    dust: { shape: "dot", colors: ["#ffffff", "#bfe0ff", "#7fd0ff", "#ffd36b"], r: [.5, 1.8], vy: .08, vx: .1, sway: .1, alpha: [.2, .6], max: 80, density: 18000 },
+    trail: { shape: "dot", colors: ["#7fd0ff", "#ffffff", "#1f6bff"], g: .02, every: 30 },
+    burst: { shape: "dot", colors: ["#ffffff", "#7fd0ff", "#1f6bff", "#ffd36b"], n: 20, power: 3.5, g: .05 } };
   var canvas = null, ctx = null, w = 0, h = 0, parts = [], sparks = [], raf = 0, cfg = null;
   function resize() {
     if (!canvas) return;
@@ -204,6 +215,12 @@
       { a: { fr: "Conseil du ranch", en: "Ranch tip", es: "Consejo del rancho" }, fr: "Les slimes dorés sont rares : attrape-les vite, ils valent une fortune.", en: "Gold slimes are rare: catch them fast, they’re worth a fortune.", es: "Los slimes dorados son raros: atrápalos rápido, valen una fortuna." }
     ]
   };
+  QUOTES.astrobot = [
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro Bot est sorti en 2024 sur PS5.", en: "Astro Bot came out in 2024 on PS5.", es: "Astro Bot salió en 2024 en PS5." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Dans Astro Bot, il faut retrouver plus de 300 bots perdus dans la galaxie.", en: "In Astro Bot, you must find more than 300 bots lost across the galaxy.", es: "En Astro Bot, hay que encontrar más de 300 bots perdidos por la galaxia." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le vaisseau d’Astro a la forme d’une PlayStation 5.", en: "Astro’s mothership is shaped like a PlayStation 5.", es: "La nave de Astro tiene la forma de una PlayStation 5." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro Bot a été élu jeu de l’année aux Game Awards 2024.", en: "Astro Bot was named Game of the Year at The Game Awards 2024.", es: "Astro Bot fue elegido juego del año en The Game Awards 2024." }
+  ];
   QUOTES.bloodborne = [
     { a: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, fr: "Des bêtes partout… Tu finiras comme elles, tôt ou tard.", en: "Beasts all over the shop… You’ll be one of them, sooner or later.", es: "Bestias por todas partes… Tú serás una de ellas, tarde o temprano." },
     { a: "Micolash", fr: "Ah, Kos, ou Kosm, comme le disent certains…", en: "Ah, Kos, or some say Kosm… Do you hear our prayers?", es: "Ah, Kos, o algunos dicen Kosm… ¿Oyes nuestras plegarias?" },
@@ -286,6 +303,7 @@
     gow3: { key: "fx-orbs", icon: "🔴", label: { fr: "Orbes rouges", en: "Red Orbs", es: "Orbes rojos" } },
     slime: { key: "fx-newbucks", icon: "🪙", label: { fr: "Newbucks", en: "Newbucks", es: "Newbucks" } }
   };
+  COUNTER.astrobot = { key: "fx-bots", icon: "🤖", label: { fr: "Bots sauvés", en: "Bots rescued", es: "Bots rescatados" } };
   var counterEl = null;
   function paintCounter() {
     var c = COUNTER[theme()]; if (!counterEl || !c) return;
@@ -414,6 +432,8 @@
     gow3: { fr: "Combat contre les dieux", en: "Fight the gods", es: "Combate contra los dioses" },
     slime: { fr: "Mon ranch", en: "My ranch", es: "Mi rancho" }
   };
+  GAME_ICON.astrobot = "🚀";
+  GAME_NAME.astrobot = { fr: "Sauvetage des bots", en: "Bot rescue", es: "Rescate de bots" };
   var muteBtn = null, gameBtn = null, panel = null, gameStop = null;
   function showUi(on) {
     if (on) {
@@ -913,6 +933,11 @@
       { id: "marche", g: "📈", price: 500, n: { fr: "Bon plan au marché", en: "Market deal", es: "Chollo en el mercado" }, d: { fr: "Tous les plorts rapportent deux fois plus.", en: "All plorts are worth twice as much.", es: "Todos los plorts valen el doble." } }
     ]
   };
+  SHOP.astrobot = [
+    { id: "jetpack", g: "🎒", price: 25, n: { fr: "Réacteur dorsal", en: "Jetpack", es: "Mochila propulsora" }, d: { fr: "5 secondes de plus pour sauver les bots.", en: "5 more seconds to rescue the bots.", es: "5 segundos más para rescatar a los bots." } },
+    { id: "gant", g: "🥊", price: 40, n: { fr: "Gant de boxe à ressort", en: "Spring-loaded boxing glove", es: "Guante de boxeo con muelle" }, d: { fr: "Chaque bot touché compte double.", en: "Every bot you tap counts double.", es: "Cada bot que toques cuenta doble." } },
+    { id: "radar", g: "📡", price: 60, n: { fr: "Radar à bots", en: "Bot radar", es: "Radar de bots" }, d: { fr: "Les bots restent plus longtemps hors des cratères.", en: "Bots stay out of the craters longer.", es: "Los bots se quedan más tiempo fuera de los cráteres." } }
+  ];
   var ST = {
     title: { fr: "Boutique", en: "Shop", es: "Tienda" },
     open: { fr: "🛒 Boutique", en: "🛒 Shop", es: "🛒 Tienda" },
@@ -960,7 +985,108 @@
     });
   }
 
-  var GAMES = { lunesang: { open: function () { huntOpen(); } }, gow3: { open: function () { fightOpen(); } }, slime: { open: ranchOpen } };
+  // =====================================================================
+  // Mini-jeu d'Astro Bot : le sauvetage des bots
+  // Des bots sortent des cratères : les toucher avant qu'ils redescendent. Les aliens font perdre 2 secondes.
+  // =====================================================================
+  var RS = {
+    title: { fr: "Sauvetage des bots", en: "Bot rescue", es: "Rescate de bots" },
+    help: { fr: "Touche les bots 🤖 qui sortent des cratères avant qu’ils redescendent ! Évite les aliens 👾 : ils font perdre 2 secondes.", en: "Tap the bots 🤖 popping out of the craters before they drop back! Avoid the aliens 👾: they cost you 2 seconds.", es: "¡Toca los bots 🤖 que salen de los cráteres antes de que vuelvan a bajar! Evita a los alienígenas 👾: te quitan 2 segundos." },
+    start: { fr: "🚀 Lancer le sauvetage", en: "🚀 Start the rescue", es: "🚀 Empezar el rescate" },
+    again: { fr: "🚀 Rejouer", en: "🚀 Play again", es: "🚀 Jugar otra vez" },
+    score: { fr: "Bots sauvés", en: "Bots rescued", es: "Bots rescatados" },
+    best: { fr: "Record", en: "Best", es: "Récord" },
+    record: { fr: " Nouveau record !", en: " New record!", es: " ¡Nuevo récord!" },
+    alien: { fr: "Aïe, un alien ! −2 s", en: "Ouch, an alien! −2 s", es: "¡Ay, un alienígena! −2 s" }
+  };
+  function rsEnd(n) {
+    var s = n > 1 ? "s" : "";
+    return L({ fr: "Fin du sauvetage : " + n + " bot" + s + " sauvé" + s + " !", en: "Rescue over: " + n + " bot" + s + " rescued!", es: "Fin del rescate: ¡" + n + " bot" + s + " rescatado" + s + "!" });
+  }
+  var rescue = null;
+  function rescueOpen() {
+    var best = load("fx-bots-best", 0), holes = "";
+    for (var i = 0; i < 9; i++) holes += '<button type="button" class="rs-hole" data-i="' + i + '"><span class="rs-pop"></span></button>';
+    rescue = { on: false, score: 0, left: 0, total: 0, spawnT: 0, raf: 0, last: 0 };
+    panel.className = "fx-panel fx-ui fx-rescue";
+    panel.innerHTML = closeBtn() +
+      '<p class="fx-title">🚀 ' + L(RS.title) + "</p>" +
+      '<p class="fx-help">' + L(RS.help) + "</p>" +
+      '<div class="rs-time"><span></span></div><div class="rs-grid">' + holes + "</div>" +
+      '<p class="fx-msg" role="status" aria-live="polite"></p>' +
+      '<div class="fx-foot"><span class="rs-score">' + L(RS.score) + " : 0</span><span class=\"rs-best\">" + L(RS.best) + " : " + best + "</span></div>" +
+      '<button type="button" class="fx-next">' + L(RS.start) + "</button>" + shopButton();
+    wireClose(); wireShop();
+    panel.querySelectorAll(".rs-hole").forEach(function (h) { h.addEventListener("click", function () { rescueHit(h); }); });
+    panel.querySelector(".fx-next").onclick = function () { this.hidden = true; rescueStart(); };
+    gameStop = function () { if (rescue) cancelAnimationFrame(rescue.raf); rescue = null; };
+  }
+  function rescueStart() {
+    rescue.on = true; rescue.score = 0; rescue.total = 20 + (owned("jetpack") ? 5 : 0); rescue.left = rescue.total; rescue.last = 0; rescue.spawnT = 0;
+    panel.querySelector(".fx-msg").textContent = "";
+    panel.querySelector(".rs-score").textContent = L(RS.score) + " : 0";
+    panel.querySelectorAll(".rs-hole").forEach(function (h) { h.dataset.kind = ""; h.classList.remove("up"); });
+    cancelAnimationFrame(rescue.raf);
+    rescue.raf = requestAnimationFrame(rescueLoop);
+  }
+  function rescueLoop(t) {
+    if (!rescue || !panel) return;
+    if (!rescue.last) rescue.last = t;
+    var dt = Math.min(.05, (t - rescue.last) / 1000); rescue.last = t;
+    rescue.left -= dt;
+    panel.querySelector(".rs-time span").style.width = Math.max(0, rescue.left / rescue.total * 100) + "%";
+    var now = t / 1000;
+    panel.querySelectorAll(".rs-hole.up").forEach(function (h) { if (now > +h.dataset.until) { h.classList.remove("up"); h.dataset.kind = ""; } });
+    rescue.spawnT -= dt;
+    if (rescue.spawnT <= 0) {
+      rescue.spawnT = rnd(.45, .8);
+      var free = [].filter.call(panel.querySelectorAll(".rs-hole"), function (h) { return !h.classList.contains("up"); });
+      if (free.length) {
+        // les bots restent moins longtemps quand le temps passe (plus longtemps avec le radar)
+        var stay = (owned("radar") ? 1.6 : 1.1) * (.6 + .4 * rescue.left / rescue.total);
+        var h = pick(free), alien = Math.random() < .15;
+        h.dataset.kind = alien ? "alien" : "bot";
+        h.querySelector(".rs-pop").textContent = alien ? "👾" : "🤖";
+        h.dataset.until = now + stay;
+        h.classList.add("up");
+      }
+    }
+    if (rescue.left <= 0) { rescueEnd(); return; }
+    rescue.raf = requestAnimationFrame(rescueLoop);
+  }
+  function rescueHit(h) {
+    if (!rescue || !rescue.on || !h.classList.contains("up")) return;
+    var msg = panel.querySelector(".fx-msg");
+    h.classList.remove("up");
+    if (h.dataset.kind === "alien") {
+      rescue.left = Math.max(0, rescue.left - 2); snd("miss"); shake();
+      msg.textContent = L(RS.alien); msg.className = "fx-msg bad";
+    } else {
+      var n = owned("gant") ? 2 : 1, r = h.getBoundingClientRect();
+      rescue.score += n; snd("hit");
+      burst(r.left + r.width / 2, r.top + r.height / 2, 16, 3);
+      flyTo(r.left + r.width / 2, r.top + r.height / 2, "bot", function () { addPoints(n); });
+      panel.querySelector(".rs-score").textContent = L(RS.score) + " : " + rescue.score;
+      msg.textContent = "";
+    }
+    h.dataset.kind = "";
+  }
+  function rescueEnd() {
+    rescue.on = false;
+    panel.querySelectorAll(".rs-hole").forEach(function (h) { h.classList.remove("up"); });
+    var best = load("fx-bots-best", 0), rec = rescue.score > best;
+    if (rec) save("fx-bots-best", rescue.score);
+    snd("win");
+    var msg = panel.querySelector(".fx-msg");
+    msg.innerHTML = '<span class="fx-big win">' + rsEnd(rescue.score) + "</span>" + (rec ? L(RS.record) : "");
+    msg.className = "fx-msg good";
+    panel.querySelector(".rs-best").textContent = L(RS.best) + " : " + Math.max(best, rescue.score);
+    var b = panel.querySelector(".fx-next");
+    b.textContent = L(RS.again); b.hidden = false;
+    b.onclick = function () { this.hidden = true; rescueStart(); };
+  }
+
+  var GAMES = { lunesang: { open: function () { huntOpen(); } }, gow3: { open: function () { fightOpen(); } }, slime: { open: ranchOpen }, astrobot: { open: rescueOpen } };
 
   // =====================================================================
   // Clics sur la page : explosion de particules ; orbes rouges pour God of War III
@@ -990,6 +1116,7 @@
     gow3: { fr: "L’OLYMPE EST TOMBÉ", en: "OLYMPUS HAS FALLEN", es: "EL OLIMPO HA CAÍDO" },
     slime: { fr: "Pluie de slimes !", en: "Slime rain!", es: "¡Lluvia de slimes!" }
   };
+  END.astrobot = { fr: "Tous les bots sont à bord !", en: "All the bots are on board!", es: "¡Todos los bots están a bordo!" };
   var endShown = false;
   function checkEnd() {
     if (!isFx() || endShown) return;

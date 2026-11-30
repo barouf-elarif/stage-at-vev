@@ -1,14 +1,14 @@
 // Thèmes du site : menu déroulant + thèmes secrets (page Centres d'intérêt)
 (function () {
   var THEMES = ["light", "dark", "violet", "vert", "orange", "eclipse", "duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "noel",
-                "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "mur", "gow3", "slime"];
+                "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "mur", "gow3", "slime", "astrobot"];
   var menus = document.querySelectorAll(".theme-menu");   // « Thème » et « Thème 2 »
   var buttons = document.querySelectorAll("[data-theme-choice]");
 
   // Thèmes qu'il faut débloquer avant de pouvoir les utiliser
-  var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "slime"];
+  var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot"];
   // Thèmes en test : rangés dans le laboratoire caché, tous débloqués d'un coup avec lui
-  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur"];
+  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime"];
   function keyFor(choice) {
     if (LAB_THEMES.indexOf(choice) > -1) return "labo";
     return LOCKABLE.indexOf(choice) > -1 ? choice : null;
@@ -67,9 +67,9 @@
   //  - Bloodborne : le ciel noir et rouge (thème Éclipse), puis 3 clics sur la place n°1 des jeux
   //  - Astro      : la lumière allumée (thème Clair), puis 5 clics sur la place n°2 des jeux (une par lettre de « ASTRO »)
   //  - God of War : le grand hiver avant le Ragnarök (thème Noël, avec la neige), puis 3 clics sur la place n°3 des jeux
-  //  - Slime Rancher : la couleur des carottes (thème Orange), puis 3 clics sur la place n°8 des jeux (le slime)
+  //  - Astro Bot : avec le thème Astro’s Playroom, retrouver les 3 bots perdus cachés dans la page (voir plus bas)
   var secrets = document.getElementById("secrets");
-  var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
+  var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", astrobot: "Astro Bot", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
   var MSG = {
     unlocked: { fr: "🔓 Thème débloqué : ", en: "🔓 Theme unlocked: ", es: "🔓 Tema desbloqueado: " },
     relocked: { fr: "🔒 Tous les thèmes secrets sont à nouveau verrouillés.", en: "🔒 All secret themes are locked again.", es: "🔒 Todos los temas secretos vuelven a estar bloqueados." }
@@ -90,7 +90,7 @@
     document.documentElement.classList.toggle("has-echecs", isUnlocked("echecs"));
     document.documentElement.classList.toggle("has-premium", isUnlocked("premium"));
     document.documentElement.classList.toggle("has-labo", isUnlocked("labo"));
-    ["bloodborne", "lunesang", "mur", "ragnarok", "gow3", "slime"].forEach(function (id) { document.documentElement.classList.toggle("has-" + id, isUnlocked(id)); });
+    ["bloodborne", "lunesang", "mur", "ragnarok", "gow3", "astro", "astrobot"].forEach(function (id) { document.documentElement.classList.toggle("has-" + id, isUnlocked(id)); });
   }
 
   function toast(text) {
@@ -251,12 +251,6 @@
       if (secrets.hidden || isUnlocked("echecs") || !blackTime) return;
       if (Date.now() - blackTime < 4000) { blackTime = 0; unlock("echecs"); }
     });
-    // Slime Rancher : thème Orange (la couleur des carottes), puis 3 carottes au slime (place n°8 des jeux)
-    var slimeRank = document.querySelectorAll("#jeux .top3.top-rest > li .rank")[4];
-    onClicks(slimeRank, 3, function () {
-      if (secrets.hidden || isUnlocked("slime")) return;
-      if (currentTheme() === "orange") unlock("slime"); else toast(WRONG.slime[lang()]);
-    });
     onClicks(top[2], 3, function () {
       if (secrets.hidden || isUnlocked("ragnarok")) return;
       if (currentTheme() === "noel") unlock("ragnarok"); else toast(WRONG.ragnarok[lang()]);
@@ -364,6 +358,64 @@
     });
   }
 
+  // ===== Astro Bot : le vaisseau s'est écrasé, 3 bots sont perdus =====
+  // Avec le thème Astro's Playroom (débloqué), 3 petits bots se cachent dans la page :
+  // dans l'en-tête, dans la première partie et dans le pied de page. Les retrouver tous débloque Astro Bot.
+  var AB_SPOTS = [".hero", "main .card", "footer"];
+  function getAb() { try { return JSON.parse(localStorage.getItem("ab-found") || "[]"); } catch (e) { return []; } }
+  function placeLostBots() {
+    document.querySelectorAll(".ab-lost").forEach(function (b) { b.remove(); });
+    if (currentTheme() !== "astro" || !isUnlocked("astro") || isUnlocked("astrobot")) return;
+    var found = getAb();
+    AB_SPOTS.forEach(function (sel, i) {
+      if (found.indexOf(i) > -1) return;
+      var host = document.querySelector(sel);
+      if (!host) return;
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ab-lost ab-lost-" + i; b.setAttribute("aria-label", "bot"); b.textContent = "🤖";
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var f = getAb();
+        if (f.indexOf(i) < 0) f.push(i);
+        try { localStorage.setItem("ab-found", JSON.stringify(f)); } catch (err) {}
+        b.classList.add("found");
+        setTimeout(function () { b.remove(); }, 500);
+        if (f.length >= AB_SPOTS.length) unlock("astrobot");
+        else toast({ fr: "🤖 Bot retrouvé ! (", en: "🤖 Bot found! (", es: "🤖 ¡Bot encontrado! (" }[lang()] + f.length + "/" + AB_SPOTS.length + ")");
+      });
+      host.appendChild(b);
+    });
+  }
+  new MutationObserver(placeLostBots).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  setTimeout(placeLostBots, 0);
+
+  // ===== Réinitialiser toute la progression (deux clics pour confirmer) =====
+  // Efface les thèmes débloqués, les objets trouvés, les mini-jeux, l'argent, la boutique, les puzzles et les réglages du simulateur.
+  // La langue choisie est gardée.
+  var RESET_KEYS = ["unlocked", "secrets", "eggs", "theme", "premium-mute"];
+  var RESET_PREFIX = ["fx-", "premium-puzzles", "sim-", "ab-"];
+  function resetAll() {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (RESET_KEYS.indexOf(k) > -1 || RESET_PREFIX.some(function (p) { return k.indexOf(p) === 0; })) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    location.href = location.pathname;   // recharger la page sans thème
+  }
+  document.querySelectorAll(".reset-all").forEach(function (b) {
+    var armed = false, timer = null;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!armed) {
+        armed = true; b.classList.add("armed");
+        clearTimeout(timer); timer = setTimeout(function () { armed = false; b.classList.remove("armed"); }, 5000);
+        return;
+      }
+      resetAll();
+    });
+  });
+
   // ===== Laboratoire caché (thèmes en test) =====
   // Pour l'ouvrir la première fois : rester appuyé 3 secondes sur le « © » tout en bas de la page
   // (ça marche aussi au doigt sur téléphone), ou taper « labo » au clavier n'importe où.
@@ -425,7 +477,7 @@
 
   // ===== Bouton à côté des drapeaux : tout débloquer / tout verrouiller =====
   var lockAll = document.querySelector(".lock-all");
-  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "slime", "labo"];
+  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "labo"];
   var LOCK_MSG = {
     open:   { fr: "🔓 Tous les thèmes sont débloqués !", en: "🔓 All themes are unlocked!", es: "🔓 ¡Todos los temas están desbloqueados!" },
     closed: { fr: "🔒 Tous les thèmes sont verrouillés.", en: "🔒 All themes are locked.", es: "🔒 Todos los temas están bloqueados." },
