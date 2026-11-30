@@ -183,8 +183,8 @@
     lunesang: [
       { a: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, fr: "Un cadavre… devrait rester bien sagement mort.", en: "A corpse… should be left well alone.", es: "Un cadáver… debería quedarse quieto." },
       { a: "Bloodborne", fr: "Craignez le sang ancien.", en: "Fear the Old Blood.", es: "Teme a la sangre antigua." },
-      { a: { fr: "Eileen la Corneille", en: "Eileen the Crow", es: "Eileen la Cuerva" }, fr: "Un chasseur doit chasser.", en: "A hunter must hunt.", es: "Un cazador debe cazar." },
-      { a: { fr: "Note d’un chasseur", en: "A hunter’s note", es: "Nota de un cazador" }, fr: "Cherche le sang pâle pour transcender la chasse.", en: "Seek paleblood to transcend the hunt.", es: "Busca la sangre pálida para trascender la caza." },
+      { a: { fr: "Eileen la Corneille", en: "Eileen the Crow", es: "Eileen la Cuerva" }, fr: "Un chasseur doit savoir chasser.", en: "A hunter must hunt.", es: "Un cazador debe cazar." },
+      { a: { fr: "Note d’un chasseur", en: "A hunter’s note", es: "Nota de un cazador" }, fr: "Trouver le Palesang pour transcender la chasse.", en: "Seek paleblood to transcend the hunt.", es: "Busca la sangre pálida para trascender la caza." },
       { a: { fr: "La Poupée", en: "The Doll", es: "La Muñeca" }, fr: "Puisses-tu trouver ta valeur dans le monde éveillé.", en: "May you find your worth in the waking world.", es: "Que encuentres tu valía en el mundo de la vigilia." }
     ],
     gow3: [
@@ -206,7 +206,7 @@
   };
   QUOTES.bloodborne = [
     { a: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, fr: "Des bêtes partout… Tu finiras comme elles, tôt ou tard.", en: "Beasts all over the shop… You’ll be one of them, sooner or later.", es: "Bestias por todas partes… Tú serás una de ellas, tarde o temprano." },
-    { a: "Micolash", fr: "Ah, Kos, ou certains disent Kosm… Entends-tu nos prières ?", en: "Ah, Kos, or some say Kosm… Do you hear our prayers?", es: "Ah, Kos, o algunos dicen Kosm… ¿Oyes nuestras plegarias?" },
+    { a: "Micolash", fr: "Ah, Kos, ou Kosm, comme le disent certains…", en: "Ah, Kos, or some say Kosm… Do you hear our prayers?", es: "Ah, Kos, o algunos dicen Kosm… ¿Oyes nuestras plegarias?" },
     { a: { fr: "La Poupée", en: "The Doll", es: "La Muñeca" }, fr: "Bonjour, bon chasseur. Je suis une poupée, ici dans ce rêve pour veiller sur toi.", en: "Hello, good hunter. I am a Doll, here in this dream to look after you.", es: "Hola, buen cazador. Soy una muñeca, aquí en este sueño para cuidar de ti." },
     { a: { fr: "Maître Willem", en: "Master Willem", es: "Maestro Willem" }, fr: "Nous sommes nés du sang, faits hommes par le sang, défaits par le sang.", en: "We are born of the blood, made men by the blood, undone by the blood.", es: "Nacemos de la sangre, la sangre nos hace hombres, la sangre nos deshace." },
     { a: "Gehrman", fr: "Ce soir, Gehrman se joint à la chasse.", en: "Tonight, Gehrman joins the hunt.", es: "Esta noche, Gehrman se une a la caza." }
