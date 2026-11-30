@@ -280,6 +280,7 @@
     });
   }
   window.premiumChime = chime;
+  window.premiumClack = clack;
   function showMute(on) {
     if (on && !muteBtn) {
       muteBtn = document.createElement("button");
