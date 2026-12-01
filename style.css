@@ -2970,6 +2970,42 @@ html[data-theme="bloodborne"] .fx-quote { text-shadow: 0 2px 6px rgba(0,0,0,.95)
 /* Logo Astro Bot : le robot du thème dans l'espace, avec une planète à anneau */
 .sw-astrobot { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a1640'/%3E%3Cstop offset='1' stop-color='%231f3f9c'/%3E%3C/linearGradient%3E%3CradialGradient id='e' cx='.5' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23e6f8ff'/%3E%3Cstop offset='1' stop-color='%233fc4ff'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='40' height='40' fill='url(%23s)'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='5' cy='6' r='.8'/%3E%3Ccircle cx='34' cy='5' r='.7'/%3E%3Ccircle cx='32' cy='14' r='.5'/%3E%3Ccircle cx='7' cy='17' r='.5'/%3E%3C/g%3E%3Ccircle cx='33' cy='33' r='6' fill='%23ff8a3d'/%3E%3Cellipse cx='33' cy='33' rx='9' ry='2.2' fill='none' stroke='%23ffd36b' stroke-width='1.2' transform='rotate(-18 33 33)'/%3E%3Cline x1='19' y1='9' x2='19' y2='4.5' stroke='%23c9d8f5' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='4' r='2' fill='%23ffb347'/%3E%3Crect x='7' y='9' width='24' height='19' rx='7' fill='%23f4f7ff' stroke='%231f6bff' stroke-width='1.4'/%3E%3Crect x='10' y='12.5' width='18' height='11' rx='5' fill='%230f1a3d'/%3E%3Crect x='13' y='15' width='3.6' height='5' rx='1.8' fill='url(%23e)'/%3E%3Crect x='21.4' y='15' width='3.6' height='5' rx='1.8' fill='url(%23e)'/%3E%3Cpath d='M16.5 21.6 Q19 23.2 21.5 21.6' stroke='%237fd0ff' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='9.4' cy='22' r='1.4' fill='%23ff9f43'/%3E%3Ccircle cx='28.6' cy='22' r='1.4' fill='%23ff9f43'/%3E%3Crect x='13' y='28' width='12' height='7' rx='3' fill='%23f4f7ff' stroke='%231f6bff' stroke-width='1.2'/%3E%3Ccircle cx='19' cy='31.5' r='1.5' fill='%231f6bff'/%3E%3C/svg%3E") center / cover; }
 
+/* ===================== God of War III : décor de l'Olympe (aucun personnage) ===================== */
+html[data-theme="gow3"] .hero > .container { position: relative; z-index: 3; }
+.gw-olympus { position: absolute; right: 2%; bottom: 0; height: 92%; width: min(520px, 46vw); z-index: 0; pointer-events: none; opacity: .9; }
+.gw-olympus svg { display: block; width: 100%; height: 100%; }
+.gw-clouds { position: absolute; left: -50%; right: -50%; top: 22%; height: 26%; z-index: 1; pointer-events: none; opacity: .35;
+  background: radial-gradient(ellipse 12% 40% at 10% 50%, #e8dcd8 0 60%, transparent 70%), radial-gradient(ellipse 16% 45% at 32% 60%, #d8c8c8 0 60%, transparent 70%),
+              radial-gradient(ellipse 10% 35% at 55% 45%, #e8dcd8 0 60%, transparent 70%), radial-gradient(ellipse 14% 40% at 78% 58%, #d8c8c8 0 60%, transparent 70%);
+  filter: blur(6px); animation: gw-drift 60s linear infinite; }
+.gw-clouds-2 { top: 48%; height: 20%; opacity: .25; animation-duration: 90s; animation-direction: reverse; }
+@keyframes gw-drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+.gw-brazier { position: absolute; bottom: 8%; width: 34px; z-index: 2; pointer-events: none; }
+.gw-brazier-l { left: calc(50% - 205px); } .gw-brazier-r { left: calc(50% + 171px); }
+.gw-brazier svg { display: block; width: 100%; filter: drop-shadow(0 0 10px rgba(255,140,40,.8)); }
+.gw-flame { transform-origin: 20px 44px; animation: gw-flame .35s ease-in-out infinite alternate; }
+@keyframes gw-flame { from { transform: scale(.9, .85); } to { transform: scale(1.05, 1.1); } }
+.gw-sky-bolt { position: absolute; top: 0; width: 34px; height: 55%; z-index: 0; pointer-events: none; animation: gw-skybolt .7s ease-out forwards; }
+.gw-sky-bolt svg { width: 100%; height: 100%; fill: #f4f6ff; filter: drop-shadow(0 0 10px #9fb6ff); }
+@keyframes gw-skybolt { 0% { opacity: 0; } 8%, 22% { opacity: 1; } 15% { opacity: .2; } 100% { opacity: 0; } }
+html[data-theme="gow3"] .hero.gw-flashing::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: rgba(220,230,255,.18); animation: fx-fade .6s ease-out forwards; }
+@media (max-width: 700px) { .gw-olympus { width: 70vw; opacity: .6; } .gw-brazier { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gw-clouds, .gw-flame { animation: none; } }
+@media print { .gw-olympus, .gw-clouds, .gw-brazier, .gw-sky-bolt { display: none !important; } }
+
+/* Fond de page en marbre veiné */
+html[data-theme="gow3"] body { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%23b9ad99' stroke-width='1.2' opacity='.35'%3E%3Cpath d='M-10 40 C60 70 90 20 160 60 S260 40 320 90'/%3E%3Cpath d='M-10 180 C40 160 110 210 170 170 S270 200 320 160'/%3E%3Cpath d='M80 -10 C100 60 60 120 120 180 S110 260 150 320'/%3E%3C/g%3E%3C/svg%3E") fixed, radial-gradient(ellipse 80% 40% at 50% 0%, rgba(179,18,31,.08), transparent 70%) fixed, #ebe5da; }
+
+/* Côtés de la page : colonne et amphore à gauche, colonne brisée à droite */
+@media (min-width: 1180px) {
+  html[data-theme="gow3"] body::before, html[data-theme="gow3"] body::after {
+    content: ""; position: fixed; top: 0; bottom: 0; z-index: -1; pointer-events: none; width: calc((100vw - 940px) / 2);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='720' viewBox='0 0 200 720'%3E%3Cg fill='%23c9bfae'%3E%3Crect x='40' y='60' width='120' height='18' rx='3'/%3E%3Cpath d='M50 78 H150 L140 96 H60Z'/%3E%3Crect x='62' y='96' width='76' height='520'/%3E%3Cpath d='M60 616 H140 L150 636 H50Z'/%3E%3Crect x='36' y='636' width='128' height='20' rx='3'/%3E%3C/g%3E%3Cg stroke='%23a89c88' stroke-width='3'%3E%3Cline x1='74' y1='100' x2='74' y2='612'/%3E%3Cline x1='88' y1='100' x2='88' y2='612'/%3E%3Cline x1='100' y1='100' x2='100' y2='612'/%3E%3Cline x1='112' y1='100' x2='112' y2='612'/%3E%3Cline x1='126' y1='100' x2='126' y2='612'/%3E%3C/g%3E%3Cpath d='M30 62 C30 40 60 40 60 62 M140 62 C140 40 170 40 170 62' fill='none' stroke='%23c9bfae' stroke-width='8'/%3E%3Cg transform='translate(100 655)'%3E%3Cpath d='M-18 0 H18 L14 6 C30 14 32 40 20 54 C14 60 -14 60 -20 54 C-32 40 -30 14 -14 6Z' fill='%23a8481c'/%3E%3Cpath d='M-22 26 H22' stroke='%231a1512' stroke-width='4'/%3E%3Cpath d='M-14 6 C-24 10 -26 20 -20 22 M14 6 C24 10 26 20 20 22' fill='none' stroke='%23a8481c' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") center bottom / min(180px, 80%) auto no-repeat;
+  }
+  html[data-theme="gow3"] body::before { left: 0; }
+  html[data-theme="gow3"] body::after { right: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='720' viewBox='0 0 200 720'%3E%3Cg fill='%23c9bfae'%3E%3Cpath d='M62 300 L84 290 L96 306 L110 286 L138 298 V616 H62Z'/%3E%3Cpath d='M60 616 H140 L150 636 H50Z'/%3E%3Crect x='36' y='636' width='128' height='20' rx='3'/%3E%3Cg transform='rotate(-24 70 676)'%3E%3Crect x='18' y='664' width='90' height='26' rx='4'/%3E%3C/g%3E%3Cpath d='M130 660 L160 650 L172 668 L150 680Z'/%3E%3Ccircle cx='176' cy='690' r='8'/%3E%3C/g%3E%3Cg stroke='%23a89c88' stroke-width='3'%3E%3Cline x1='74' y1='300' x2='74' y2='612'/%3E%3Cline x1='88' y1='296' x2='88' y2='612'/%3E%3Cline x1='100' y1='304' x2='100' y2='612'/%3E%3Cline x1='112' y1='292' x2='112' y2='612'/%3E%3Cline x1='126' y1='298' x2='126' y2='612'/%3E%3C/g%3E%3C/svg%3E"); }
+}
+
 /* ===================== Eau, Lave et Eau & Lave (thèmes en test du laboratoire) ===================== */
 /* Les décors de l'en-tête restent derrière le texte, les drapeaux et le menu */
 html[data-theme="eau"] .hero, html[data-theme="lave"] .hero, html[data-theme="eaulave"] .hero { position: relative; overflow: hidden; isolation: isolate; }

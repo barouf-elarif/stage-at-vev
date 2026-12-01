@@ -433,6 +433,45 @@
     beastEls.push(b, c);
   }
 
+  // God of War III : l'Olympe au loin (montagne et temple doré), nuages, éclairs et braseros (aucun personnage)
+  var OLYMPUS = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+    '<defs><linearGradient id="gwm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a52"/><stop offset="1" stop-color="#1c1620"/></linearGradient>' +
+    '<radialGradient id="gwg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle cx="205" cy="52" r="60" fill="url(#gwg)"/>' +
+    '<path d="M0 300 L70 210 L110 228 L160 120 L188 96 L205 62 L222 96 L250 120 L300 206 L340 186 L400 260 L400 300Z" fill="url(#gwm)"/>' +
+    '<path d="M160 120 L188 96 L205 62 L222 96 L250 120 L232 116 L214 98 L205 104 L196 98 L178 116Z" fill="#e8e0f0" opacity=".55"/>' +
+    '<g fill="#f3d77a"><path d="M186 62 L205 50 L224 62Z"/><rect x="187" y="62" width="36" height="3"/>' +
+    '<rect x="189" y="65" width="3" height="12"/><rect x="196" y="65" width="3" height="12"/><rect x="203" y="65" width="3" height="12"/><rect x="210" y="65" width="3" height="12"/><rect x="217" y="65" width="3" height="12"/>' +
+    '<rect x="185" y="77" width="40" height="3"/></g></svg>';
+  var BRAZIER = '<svg viewBox="0 0 40 80" aria-hidden="true"><path class="gw-flame" d="M20 4 C30 18 28 26 24 34 C30 30 32 24 31 20 C36 30 32 42 20 44 C8 42 4 30 9 20 C8 26 10 30 16 34 C12 24 12 16 20 4Z" fill="#ff8a1a"/>' +
+    '<path class="gw-flame" d="M20 18 C25 26 24 32 20 38 C16 32 15 26 20 18Z" fill="#ffd27a"/>' +
+    '<path d="M6 42 H34 L30 52 H10Z" fill="#2a1f18"/><rect x="18" y="52" width="4" height="20" fill="#2a1f18"/><path d="M10 72 H30 L26 78 H14Z" fill="#2a1f18"/></svg>';
+  var gwEls = [], gwBoltT = 0;
+  function showGow(on) {
+    clearTimeout(gwBoltT);
+    gwEls.forEach(function (e) { e.remove(); });
+    gwEls = [];
+    if (!on) return;
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var o = el("div", "gw-olympus", OLYMPUS);
+    var c1 = el("div", "gw-clouds"), c2 = el("div", "gw-clouds gw-clouds-2");
+    var bl = el("div", "gw-brazier gw-brazier-l", BRAZIER), br = el("div", "gw-brazier gw-brazier-r", BRAZIER);
+    [o, c1, c2, bl, br].forEach(function (e) { e.setAttribute("aria-hidden", "true"); hero.insertBefore(e, hero.firstChild); gwEls.push(e); });
+    if (!calm) gwBoltT = setTimeout(gwBolt, rnd(2500, 5000));
+  }
+  // Un éclair frappe au loin, derrière l'Olympe
+  function gwBolt() {
+    var hero = document.querySelector(".hero");
+    if (!hero || theme() !== "gow3") return;
+    var x = rnd(55, 95), b = el("div", "gw-sky-bolt", '<svg viewBox="0 0 40 160" preserveAspectRatio="none"><path d="M24 0 L10 64 L22 64 L6 160 L32 52 L20 52 L30 0Z"/></svg>');
+    b.style.left = x + "%";
+    hero.insertBefore(b, hero.firstChild);
+    hero.classList.add("gw-flashing");
+    setTimeout(function () { b.remove(); hero.classList.remove("gw-flashing"); }, 700);
+    gwBoltT = setTimeout(gwBolt, rnd(5000, 11000));
+  }
+
   // Petit message au-dessus du compteur
   function bubble(text) {
     var b = el("div", "fx-bubble", null);
@@ -1321,6 +1360,7 @@
       if (was !== null) sweep();   // pas d'éclair au chargement de la page
     }
     showBeast(now === "bloodborne");   // le Monstre clérical vit dans le thème Bloodborne
+    showGow(now === "gow3");
     was = now;
   }
   new MutationObserver(update).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
