@@ -3330,3 +3330,44 @@ html[data-theme="ds3"] footer { color: #7d7466; }
 @media (max-width: 700px) { html[data-theme="ds3"] .hero::after { left: auto; right: 6%; width: 80px; height: 100px; } html[data-theme="ds3"] .hero::before { left: auto; right: -120px; } }
 @media (prefers-reduced-motion: reduce) { html[data-theme="ds3"] body::after, html[data-theme="ds3"] .hero::before, html[data-theme="ds3"] .hero::after { animation: none; } }
 @media print { html[data-theme="ds3"] body::after, html[data-theme="ds3"] .hero::before, html[data-theme="ds3"] .hero::after { display: none; } }
+
+/* ===================== Dark Souls III, thème secret : mini-jeu, âmes, vitrines, énigme ===================== */
+html[data-theme="ds3"] { --fx-bg: #14120f; --fx-fg: #e8dcc8; --fx-border: #d9822b; --fx-accent: #d9822b; --fx-gold: #e3cc8f; --fx-muted: #9d9382; }
+html[data-theme="ds3"] .fx-quote { border-left-color: #d9822b; color: #e8dcc8; font-family: Georgia, serif; }
+html[data-theme="ds3"] .fx-quote cite { color: #e3cc8f; }
+.fx-end-ds3 { background: linear-gradient(180deg, transparent, rgba(14,12,10,.88) 25%, rgba(14,12,10,.88) 75%, transparent); }
+.fx-end-ds3 span { color: #e3cc8f; font-family: Georgia, serif; font-weight: 400; letter-spacing: .18em; text-shadow: 0 0 18px #d9822b, 0 2px 0 #0b0a08; }
+.fx-sweep-ds3 { background: radial-gradient(circle at 50% 70%, rgba(255,170,70,.7), rgba(217,130,43,.3) 40%, transparent 75%); animation: fx-fade 1.3s ease-out forwards; }
+
+/* Le mini-jeu : un anneau de braise qui se resserre sur un cercle doré */
+.fx-ds3 .ds-hp span { background: linear-gradient(90deg, #a8652a, #f09a3e); }
+.ds-arena { position: relative; height: 150px; margin: 6px 0 10px; border-radius: 8px; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(217,130,43,.18), transparent 60%), #0f0d0b; border: 1px solid #3a332a; }
+.ds-target, .ds-ring { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; border-radius: 50%; transform: translate(-50%, -50%); }
+.ds-target { border: 3px solid #e3cc8f; box-shadow: 0 0 14px rgba(227,204,143,.5), inset 0 0 12px rgba(227,204,143,.3); }
+.ds-ring { border: 3px solid #d9822b; transform: translate(-50%, -50%) scale(3); box-shadow: 0 0 10px rgba(217,130,43,.6); }
+.ds-ring.ok { border-color: #fff3d6; box-shadow: 0 0 18px rgba(255,243,214,.9); }
+.ds-roll { display: block; width: 100%; padding: 10px; margin-bottom: 6px; cursor: pointer; font: inherit; font-family: Georgia, serif; letter-spacing: .1em; text-transform: uppercase;
+  background: #1c1915; color: #e3cc8f; border: 1px solid #d9822b; border-radius: 4px; box-shadow: inset 0 0 12px rgba(217,130,43,.2); }
+.ds-roll:active { transform: scale(.98); background: #2a241d; }
+
+/* Vitrines : carte « Les Seigneurs des cendres » à gauche, messages au sol à droite */
+.sc-card.sc-ds3 { border-radius: 2px; background: #14120f; color: #e3cc8f; border: 1px solid #d9822b; font-family: Georgia, serif; letter-spacing: .04em;
+  box-shadow: 0 0 0 3px #14120f, 0 0 0 4px #5a4c3a, 0 12px 30px rgba(0,0,0,.6), 0 0 26px rgba(217,130,43,.3); }
+.sc-card.sc-ds3:hover { box-shadow: 0 0 0 3px #14120f, 0 0 0 4px #8a7240, 0 12px 30px rgba(0,0,0,.6), 0 0 38px rgba(240,154,62,.6); }
+.sc-ds3 .sc-ico { filter: drop-shadow(0 0 10px rgba(255,140,40,.9)); animation: ds3-feu 1.8s ease-in-out infinite alternate; }
+.sc-ds3 .sc-sub { color: #9d9382; opacity: 1; }
+.sc-show.sc-ds3 { border-radius: 2px; text-align: center; font-family: Georgia, serif; color: #d8d0c0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(217,130,43,.16), transparent 70%), #14120f; border: 1px solid #3a332a; box-shadow: inset 0 0 22px rgba(0,0,0,.7), 0 12px 30px rgba(0,0,0,.55); }
+.sc-ds3 .sc-head { color: #9d9382; }
+.sc-ds3 .sc-note { font-size: .95rem; line-height: 1.45; color: #ffcf8a; text-shadow: 0 0 8px rgba(255,140,40,.85), 0 0 2px #ff8a2a; transition: opacity .4s; }
+.sc-ds3 .sc-note.out { opacity: 0; }
+.sc-ds3 .sc-sign { color: #7d7466; }
+
+/* Bouton du thème secret et son aperçu : le feu de camp dans la nuit */
+.sw-ds3 { background: radial-gradient(circle at 50% 72%, #ffd27a 0 10%, #ff7a1a 20%, rgba(217,130,43,.35) 40%, transparent 60%), linear-gradient(180deg, #2a251f, #12100d); }
+.secret-btn[data-secret="ds3"] { border-color: #d9822b; }
+/* Énigme : l'appui long sur Dark Souls III rallume le feu petit à petit */
+.ds3-kindling { animation: ds3-kindle 3s linear forwards; border-radius: 10px; }
+@keyframes ds3-kindle { from { box-shadow: 0 0 0 0 rgba(217,130,43,0); } to { box-shadow: 0 0 0 3px rgba(240,154,62,.9), 0 0 34px 8px rgba(255,140,40,.7); } }
+@media (prefers-reduced-motion: reduce) { .sc-ds3 .sc-ico { animation: none; } }

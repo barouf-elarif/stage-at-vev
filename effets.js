@@ -14,7 +14,7 @@
   var html = document.documentElement;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
-  var FX = ["lunesang", "gow3", "slime", "astrobot"];
+  var FX = ["lunesang", "gow3", "slime", "astrobot", "ds3"];
   function theme() { return html.dataset.theme || "auto"; }
   function isFx() { return FX.indexOf(theme()) > -1; }
   function L(o) { return typeof o === "string" ? o : (o[html.lang] || o.fr); }
@@ -78,6 +78,13 @@
     win: function () { [523, 784, 1046, 1568].forEach(function (f, i) { tone(f, 0, .3, .12, "square", i * .09); }); },
     coin: function () { tone(1568, 2093, .08, .07, "square"); }
   };
+  // Dark Souls III : métal, roulade et cloche lointaine
+  SND.ds3 = {
+    hit: function () { noise(.1, .55, 3500, "highpass"); tone(520, 260, .25, .18, "triangle"); },
+    miss: function () { noise(.35, .7, 200); tone(90, 50, .5, .25, "sawtooth"); },
+    win: function () { [131, 196, 262, 330].forEach(function (f, i) { tone(f, 0, 2.2, .12, "sine", i * .18); }); },
+    coin: function () { tone(400, 1200, .25, .07, "sine"); }
+  };
   // vibrations au téléphone (tactile.js), en même temps que les sons
   var VIBE = { hit: 20, miss: [90], win: [60, 40, 60, 40, 120], coin: 8 };
   function snd(name) { var s = SND[theme()]; if (s && s[name]) s[name](); if (window.vibe) window.vibe(VIBE[name]); }
@@ -104,6 +111,11 @@
     dust: { shape: "dot", colors: ["#ffffff", "#bfe0ff", "#7fd0ff", "#ffd36b"], r: [.5, 1.8], vy: .08, vx: .1, sway: .1, alpha: [.2, .6], max: 80, density: 18000 },
     trail: { shape: "dot", colors: ["#7fd0ff", "#ffffff", "#1f6bff"], g: .02, every: 30 },
     burst: { shape: "dot", colors: ["#ffffff", "#7fd0ff", "#1f6bff", "#ffd36b"], n: 20, power: 3.5, g: .05 } };
+  // Dark Souls III : des braises qui montent (la cendre qui tombe est dans style.css)
+  CFG.ds3 = { glow: 6,
+    dust: { shape: "dot", colors: ["#ff8a2a", "#ffb347", "#d9822b", "#bfb19a"], r: [.6, 1.8], vy: -.35, vx: .25, sway: .35, alpha: [.25, .5], max: 50, density: 26000 },
+    trail: { shape: "dot", colors: ["#ffb347", "#ff8a2a", "#e3cc8f"], g: -.03, every: 32 },
+    burst: { shape: "dot", colors: ["#fff3d6", "#ffb347", "#ff8a2a", "#e3cc8f"], n: 22, power: 3.8, g: -.02 } };
   var canvas = null, ctx = null, w = 0, h = 0, parts = [], sparks = [], raf = 0, cfg = null;
   function resize() {
     if (!canvas) return;
@@ -223,6 +235,14 @@
     { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le vaisseau d’Astro a la forme d’une PlayStation 5.", en: "Astro’s mothership is shaped like a PlayStation 5.", es: "La nave de Astro tiene la forma de una PlayStation 5." },
     { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Astro Bot a été élu jeu de l’année aux Game Awards 2024.", en: "Astro Bot was named Game of the Year at The Game Awards 2024.", es: "Astro Bot fue elegido juego del año en The Game Awards 2024." }
   ];
+  QUOTES.ds3 = [
+    { a: { fr: "Introduction", en: "Opening", es: "Introducción" }, fr: "La cendre cherche la braise.", en: "Ash seeketh embers.", es: "La ceniza busca ascuas." },
+    { a: { fr: "La Gardienne du feu", en: "The Fire Keeper", es: "La Guardiana del Fuego" }, fr: "Bienvenue près du feu, Sans-braise. Je suis la Gardienne du feu.", en: "Welcome to the bonfire, Unkindled One. I am a Fire Keeper.", es: "Bienvenido a la hoguera, Deshecho. Soy la Guardiana del Fuego." },
+    { a: "Solaire", fr: "Louange au soleil !", en: "Praise the Sun!", es: "¡Alabado sea el sol!" },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Dark Souls III est sorti en 2016, chez FromSoftware, dirigé par Hidetaka Miyazaki.", en: "Dark Souls III came out in 2016, from FromSoftware, directed by Hidetaka Miyazaki.", es: "Dark Souls III salió en 2016, de FromSoftware, dirigido por Hidetaka Miyazaki." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le dernier boss, l’Âme des cendres, réunit tous les anciens Seigneurs du feu.", en: "The final boss, the Soul of Cinder, holds every past Lord of Cinder.", es: "El jefe final, el Alma de Ceniza, reúne a todos los antiguos Señores de la Ceniza." },
+    { a: { fr: "Conseil", en: "Tip", es: "Consejo" }, fr: "Si tu meurs, retourne chercher tes âmes là où tu es tombé.", en: "If you die, go back for your souls where you fell.", es: "Si mueres, vuelve a por tus almas donde caíste." }
+  ];
   QUOTES.bloodborne = [
     { a: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, fr: "Des bêtes partout… Tu finiras comme elles, tôt ou tard.", en: "Beasts all over the shop… You’ll be one of them, sooner or later.", es: "Bestias por todas partes… Tú serás una de ellas, tarde o temprano." },
     { a: "Micolash", fr: "Ah, Kos, ou Kosm, comme le disent certains…", en: "Ah, Kos, or some say Kosm… Do you hear our prayers?", es: "Ah, Kos, o algunos dicen Kosm… ¿Oyes nuestras plegarias?" },
@@ -316,6 +336,7 @@
     slime: { key: "fx-newbucks", icon: "🪙", label: { fr: "Newbucks", en: "Newbucks", es: "Newbucks" } }
   };
   COUNTER.astrobot = { key: "fx-bots", icon: "🤖", label: { fr: "Bots sauvés", en: "Bots rescued", es: "Bots rescatados" } };
+  COUNTER.ds3 = { key: "fx-souls", icon: "✨", label: { fr: "Âmes", en: "Souls", es: "Almas" } };
   var counterEl = null;
   function paintCounter() {
     var c = COUNTER[theme()]; if (!counterEl || !c) return;
@@ -518,6 +539,8 @@
   };
   GAME_ICON.astrobot = "🚀";
   GAME_NAME.astrobot = { fr: "Sauvetage des bots", en: "Bot rescue", es: "Rescate de bots" };
+  GAME_ICON.ds3 = "⚔️";
+  GAME_NAME.ds3 = { fr: "Les Seigneurs des cendres", en: "Lords of Cinder", es: "Señores de la Ceniza" };
   var muteBtn = null, gameBtn = null, panel = null, gameStop = null;
   function showUi(on) {
     if (on) {
@@ -843,6 +866,129 @@
   }
 
   // =====================================================================
+  // Dark Souls III : les Seigneurs des cendres
+  // Un anneau se resserre sur la cible : faire une roulade (clic ou barre d'espace) quand il la touche.
+  // Une esquive parfaite déclenche une riposte ; trop tôt ou trop tard, le boss frappe et on boit une fiole d'Estus.
+  // =====================================================================
+  var LORDS = [
+    { n: { fr: "Iudex Gundyr", en: "Iudex Gundyr", es: "Iudex Gundyr" }, hp: 3, time: 1.7 },
+    { n: { fr: "Vordt de la vallée Boréale", en: "Vordt of the Boreal Valley", es: "Vordt del Valle Boreal" }, hp: 3, time: 1.5 },
+    { n: { fr: "Les Veilleurs des Abysses", en: "Abyss Watchers", es: "Los Vigilantes del Abismo" }, hp: 4, time: 1.35 },
+    { n: { fr: "Pontife Sulyvahn", en: "Pontiff Sulyvahn", es: "Pontífice Sulyvahn" }, hp: 4, time: 1.2 },
+    { n: { fr: "Le Roi sans nom", en: "Nameless King", es: "El Rey sin Nombre" }, hp: 5, time: 1.05 },
+    { n: { fr: "L’Âme des cendres", en: "Soul of Cinder", es: "Alma de Ceniza" }, hp: 6, time: .95 }
+  ];
+  var DT = {
+    title: { fr: "Les Seigneurs des cendres", en: "Lords of Cinder", es: "Señores de la Ceniza" },
+    help: { fr: "Fais une roulade (bouton ou barre d’espace) quand l’anneau touche le cercle : esquive parfaite, puis riposte !", en: "Roll (button or space bar) when the ring touches the circle: perfect dodge, then riposte!", es: "Rueda (botón o barra espaciadora) cuando el anillo toque el círculo: ¡esquiva perfecta y contraataque!" },
+    start: { fr: "⚔ Affronter", en: "⚔ Face", es: "⚔ Enfrentar" },
+    roll: { fr: "Roulade", en: "Roll", es: "Rodar" },
+    hit: { fr: "Esquive parfaite ! Riposte !", en: "Perfect dodge! Riposte!", es: "¡Esquiva perfecta! ¡Contraataque!" },
+    early: { fr: "Trop tôt… le coup t’atteint !", en: "Too early… the blow hits you!", es: "Demasiado pronto… ¡el golpe te alcanza!" },
+    late: { fr: "Trop tard… le coup t’atteint !", en: "Too late… the blow hits you!", es: "Demasiado tarde… ¡el golpe te alcanza!" },
+    win: { fr: "HÉRITIER DU FEU DÉTRUIT", en: "HEIR OF FIRE DESTROYED", es: "HEREDERO DEL FUEGO DESTRUIDO" },
+    last: { fr: "Le feu est lié. L’Âge du feu continue.", en: "The fire is linked. The Age of Fire goes on.", es: "El fuego está vinculado. La Era del Fuego continúa." },
+    dead: { fr: "VOUS ÊTES MORT", en: "YOU DIED", es: "HAS MUERTO" },
+    next: { fr: "Boss suivant ›", en: "Next boss ›", es: "Siguiente jefe ›" },
+    retry: { fr: "Réessayer", en: "Try again", es: "Reintentar" },
+    count: { fr: "Boss vaincus", en: "Bosses defeated", es: "Jefes derrotados" }
+  };
+  var ds = null;
+  function dsOpen(i) {
+    var won = load("fx-ds3", 0);
+    if (i === undefined) i = Math.min(won, LORDS.length - 1);
+    var B = LORDS[i], flasks = owned("estus") ? 4 : 3;
+    ds = { i: i, hp: B.hp, es: flasks, maxEs: flasks, dmg: owned("cendre") ? 2 : 1, win: owned("anneau") ? .24 : .15, time: B.time, t0: 0, raf: 0, on: false, over: false, started: false };
+    panel.className = "fx-panel fx-ui fx-ds3";
+    panel.innerHTML = closeBtn() +
+      '<p class="fx-title">⚔ ' + L(DT.title) + "</p>" +
+      '<p class="fx-foe">' + L(B.n) + '</p><div class="gods-hp ds-hp"><span></span></div>' +
+      '<p class="fx-help">' + L(DT.help) + "</p>" +
+      '<div class="ds-arena"><span class="ds-target"></span><span class="ds-ring"></span></div>' +
+      '<button type="button" class="ds-roll">' + L(DT.roll) + "</button>" +
+      '<p class="fx-msg" role="status" aria-live="polite"></p>' +
+      '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(DT.count) + " : " + won + " / " + LORDS.length + "</span></div>" +
+      '<button type="button" class="fx-next">' + L(DT.start) + "</button>" + shopButton() + (won > 0 ? resetButton() : "");
+    wireClose(); wireShop();
+    wireReset("fx-ds3", function () { cancelAnimationFrame(ds.raf); dsOpen(0); });
+    panel.querySelector(".ds-roll").addEventListener("click", dsRoll);
+    panel.querySelector(".fx-next").onclick = function () { this.hidden = true; ds.started = true; dsAttack(); };
+    dsPaint();
+    gameStop = function () { if (ds) cancelAnimationFrame(ds.raf); ds = null; };
+  }
+  function dsPaint() {
+    if (!panel || !ds) return;
+    panel.querySelector(".ds-hp span").style.width = (Math.max(0, ds.hp) / LORDS[ds.i].hp * 100) + "%";
+    panel.querySelector(".fx-me").innerHTML = L({ fr: "Estus ", en: "Estus ", es: "Estus " }) + pips(ds.es, ds.maxEs, "🧪", '<span class="off">🧪</span>');
+  }
+  function dsScale() { return 3 - 2.4 * Math.min(1, (performance.now() - ds.t0) / (ds.time * 1000)); }
+  function dsAttack() {
+    if (!ds || ds.over || !panel) return;
+    ds.on = true; ds.t0 = performance.now();
+    var ring = panel.querySelector(".ds-ring");
+    cancelAnimationFrame(ds.raf);
+    (function tick() {
+      if (!ds || ds.over || !panel || !ds.on) return;
+      var s = dsScale();
+      ring.style.transform = "translate(-50%, -50%) scale(" + s.toFixed(3) + ")";
+      ring.classList.toggle("ok", Math.abs(s - 1) <= ds.win);
+      if (s <= 1 - ds.win - .02) { dsHurt(DT.late); return; }
+      ds.raf = requestAnimationFrame(tick);
+    })();
+  }
+  function dsRoll() {
+    if (!ds || !ds.started || ds.over || !ds.on) return;
+    var s = dsScale();
+    ds.on = false; cancelAnimationFrame(ds.raf);
+    var msg = panel.querySelector(".fx-msg");
+    if (Math.abs(s - 1) <= ds.win) {
+      ds.hp -= ds.dmg; snd("hit");
+      var r = panel.querySelector(".ds-target").getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 26, 4.5);
+      addPoints(20);
+      msg.textContent = L(DT.hit); msg.className = "fx-msg good";
+      dsPaint();
+      if (ds.hp <= 0) {
+        ds.over = true;
+        var won = Math.max(load("fx-ds3", 0), ds.i + 1);
+        save("fx-ds3", won);
+        addPoints(400 * (ds.i + 1));
+        snd("win");
+        var last = ds.i === LORDS.length - 1;
+        msg.innerHTML = '<span class="fx-big win">' + L(last ? DT.last : DT.win) + "</span>";
+        panel.querySelector(".fx-count").textContent = L(DT.count) + " : " + won + " / " + LORDS.length;
+        dsNext(last ? L(DT.retry) : L(DT.next), last ? ds.i : ds.i + 1);
+        return;
+      }
+      setTimeout(dsAttack, 550);
+    } else dsHurt(s > 1 ? DT.early : DT.late);
+  }
+  function dsHurt(text) {
+    if (!ds || ds.over) return;
+    ds.on = false; cancelAnimationFrame(ds.raf);
+    ds.es--; snd("miss"); shake();
+    var msg = panel.querySelector(".fx-msg");
+    msg.textContent = L(text); msg.className = "fx-msg bad";
+    dsPaint();
+    if (ds.es <= 0) {
+      ds.over = true;
+      msg.innerHTML = '<span class="fx-big dead">' + L(DT.dead) + "</span>";
+      dsNext(L(DT.retry), ds.i);
+      return;
+    }
+    setTimeout(dsAttack, 800);
+  }
+  function dsNext(label, i) {
+    var b = panel.querySelector(".fx-next");
+    b.textContent = label; b.hidden = false;
+    b.onclick = function () { dsOpen(i); };
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.code !== "Space" || !ds || !panel || !ds.started) return;
+    e.preventDefault(); dsRoll();
+  });
+
+  // =====================================================================
   // Slime Rancher : les slimes de l'en-tête (ils suivent la souris des yeux) et le ranch
   // =====================================================================
   var SLIMES = [
@@ -1025,6 +1171,11 @@
     { id: "jetpack", g: "🎒", price: 25, n: { fr: "Réacteur dorsal", en: "Jetpack", es: "Mochila propulsora" }, d: { fr: "5 secondes de plus pour sauver les bots.", en: "5 more seconds to rescue the bots.", es: "5 segundos más para rescatar a los bots." } },
     { id: "gant", g: "🥊", price: 40, n: { fr: "Gant de boxe à ressort", en: "Spring-loaded boxing glove", es: "Guante de boxeo con muelle" }, d: { fr: "Chaque bot touché compte double.", en: "Every bot you tap counts double.", es: "Cada bot que toques cuenta doble." } },
     { id: "radar", g: "📡", price: 60, n: { fr: "Radar à bots", en: "Bot radar", es: "Radar de bots" }, d: { fr: "Les bots restent plus longtemps hors des cratères.", en: "Bots stay out of the craters longer.", es: "Los bots se quedan más tiempo fuera de los cráteres." } }
+  ];
+  SHOP.ds3 = [
+    { id: "estus", g: "🧪", price: 2000, n: { fr: "Fiole d’Estus en plus", en: "Extra Estus Flask", es: "Frasco de Estus extra" }, d: { fr: "Le combat commence avec 4 fioles au lieu de 3.", en: "The fight starts with 4 flasks instead of 3.", es: "El combate empieza con 4 frascos en vez de 3." } },
+    { id: "anneau", g: "💍", price: 3500, n: { fr: "Anneau de l’esquive", en: "Ring of the Dodge", es: "Anillo de la esquiva" }, d: { fr: "Le moment parfait pour la roulade dure plus longtemps.", en: "The perfect moment to roll lasts longer.", es: "El momento perfecto para rodar dura más." } },
+    { id: "cendre", g: "🗡️", price: 6000, n: { fr: "Lame de cendre", en: "Ashen Blade", es: "Hoja de ceniza" }, d: { fr: "Chaque riposte compte double.", en: "Every riposte counts double.", es: "Cada contraataque cuenta doble." } }
   ];
   var ST = {
     title: { fr: "Boutique", en: "Shop", es: "Tienda" },
@@ -1275,7 +1426,7 @@
     abPeekT = setTimeout(peekBot, rnd(15000, 25000));
   }
 
-  var GAMES = { lunesang: { open: function () { huntOpen(); } }, gow3: { open: function () { fightOpen(); } }, slime: { open: ranchOpen }, astrobot: { open: rescueOpen } };
+  var GAMES = { lunesang: { open: function () { huntOpen(); } }, gow3: { open: function () { fightOpen(); } }, slime: { open: ranchOpen }, astrobot: { open: rescueOpen }, ds3: { open: function () { dsOpen(); } } };
 
   // =====================================================================
   // Clics sur la page : explosion de particules ; orbes rouges pour God of War III
@@ -1306,6 +1457,7 @@
     slime: { fr: "Pluie de slimes !", en: "Slime rain!", es: "¡Lluvia de slimes!" }
   };
   END.astrobot = { fr: "Tous les bots sont à bord !", en: "All the bots are on board!", es: "¡Todos los bots están a bordo!" };
+  END.ds3 = { fr: "FEU ALLUMÉ", en: "BONFIRE LIT", es: "HOGUERA ENCENDIDA" };
   var endShown = false;
   function checkEnd() {
     if (!isFx() || endShown) return;
@@ -1368,9 +1520,23 @@
     { fr: "Courage, chasseur : la nuit finira.", en: "Take heart, hunter: the night will end.", es: "Ánimo, cazador: la noche terminará." },
     { fr: "Méfie-toi des corbeaux. Ils regardent.", en: "Beware the crows. They are watching.", es: "Cuidado con los cuervos. Están mirando." }
   ];
+  // Dark Souls III : messages écrits au sol, comme ceux que les joueurs se laissent
+  var DS_NOTES = [
+    { fr: "Feu de camp devant.", en: "Bonfire ahead.", es: "Hoguera adelante." },
+    { fr: "Essaie la roulade.", en: "Try rolling.", es: "Prueba a rodar." },
+    { fr: "Ennemi puissant devant. Courage.", en: "Strong foe ahead. Be brave.", es: "Enemigo poderoso adelante. Valor." },
+    { fr: "Pas trop tôt… pas trop tard.", en: "Not too early… not too late.", es: "Ni muy pronto… ni muy tarde." },
+    { fr: "Les âmes achètent de la force à la boutique.", en: "Souls buy strength at the shop.", es: "Las almas compran fuerza en la tienda." },
+    { fr: "Un feu attend tout en bas. Descends.", en: "A bonfire waits at the very bottom. Go down.", es: "Una hoguera espera abajo del todo. Baja." },
+    { fr: "Louange au soleil !", en: "Praise the Sun!", es: "¡Alabado sea el sol!" },
+    { fr: "Repose-toi près du feu, Sans-braise.", en: "Rest by the fire, Unkindled.", es: "Descansa junto al fuego, Deshecho." }
+  ];
   var SC = {
-    lunesang: { ico: "🩸", name: HT.title, count: HT.count, key: "fx-hunt", total: BOSSES.length },
-    gow3: { ico: "⚡", name: GT.title, count: GT.count, key: "fx-gods", total: GODS.length }
+    lunesang: { ico: "🩸", name: HT.title, count: HT.count, key: "fx-hunt", total: BOSSES.length, notes: NOTES,
+      head: { fr: "Message d’un chasseur", en: "A hunter’s message", es: "Mensaje de un cazador" }, sign: { fr: "un chasseur inconnu", en: "an unknown hunter", es: "un cazador desconocido" } },
+    gow3: { ico: "⚡", name: GT.title, count: GT.count, key: "fx-gods", total: GODS.length },
+    ds3: { ico: "🔥", name: DT.title, count: DT.count, key: "fx-ds3", total: LORDS.length, notes: DS_NOTES,
+      head: { fr: "Message au sol", en: "Message on the ground", es: "Mensaje en el suelo" }, sign: { fr: "un Sans-braise inconnu", en: "an unknown Unkindled", es: "un Deshecho desconocido" } }
   };
   var scCard = null, scShow = null, scTimer = 0, scNote = 0, scFor = null;
   function showcase(th) {
@@ -1387,26 +1553,27 @@
     scShow = el("div", "sc-show sc-" + th + " fx-ui");
     scShow.setAttribute("aria-hidden", "true");
     document.body.appendChild(scShow);
-    scNote = Math.floor(Math.random() * NOTES.length);
+    scNote = c.notes ? Math.floor(Math.random() * c.notes.length) : 0;
     paintShowcase();
-    // Le compteur suit les victoires ; les messages des chasseurs changent toutes les 7 secondes
+    // Le compteur suit les victoires ; les messages changent toutes les 7 secondes
     scTimer = setInterval(function () {
-      if (scFor === "lunesang" && !calm) {
+      var cc = SC[scFor];
+      if (cc && cc.notes && !calm) {
         var t = scShow && scShow.querySelector(".sc-note");
-        if (t) { t.classList.add("out"); setTimeout(function () { scNote = (scNote + 1) % NOTES.length; paintShowcase(); }, 400); return; }
+        if (t) { t.classList.add("out"); setTimeout(function () { scNote = (scNote + 1) % cc.notes.length; paintShowcase(); }, 400); return; }
       }
       paintShowcase();
-    }, scFor === "lunesang" ? 7000 : 1500);
+    }, c.notes ? 7000 : 1500);
   }
   function paintShowcase() {
     if (!scFor || !scCard) return;
     var c = SC[scFor], done = Math.min(load(c.key, 0), c.total);
     scCard.innerHTML = '<span class="sc-ico">' + c.ico + '</span><span class="sc-txt">' + L(c.name) + '</span><span class="sc-sub">' + L(c.count) + " : " + done + " / " + c.total + "</span>";
     scCard.title = L(c.name);
-    if (scFor === "lunesang") {
-      scShow.innerHTML = '<p class="sc-head">✉ ' + L({ fr: "Message d’un chasseur", en: "A hunter’s message", es: "Mensaje de un cazador" }) + '</p>' +
-        '<p class="sc-note">« ' + L(NOTES[scNote]) + ' »</p>' +
-        '<p class="sc-sign">— ' + L({ fr: "un chasseur inconnu", en: "an unknown hunter", es: "un cazador desconocido" }) + "</p>";
+    if (c.notes) {
+      scShow.innerHTML = '<p class="sc-head">✉ ' + L(c.head) + '</p>' +
+        '<p class="sc-note">« ' + L(c.notes[scNote % c.notes.length]) + ' »</p>' +
+        '<p class="sc-sign">— ' + L(c.sign) + "</p>";
     } else {
       scShow.innerHTML = '<p class="sc-head">Ω ' + L({ fr: "Le Panthéon", en: "The Pantheon", es: "El Panteón" }) + '</p><ul class="sc-gods">' +
         GODS.map(function (g, k) { return '<li class="' + (k < done ? "down" : k === done ? "next" : "") + '">' + (k < done ? "✕ " : k === done ? "⚔ " : "") + L(g.n) + "</li>"; }).join("") + "</ul>" +

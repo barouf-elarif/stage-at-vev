@@ -6,9 +6,9 @@
   var buttons = document.querySelectorAll("[data-theme-choice]");
 
   // Thèmes qu'il faut débloquer avant de pouvoir les utiliser
-  var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot"];
+  var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot", "ds3"];
   // Thèmes en test : rangés dans le laboratoire caché, tous débloqués d'un coup avec lui
-  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ds3"];
+  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave"];
   function keyFor(choice) {
     if (LAB_THEMES.indexOf(choice) > -1) return "labo";
     return LOCKABLE.indexOf(choice) > -1 ? choice : null;
@@ -69,7 +69,7 @@
   //  - God of War : le grand hiver avant le Ragnarök (thème Noël, avec la neige), puis 3 clics sur la place n°3 des jeux
   //  - Astro Bot : avec le thème Astro’s Playroom, retrouver les 3 bots perdus cachés dans la page (voir plus bas)
   var secrets = document.getElementById("secrets");
-  var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", astrobot: "Astro Bot", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
+  var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", astrobot: "Astro Bot", ds3: "Dark Souls III", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
   var MSG = {
     unlocked: { fr: "🔓 Thème débloqué : ", en: "🔓 Theme unlocked: ", es: "🔓 Tema desbloqueado: " },
     relocked: { fr: "🔒 Tous les thèmes secrets sont à nouveau verrouillés.", en: "🔒 All secret themes are locked again.", es: "🔒 Todos los temas secretos vuelven a estar bloqueados." }
@@ -227,6 +227,7 @@
       ragnarok:   { fr: "🍂 Il ne neige pas encore… le grand hiver n’est pas arrivé.", en: "🍂 It isn’t snowing yet… the great winter hasn’t come.", es: "🍂 Todavía no nieva… el gran invierno no ha llegado." },
       astro:      { fr: "🌙 Il fait trop sombre… le petit robot dort encore.", en: "🌙 It’s too dark… the little robot is still asleep.", es: "🌙 Está demasiado oscuro… el pequeño robot sigue durmiendo." },
       slime:      { fr: "🥕 Le slime renifle… cette couleur ne lui donne pas faim.", en: "🥕 The slime sniffs… this colour doesn’t make it hungry.", es: "🥕 El slime olfatea… este color no le da hambre." },
+      ds3:        { fr: "🔥 Le feu ne prend pas… il fait encore trop clair.", en: "🔥 The fire won’t catch… it’s still too bright.", es: "🔥 El fuego no prende… todavía hay demasiada luz." },
       echecs:     { fr: "♚ Le roi noir attend son adversaire…", en: "♚ The black king is waiting for his opponent…", es: "♚ El rey negro espera a su rival…" }
     };
     var light = function () { return currentTheme() === "light" ||
@@ -256,6 +257,35 @@
       if (secrets.hidden || isUnlocked("ragnarok")) return;
       if (currentTheme() === "noel") unlock("ragnarok"); else toast(WRONG.ragnarok[lang()]);
     });
+
+    // Dark Souls III : « la cendre cherche la braise ». Avec le site dans le noir (thème Sombre),
+    // rester appuyé 3 secondes sur Dark Souls III dans mes jeux, comme on s'assoit près d'un feu de camp.
+    var dsGame = document.querySelector('#jeux .wiki-link[data-q="Dark Souls III"]');
+    var dsItem = dsGame && dsGame.closest("li");
+    if (dsItem) {
+      var dsTimer = null, dsLit = false;
+      var dark = function () { return currentTheme() === "dark" ||
+        (currentTheme() === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches); };
+      var dsStop = function () { clearTimeout(dsTimer); dsItem.classList.remove("ds3-kindling"); };
+      dsItem.addEventListener("pointerdown", function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        if (secrets.hidden || isUnlocked("ds3")) return;
+        if (!dark()) { toast(WRONG.ds3[lang()]); return; }
+        dsLit = false;
+        dsItem.classList.add("ds3-kindling");
+        clearTimeout(dsTimer);
+        dsTimer = setTimeout(function () {
+          dsItem.classList.remove("ds3-kindling");
+          dsLit = true;
+          unlock("ds3");
+          setTimeout(function () { applyTheme("ds3"); }, 1200);
+        }, 3000);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { dsItem.addEventListener(ev, dsStop); });
+      dsItem.addEventListener("contextmenu", function (e) { if (dsItem.classList.contains("ds3-kindling")) e.preventDefault(); });
+      // après l'appui long, le lien vers Wikipédia ne s'ouvre pas
+      dsItem.addEventListener("click", function (e) { if (dsLit) { dsLit = false; e.preventDefault(); } }, true);
+    }
 
     // Échecs Premium (encore plus secret) : la promotion du pion.
     // Avec le thème Échecs, toucher les pions blancs (places 4 à 10 des jeux) dans l'ordre,
@@ -478,7 +508,7 @@
 
   // ===== Bouton à côté des drapeaux : tout débloquer / tout verrouiller =====
   var lockAll = document.querySelector(".lock-all");
-  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "labo"];
+  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "ds3", "labo"];
   var LOCK_MSG = {
     open:   { fr: "🔓 Tous les thèmes sont débloqués !", en: "🔓 All themes are unlocked!", es: "🔓 ¡Todos los temas están desbloqueados!" },
     closed: { fr: "🔒 Tous les thèmes sont verrouillés.", en: "🔒 All themes are locked.", es: "🔒 Todos los temas están bloqueados." },
