@@ -3346,7 +3346,6 @@ html[data-theme="ds3"] .fx-quote cite { color: #e3cc8f; }
 .ds-target, .ds-ring { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; border-radius: 50%; transform: translate(-50%, -50%); }
 .ds-target { border: 3px solid #e3cc8f; box-shadow: 0 0 14px rgba(227,204,143,.5), inset 0 0 12px rgba(227,204,143,.3); }
 .ds-ring { border: 3px solid #d9822b; transform: translate(-50%, -50%) scale(3); box-shadow: 0 0 10px rgba(217,130,43,.6); }
-.ds-ring.ok { border-color: #fff3d6; box-shadow: 0 0 18px rgba(255,243,214,.9); }
 .ds-roll { display: block; width: 100%; padding: 10px; margin-bottom: 6px; cursor: pointer; font: inherit; font-family: Georgia, serif; letter-spacing: .1em; text-transform: uppercase;
   background: #1c1915; color: #e3cc8f; border: 1px solid #d9822b; border-radius: 4px; box-shadow: inset 0 0 12px rgba(217,130,43,.2); }
 .ds-roll:active { transform: scale(.98); background: #2a241d; }

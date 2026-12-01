@@ -871,12 +871,12 @@
   // Une esquive parfaite déclenche une riposte ; trop tôt ou trop tard, le boss frappe et on boit une fiole d'Estus.
   // =====================================================================
   var LORDS = [
-    { n: { fr: "Iudex Gundyr", en: "Iudex Gundyr", es: "Iudex Gundyr" }, hp: 3, time: 1.7 },
-    { n: { fr: "Vordt de la vallée Boréale", en: "Vordt of the Boreal Valley", es: "Vordt del Valle Boreal" }, hp: 3, time: 1.5 },
-    { n: { fr: "Les Veilleurs des Abysses", en: "Abyss Watchers", es: "Los Vigilantes del Abismo" }, hp: 4, time: 1.35 },
-    { n: { fr: "Pontife Sulyvahn", en: "Pontiff Sulyvahn", es: "Pontífice Sulyvahn" }, hp: 4, time: 1.2 },
-    { n: { fr: "Le Roi sans nom", en: "Nameless King", es: "El Rey sin Nombre" }, hp: 5, time: 1.05 },
-    { n: { fr: "L’Âme des cendres", en: "Soul of Cinder", es: "Alma de Ceniza" }, hp: 6, time: .95 }
+    { n: { fr: "Iudex Gundyr", en: "Iudex Gundyr", es: "Iudex Gundyr" }, hp: 4, time: 1.45 },
+    { n: { fr: "Vordt de la vallée Boréale", en: "Vordt of the Boreal Valley", es: "Vordt del Valle Boreal" }, hp: 5, time: 1.3 },
+    { n: { fr: "Les Veilleurs des Abysses", en: "Abyss Watchers", es: "Los Vigilantes del Abismo" }, hp: 6, time: 1.15 },
+    { n: { fr: "Pontife Sulyvahn", en: "Pontiff Sulyvahn", es: "Pontífice Sulyvahn" }, hp: 6, time: 1.05 },
+    { n: { fr: "Le Roi sans nom", en: "Nameless King", es: "El Rey sin Nombre" }, hp: 8, time: .95 },
+    { n: { fr: "L’Âme des cendres", en: "Soul of Cinder", es: "Alma de Ceniza" }, hp: 9, time: .85 }
   ];
   var DT = {
     title: { fr: "Les Seigneurs des cendres", en: "Lords of Cinder", es: "Señores de la Ceniza" },
@@ -891,14 +891,15 @@
     dead: { fr: "VOUS ÊTES MORT", en: "YOU DIED", es: "HAS MUERTO" },
     next: { fr: "Boss suivant ›", en: "Next boss ›", es: "Siguiente jefe ›" },
     retry: { fr: "Réessayer", en: "Try again", es: "Reintentar" },
-    count: { fr: "Boss vaincus", en: "Bosses defeated", es: "Jefes derrotados" }
+    count: { fr: "Boss vaincus", en: "Bosses defeated", es: "Jefes derrotados" },
+    phase: { fr: "Le boss entre dans sa seconde phase !", en: "The boss enters its second phase!", es: "¡El jefe entra en su segunda fase!" }
   };
   var ds = null;
   function dsOpen(i) {
     var won = load("fx-ds3", 0);
     if (i === undefined) i = Math.min(won, LORDS.length - 1);
     var B = LORDS[i], flasks = owned("estus") ? 4 : 3;
-    ds = { i: i, hp: B.hp, es: flasks, maxEs: flasks, dmg: owned("cendre") ? 2 : 1, win: owned("anneau") ? .24 : .15, time: B.time, t0: 0, raf: 0, on: false, over: false, started: false };
+    ds = { i: i, hp: B.hp, es: flasks, maxEs: flasks, dmg: owned("cendre") ? 2 : 1, win: owned("anneau") ? .16 : .1, time: B.time, phase2: false, s: 3, raf: 0, on: false, over: false, started: false };
     panel.className = "fx-panel fx-ui fx-ds3";
     panel.innerHTML = closeBtn() +
       '<p class="fx-title">⚔ ' + L(DT.title) + "</p>" +
@@ -921,24 +922,32 @@
     panel.querySelector(".ds-hp span").style.width = (Math.max(0, ds.hp) / LORDS[ds.i].hp * 100) + "%";
     panel.querySelector(".fx-me").innerHTML = L({ fr: "Estus ", en: "Estus ", es: "Estus " }) + pips(ds.es, ds.maxEs, "🧪", '<span class="off">🧪</span>');
   }
-  function dsScale() { return 3 - 2.4 * Math.min(1, (performance.now() - ds.t0) / (ds.time * 1000)); }
+  // Chaque attaque a sa propre vitesse ; à partir du 2e boss, certaines sont retardées
+  // (l'anneau s'arrête un instant puis repart plus vite), comme les coups piégeux des boss
   function dsAttack() {
     if (!ds || ds.over || !panel) return;
-    ds.on = true; ds.t0 = performance.now();
-    var ring = panel.querySelector(".ds-ring");
+    var dur = ds.time * rnd(.75, 1.15) * (ds.phase2 ? .8 : 1) * 1000;
+    var feint = ds.i >= 1 && Math.random() < .25 + ds.i * .07;
+    var feintAt = rnd(1.5, 2.3), pause = rnd(250, 600), paused = 0, done = false;
+    ds.on = true; ds.s = 3;
+    var ring = panel.querySelector(".ds-ring"), last = performance.now(), prog = 0;
     cancelAnimationFrame(ds.raf);
-    (function tick() {
+    (function tick(now) {
       if (!ds || ds.over || !panel || !ds.on) return;
-      var s = dsScale();
-      ring.style.transform = "translate(-50%, -50%) scale(" + s.toFixed(3) + ")";
-      ring.classList.toggle("ok", Math.abs(s - 1) <= ds.win);
-      if (s <= 1 - ds.win - .02) { dsHurt(DT.late); return; }
+      var dt = (now || performance.now()) - last; last = now || performance.now();
+      if (feint && !done && ds.s <= feintAt) {
+        paused += dt;
+        if (paused >= pause) { done = true; dur *= .7; }
+      } else prog += dt / dur;
+      ds.s = 3 - 2.4 * Math.min(1, prog);
+      ring.style.transform = "translate(-50%, -50%) scale(" + ds.s.toFixed(3) + ")";
+      if (ds.s <= 1 - ds.win - .02) { dsHurt(DT.late); return; }
       ds.raf = requestAnimationFrame(tick);
-    })();
+    })(last);
   }
   function dsRoll() {
     if (!ds || !ds.started || ds.over || !ds.on) return;
-    var s = dsScale();
+    var s = ds.s;
     ds.on = false; cancelAnimationFrame(ds.raf);
     var msg = panel.querySelector(".fx-msg");
     if (Math.abs(s - 1) <= ds.win) {
@@ -960,7 +969,15 @@
         dsNext(last ? L(DT.retry) : L(DT.next), last ? ds.i : ds.i + 1);
         return;
       }
-      setTimeout(dsAttack, 550);
+      // seconde phase à mi-vie (à partir du 4e boss) : il frappe plus vite
+      if (ds.i >= 3 && !ds.phase2 && ds.hp <= LORDS[ds.i].hp / 2) {
+        ds.phase2 = true; shake();
+        msg.textContent = L(DT.phase); msg.className = "fx-msg bad";
+        setTimeout(dsAttack, 900);
+        return;
+      }
+      // à partir du 3e boss, des enchaînements presque sans pause
+      setTimeout(dsAttack, ds.i >= 2 && Math.random() < .45 ? 200 : rnd(400, 700));
     } else dsHurt(s > 1 ? DT.early : DT.late);
   }
   function dsHurt(text) {
@@ -1525,7 +1542,7 @@
     { fr: "Feu de camp devant.", en: "Bonfire ahead.", es: "Hoguera adelante." },
     { fr: "Essaie la roulade.", en: "Try rolling.", es: "Prueba a rodar." },
     { fr: "Ennemi puissant devant. Courage.", en: "Strong foe ahead. Be brave.", es: "Enemigo poderoso adelante. Valor." },
-    { fr: "Pas trop tôt… pas trop tard.", en: "Not too early… not too late.", es: "Ni muy pronto… ni muy tarde." },
+    { fr: "Attention : coup retardé. Attends…", en: "Beware: delayed attack. Wait…", es: "Cuidado: ataque retardado. Espera…" },
     { fr: "Les âmes achètent de la force à la boutique.", en: "Souls buy strength at the shop.", es: "Las almas compran fuerza en la tienda." },
     { fr: "Un feu attend tout en bas. Descends.", en: "A bonfire waits at the very bottom. Go down.", es: "Una hoguera espera abajo del todo. Baja." },
     { fr: "Louange au soleil !", en: "Praise the Sun!", es: "¡Alabado sea el sol!" },
