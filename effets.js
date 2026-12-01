@@ -454,12 +454,23 @@
     if (!on) return;
     var hero = document.querySelector(".hero");
     if (!hero) return;
+    gwTop();
     var o = el("div", "gw-olympus", OLYMPUS);
     var c1 = el("div", "gw-clouds"), c2 = el("div", "gw-clouds gw-clouds-2");
     var bl = el("div", "gw-brazier gw-brazier-l", BRAZIER), br = el("div", "gw-brazier gw-brazier-r", BRAZIER);
     [o, c1, c2, bl, br].forEach(function (e) { e.setAttribute("aria-hidden", "true"); hero.insertBefore(e, hero.firstChild); gwEls.push(e); });
     if (!calm) gwBoltT = setTimeout(gwBolt, rnd(2500, 5000));
   }
+  // Le chapiteau des colonnes des côtés se place juste sous le menu (la hauteur de l'en-tête change selon la page et la langue)
+  function gwTop() {
+    var hero = document.querySelector(".hero"), nav = document.querySelector(".nav");
+    if (!hero) return;
+    html.style.setProperty("--gw-top", (hero.offsetTop + hero.offsetHeight + (nav ? nav.offsetHeight : 0)) + "px");
+  }
+  window.addEventListener("resize", function () { if (theme() === "gow3") gwTop(); });
+  if (window.ResizeObserver && document.querySelector(".hero")) new ResizeObserver(function () { if (theme() === "gow3") gwTop(); }).observe(document.querySelector(".hero"));
+  new MutationObserver(function () { if (theme() === "gow3") setTimeout(gwTop, 50); }).observe(html, { attributes: true, attributeFilter: ["lang"] });
+
   // Un éclair frappe au loin, derrière l'Olympe
   function gwBolt() {
     var hero = document.querySelector(".hero");
