@@ -2960,3 +2960,190 @@ html[data-theme="bloodborne"] .fx-quote { text-shadow: 0 2px 6px rgba(0,0,0,.95)
 
 /* Logo Astro Bot : le robot du thème dans l'espace, avec une planète à anneau */
 .sw-astrobot { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a1640'/%3E%3Cstop offset='1' stop-color='%231f3f9c'/%3E%3C/linearGradient%3E%3CradialGradient id='e' cx='.5' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23e6f8ff'/%3E%3Cstop offset='1' stop-color='%233fc4ff'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='40' height='40' fill='url(%23s)'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='5' cy='6' r='.8'/%3E%3Ccircle cx='34' cy='5' r='.7'/%3E%3Ccircle cx='32' cy='14' r='.5'/%3E%3Ccircle cx='7' cy='17' r='.5'/%3E%3C/g%3E%3Ccircle cx='33' cy='33' r='6' fill='%23ff8a3d'/%3E%3Cellipse cx='33' cy='33' rx='9' ry='2.2' fill='none' stroke='%23ffd36b' stroke-width='1.2' transform='rotate(-18 33 33)'/%3E%3Cline x1='19' y1='9' x2='19' y2='4.5' stroke='%23c9d8f5' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='4' r='2' fill='%23ffb347'/%3E%3Crect x='7' y='9' width='24' height='19' rx='7' fill='%23f4f7ff' stroke='%231f6bff' stroke-width='1.4'/%3E%3Crect x='10' y='12.5' width='18' height='11' rx='5' fill='%230f1a3d'/%3E%3Crect x='13' y='15' width='3.6' height='5' rx='1.8' fill='url(%23e)'/%3E%3Crect x='21.4' y='15' width='3.6' height='5' rx='1.8' fill='url(%23e)'/%3E%3Cpath d='M16.5 21.6 Q19 23.2 21.5 21.6' stroke='%237fd0ff' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='9.4' cy='22' r='1.4' fill='%23ff9f43'/%3E%3Ccircle cx='28.6' cy='22' r='1.4' fill='%23ff9f43'/%3E%3Crect x='13' y='28' width='12' height='7' rx='3' fill='%23f4f7ff' stroke='%231f6bff' stroke-width='1.2'/%3E%3Ccircle cx='19' cy='31.5' r='1.5' fill='%231f6bff'/%3E%3C/svg%3E") center / cover; }
+
+/* ===================== Eau, Lave et Eau & Lave (thèmes en test du laboratoire) ===================== */
+/* Les décors de l'en-tête restent derrière le texte, les drapeaux et le menu */
+html[data-theme="eau"] .hero, html[data-theme="lave"] .hero, html[data-theme="eaulave"] .hero { position: relative; overflow: hidden; isolation: isolate; }
+html[data-theme="eau"] .hero::before, html[data-theme="eau"] .hero::after, html[data-theme="lave"] .hero::before, html[data-theme="lave"] .hero::after,
+html[data-theme="eaulave"] .hero::before, html[data-theme="eaulave"] .hero::after { z-index: -1 !important; }
+
+/* Eau : eau claire, reflets de lumière qui ondulent et ronds dans l'eau */
+html[data-theme="eau"] {
+  --navy: #0a4d68; --navy-light: #088395;
+  --accent: #0597b5; --accent-hover: #087c95;
+  --bg: #eefafc; --card: #ffffff; --text: #12384a; --muted: #4d7386; --border: #c4e9f1;
+  --heading: #0a4d68; --chip-bg: #dcf5fa; --chip-text: #087c91; --chip-hover: #c6eef6;
+  color-scheme: light;
+}
+html[data-theme="eau"] body {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160'%3E%3Cg fill='none' stroke='%2305bfdb' stroke-width='1.4' opacity='.18'%3E%3Cpath d='M0 40 Q27 28 55 40 T110 40 T165 40 T220 40'/%3E%3Cpath d='M0 120 Q27 108 55 120 T110 120 T165 120 T220 120'/%3E%3C/g%3E%3C/svg%3E"),
+              linear-gradient(180deg, #d4f4fa 0%, #eefafc 45%, #f7fdfe 100%) fixed;
+  animation: eau-courant 30s linear infinite;
+}
+@keyframes eau-courant { from { background-position: 0 0, 0 0; } to { background-position: 220px 0, 0 0; } }
+html[data-theme="eau"] .hero { background: linear-gradient(180deg, #05bfdb 0%, #088395 55%, #0a4d68 100%); }
+/* Reflets de lumière au fond de l'eau */
+html[data-theme="eau"] .hero::before {
+  content: ""; position: absolute; inset: -40px; z-index: 0; pointer-events: none; opacity: .18;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 20 C30 4 52 30 74 16 S118 6 150 24'/%3E%3Cpath d='M0 62 C24 48 40 76 70 60 S120 46 160 66'/%3E%3Cpath d='M10 104 C36 90 56 116 86 100 S130 92 156 106'/%3E%3Cpath d='M40 20 C46 40 34 50 44 62'/%3E%3Cpath d='M112 14 C120 34 106 46 118 60'/%3E%3Cpath d='M78 62 C84 82 70 90 82 102'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 180px;
+  animation: eau-reflets 14s ease-in-out infinite alternate;
+}
+@keyframes eau-reflets { from { transform: translate(0, 0) skewX(0deg); } to { transform: translate(30px, 12px) skewX(6deg); } }
+/* Un rond dans l'eau, comme une goutte qui tombe */
+html[data-theme="eau"] .hero::after {
+  content: ""; position: absolute; right: 14%; top: 45%; width: 120px; height: 46px; margin: -23px -60px; z-index: 1; pointer-events: none;
+  border-radius: 50%; border: 2px solid rgba(255,255,255,.7); box-shadow: 0 0 0 10px rgba(255,255,255,.12);
+  animation: eau-rond 3.2s ease-out infinite;
+}
+@keyframes eau-rond { from { transform: scale(.1); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+html[data-theme="eau"] .hero h1 { text-shadow: 0 2px 0 rgba(10,77,104,.35), 0 0 18px rgba(255,255,255,.35); }
+html[data-theme="eau"] .tag { background: rgba(255,255,255,.2); border-radius: 999px; }
+html[data-theme="eau"] .btn { background: #ffffff; color: #087c95; border-radius: 999px; font-weight: 700; box-shadow: 0 6px 18px rgba(10,77,104,.3); }
+html[data-theme="eau"] .btn:hover { background: #dcf5fa; }
+html[data-theme="eau"] .nav { background: rgba(255,255,255,.8); backdrop-filter: blur(8px); }
+html[data-theme="eau"] .card { border: 1px solid #c4e9f1; border-radius: 22px; box-shadow: 0 10px 26px rgba(5,151,181,.12), inset 0 1px 0 #ffffff; }
+html[data-theme="eau"] .card h2 { border-bottom: 3px solid #05bfdb; border-radius: 2px; }
+html[data-theme="eau"] .card h2::before { content: "💧 "; }
+html[data-theme="eau"] .skills li, html[data-theme="eau"] .top3 li { background: #f0fbfd; border-radius: 14px; }
+html[data-theme="eau"] .skills li { border-left-color: #05bfdb; }
+html[data-theme="eau"] .chips li { border-radius: 999px; }
+html[data-theme="eau"] .day { border-left-color: #8fdfec; }
+html[data-theme="eau"] .day li::marker { color: #05bfdb; }
+html[data-theme="eau"] .rank { background: radial-gradient(circle at 35% 35%, #b8f1fb, #0597b5 70%); box-shadow: inset -2px -3px 5px rgba(10,77,104,.3); }
+html[data-theme="eau"] .top3 li:first-child .rank { background: radial-gradient(circle at 35% 35%, #fff6c2, #e8b931 70%); }
+html[data-theme="eau"] .chip-pop { background: #088395; }
+html[data-theme="eau"] .chip-pop::after { border-top-color: #088395; }
+
+/* Lave : coulée de lave en fusion sous une croûte noire qui craque */
+html[data-theme="lave"] {
+  --navy: #1c0a05; --navy-light: #4a1206;
+  --accent: #ff6a00; --accent-hover: #ff8c1a;
+  --bg: #0e0705; --card: #1d0f0a; --text: #f6e3d4; --muted: #c99c80; --border: #5a1e0c;
+  --heading: #ffae00; --chip-bg: #3a1408; --chip-text: #ffb347; --chip-hover: #4d1a0a;
+  color-scheme: dark;
+}
+html[data-theme="lave"] body { background: radial-gradient(ellipse 90% 35% at 50% 105%, rgba(255,80,0,.3), transparent 70%) fixed, #0e0705; }
+/* Fissures qui rougeoient dans la roche du fond */
+html[data-theme="lave"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Cg fill='none' stroke='%23ff5a00' stroke-width='1.6' stroke-linejoin='round' opacity='.55'%3E%3Cpath d='M0 60 L40 72 L70 52 L118 66 L150 40 L200 58 L260 46'/%3E%3Cpath d='M70 52 L78 18 L64 0'/%3E%3Cpath d='M150 40 L170 96 L150 140 L180 180 L170 220'/%3E%3Cpath d='M0 170 L52 160 L96 182 L150 140'/%3E%3Cpath d='M200 58 L226 120 L260 132'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 4px #ff3d00);
+  animation: lave-braise 4s ease-in-out infinite alternate;
+}
+@keyframes lave-braise { from { opacity: .35; } to { opacity: .8; } }
+/* La lave coule dans l'en-tête */
+html[data-theme="lave"] .hero {
+  background: linear-gradient(115deg, #b31b00, #ff3d00, #ffae00, #ff5400, #c42200, #ff7a00, #ffd166, #ff3d00) 0 0 / 400% 400%;
+  border-bottom: 4px solid #ff6a00; box-shadow: 0 6px 30px rgba(255,80,0,.55);
+  animation: lave-coule 18s ease-in-out infinite alternate;
+}
+@keyframes lave-coule { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+/* Plaques de croûte noire qui dérivent sur la lave */
+html[data-theme="lave"] .hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cg fill='%231c0a05' fill-opacity='.88'%3E%3Cpath d='M4 4 L86 2 L98 38 L70 66 L8 58Z'/%3E%3Cpath d='M106 6 L188 4 L196 50 L150 70 L108 46Z'/%3E%3Cpath d='M198 4 L238 6 L236 70 L206 58Z'/%3E%3Cpath d='M4 68 L66 74 L82 118 L40 156 L2 150Z'/%3E%3Cpath d='M78 74 L150 80 L170 122 L132 156 L92 120Z'/%3E%3Cpath d='M160 80 L204 66 L236 82 L234 154 L180 156 L178 118Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 160px;
+  animation: lave-croute 40s linear infinite;
+}
+@keyframes lave-croute { from { background-position: 0 0; } to { background-position: 240px 80px; } }
+/* Bulles de lave qui éclatent */
+html[data-theme="lave"] .hero::after {
+  content: ""; position: absolute; right: 18%; bottom: 18%; width: 22px; height: 22px; z-index: 1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff3c4, #ffae00 45%, #ff3d00 80%);
+  box-shadow: 0 0 18px #ff6a00, -180px -40px 0 -4px #ffae00, -420px 10px 0 -6px #ff7a00;
+  animation: lave-bulle 2.6s ease-in infinite;
+}
+@keyframes lave-bulle { 0% { transform: scale(.2); opacity: 0; } 30% { opacity: 1; } 85% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+html[data-theme="lave"] .hero h1 { color: #fff3d6; text-shadow: 0 2px 0 #1c0a05, 0 0 16px rgba(255,106,0,.9); }
+html[data-theme="lave"] .hero .subtitle, html[data-theme="lave"] .hero .dates { text-shadow: 0 1px 4px #000; }
+html[data-theme="lave"] .tag { background: rgba(28,10,5,.7); color: #ffd166; }
+html[data-theme="lave"] .btn { background: linear-gradient(90deg, #ffd166, #ff6a00, #ffd166) 0 0 / 200% 100%; color: #1c0a05; font-weight: 800; box-shadow: 0 0 18px rgba(255,106,0,.7); animation: lave-btn 3s linear infinite; }
+@keyframes lave-btn { to { background-position: 200% 0; } }
+html[data-theme="lave"] .nav { background: #160906; border-bottom: 1px solid #5a1e0c; }
+html[data-theme="lave"] .nav a { color: #f6e3d4; }
+html[data-theme="lave"] .nav a:hover, html[data-theme="lave"] .nav a.active { color: #ffae00; }
+html[data-theme="lave"] .card { border: 1px solid #5a1e0c; box-shadow: 0 0 0 1px rgba(255,106,0,.12), 0 0 26px rgba(255,70,0,.14), inset 0 -2px 0 #ff3d00; }
+html[data-theme="lave"] .card h2 { border-bottom: 3px solid; border-image: linear-gradient(90deg, #ffd166, #ff3d00) 1; }
+html[data-theme="lave"] .card h2::before { content: "🔥 "; }
+html[data-theme="lave"] .skills li, html[data-theme="lave"] .top3 li { background: #2a120a; }
+html[data-theme="lave"] .skills li { border-left-color: #ff6a00; box-shadow: -4px 0 10px -4px #ff3d00; }
+html[data-theme="lave"] main a:not(.btn) { color: #ffae00; }
+html[data-theme="lave"] .day { border-left-color: #ff3d00; }
+html[data-theme="lave"] .day li::marker { color: #ff6a00; }
+html[data-theme="lave"] .rank { background: radial-gradient(circle at 35% 35%, #ffd166, #ff3d00 70%); color: #1c0a05; box-shadow: 0 0 10px rgba(255,80,0,.7); }
+html[data-theme="lave"] .top3 li:first-child .rank { background: radial-gradient(circle at 35% 35%, #fffbe6, #ffae00 70%); }
+html[data-theme="lave"] .top3.top-rest li .rank { background: #4a1206; color: #ffb347; box-shadow: none; }
+html[data-theme="lave"] .chip-pop { background: #3a1408; border: 1px solid #ff6a00; }
+html[data-theme="lave"] .chip-pop::after { border-top-color: #ff6a00; }
+
+/* Eau & Lave : l'eau à gauche, la lave à droite, de la vapeur là où elles se touchent, et de l'obsidienne */
+html[data-theme="eaulave"] {
+  --navy: #10141c; --navy-light: #1d2633;
+  --accent: #ff7a1a; --accent-hover: #ff9a4a;
+  --bg: #0c1016; --card: #151a23; --text: #e6ecf2; --muted: #9aa7b6; --border: #2b3442;
+  --heading: #ffffff; --chip-bg: #1b2a38; --chip-text: #7fdcff; --chip-hover: #22384a;
+  color-scheme: dark;
+}
+html[data-theme="eaulave"] body {
+  background: radial-gradient(ellipse 45% 70% at 0% 55%, rgba(0,150,199,.22), transparent 70%) fixed,
+              radial-gradient(ellipse 45% 70% at 100% 55%, rgba(255,80,0,.2), transparent 70%) fixed, #0c1016;
+}
+html[data-theme="eaulave"] .hero {
+  background:
+    linear-gradient(100deg, #03256c 0%, #0077b6 28%, #48cae4 42%, #1a1d24 47%, #1a1d24 53%, #ff7a00 58%, #d62800 76%, #5a0b00 100%);
+  border-bottom: 4px solid; border-image: linear-gradient(90deg, #00b4d8, #e6ecf2, #ff6a00) 1;
+}
+/* La vapeur qui monte au milieu, là où l'eau rencontre la lave */
+html[data-theme="eaulave"] .hero::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 280px; height: 140%; margin-left: -140px; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 14% at 40% 80%, rgba(255,255,255,.55), transparent 70%),
+    radial-gradient(ellipse 26% 12% at 62% 60%, rgba(255,255,255,.45), transparent 70%),
+    radial-gradient(ellipse 34% 14% at 46% 38%, rgba(255,255,255,.35), transparent 70%),
+    radial-gradient(ellipse 30% 12% at 58% 16%, rgba(255,255,255,.25), transparent 70%);
+  filter: blur(8px);
+  animation: eaulave-vapeur 6s ease-in infinite;
+}
+@keyframes eaulave-vapeur { 0% { transform: translateY(30%) scaleX(.8); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-25%) scaleX(1.3); opacity: 0; } }
+/* Roches d'obsidienne en bas, avec un liseré bleu à gauche et orange à droite */
+html[data-theme="eaulave"] .hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; z-index: 1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2348cae4'/%3E%3Cstop offset='.5' stop-color='%23cfd8dc'/%3E%3Cstop offset='1' stop-color='%23ff6a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 30 L30 18 L58 26 L90 8 L122 24 L150 14 L184 28 L212 10 L246 22 L278 6 L310 24 L344 14 L372 26 L400 16 V44 H0Z' fill='%23161a22'/%3E%3Cpath d='M0 30 L30 18 L58 26 L90 8 L122 24 L150 14 L184 28 L212 10 L246 22 L278 6 L310 24 L344 14 L372 26 L400 16' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+html[data-theme="eaulave"] .hero { padding-bottom: 80px; }
+html[data-theme="eaulave"] .hero h1 {
+  background: linear-gradient(90deg, #9eeaff, #ffffff 50%, #ffc078); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.7));
+}
+html[data-theme="eaulave"] .hero .subtitle, html[data-theme="eaulave"] .hero .dates { text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+html[data-theme="eaulave"] .tag { background: rgba(12,16,22,.6); }
+html[data-theme="eaulave"] .btn { background: linear-gradient(90deg, #0096c7, #ff6a00); color: #fff; font-weight: 700; box-shadow: -6px 0 16px -6px #00b4d8, 6px 0 16px -6px #ff6a00; }
+html[data-theme="eaulave"] .btn:hover { background: linear-gradient(90deg, #00b4d8, #ff8c1a); }
+html[data-theme="eaulave"] .nav { background: #0f131a; border-bottom: 1px solid #2b3442; }
+html[data-theme="eaulave"] .nav a { color: #e6ecf2; }
+html[data-theme="eaulave"] .nav a:hover, html[data-theme="eaulave"] .nav a.active { color: #7fdcff; }
+html[data-theme="eaulave"] .card { border: 1px solid #2b3442; box-shadow: -8px 0 22px -14px #00b4d8, 8px 0 22px -14px #ff6a00, 0 10px 24px rgba(0,0,0,.35); }
+html[data-theme="eaulave"] .card h2 { border-bottom: 3px solid; border-image: linear-gradient(90deg, #00b4d8, #ff6a00) 1; }
+html[data-theme="eaulave"] .card h2::before { content: "♨️ "; }
+html[data-theme="eaulave"] .skills li, html[data-theme="eaulave"] .top3 li { background: #1a202b; }
+html[data-theme="eaulave"] .skills li:nth-child(odd) { border-left-color: #00b4d8; }
+html[data-theme="eaulave"] .skills li:nth-child(even) { border-left-color: #ff6a00; }
+html[data-theme="eaulave"] main a:not(.btn) { color: #7fdcff; }
+html[data-theme="eaulave"] main a:not(.btn):hover { color: #ffb347; }
+html[data-theme="eaulave"] .day { border-left: 4px solid; border-image: linear-gradient(180deg, #00b4d8, #ff6a00) 1; }
+html[data-theme="eaulave"] .day li:nth-child(odd)::marker { color: #00b4d8; }
+html[data-theme="eaulave"] .day li:nth-child(even)::marker { color: #ff6a00; }
+html[data-theme="eaulave"] .rank { background: radial-gradient(circle at 35% 35%, #9eeaff, #0077b6 70%); }
+html[data-theme="eaulave"] .top3 li:nth-child(even) .rank { background: radial-gradient(circle at 35% 35%, #ffd166, #e03c00 70%); }
+html[data-theme="eaulave"] .top3 li:first-child .rank { background: linear-gradient(135deg, #00b4d8, #ff6a00); }
+html[data-theme="eaulave"] .chip-pop { background: #1a202b; border: 1px solid #ff6a00; }
+html[data-theme="eaulave"] .chip-pop::after { border-top-color: #ff6a00; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="eau"] body, html[data-theme="eau"] .hero::before, html[data-theme="eau"] .hero::after,
+  html[data-theme="lave"] body::before, html[data-theme="lave"] .hero, html[data-theme="lave"] .hero::before, html[data-theme="lave"] .hero::after, html[data-theme="lave"] .btn,
+  html[data-theme="eaulave"] .hero::before { animation: none; }
+}
+@media print {
+  html[data-theme="eau"] .hero::before, html[data-theme="eau"] .hero::after, html[data-theme="lave"] body::before,
+  html[data-theme="lave"] .hero::before, html[data-theme="lave"] .hero::after, html[data-theme="eaulave"] .hero::before, html[data-theme="eaulave"] .hero::after { display: none; }
+}
