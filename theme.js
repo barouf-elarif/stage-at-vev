@@ -6,9 +6,9 @@
   var buttons = document.querySelectorAll("[data-theme-choice]");
 
   // Thèmes qu'il faut débloquer avant de pouvoir les utiliser
-  var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot", "ds3"];
+  var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot", "ds3", "tsushima", "liesofp"];
   // Thèmes en test : rangés dans le laboratoire caché, tous débloqués d'un coup avec lui
-  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ninjago", "tsushima", "liesofp"];
+  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ninjago"];
   function keyFor(choice) {
     if (LAB_THEMES.indexOf(choice) > -1) return "labo";
     return LOCKABLE.indexOf(choice) > -1 ? choice : null;
@@ -69,7 +69,7 @@
   //  - God of War : le grand hiver avant le Ragnarök (thème Noël, avec la neige), puis 3 clics sur la place n°3 des jeux
   //  - Astro Bot : avec le thème Astro’s Playroom, retrouver les 3 bots perdus cachés dans la page (voir plus bas)
   var secrets = document.getElementById("secrets");
-  var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", astrobot: "Astro Bot", ds3: "Dark Souls III", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
+  var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", astrobot: "Astro Bot", ds3: "Dark Souls III", tsushima: "Ghost of Tsushima", liesofp: "Lies of P", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
   var MSG = {
     unlocked: { fr: "🔓 Thème débloqué : ", en: "🔓 Theme unlocked: ", es: "🔓 Tema desbloqueado: " },
     relocked: { fr: "🔒 Tous les thèmes secrets sont à nouveau verrouillés.", en: "🔒 All secret themes are locked again.", es: "🔒 Todos los temas secretos vuelven a estar bloqueados." }
@@ -227,6 +227,8 @@
       ragnarok:   { fr: "🍂 Il ne neige pas encore… le grand hiver n’est pas arrivé.", en: "🍂 It isn’t snowing yet… the great winter hasn’t come.", es: "🍂 Todavía no nieva… el gran invierno no ha llegado." },
       astro:      { fr: "🌙 Il fait trop sombre… le petit robot dort encore.", en: "🌙 It’s too dark… the little robot is still asleep.", es: "🌙 Está demasiado oscuro… el pequeño robot sigue durmiendo." },
       slime:      { fr: "🥕 Le slime renifle… cette couleur ne lui donne pas faim.", en: "🥕 The slime sniffs… this colour doesn’t make it hungry.", es: "🥕 El slime olfatea… este color no le da hambre." },
+      tsushima:   { fr: "🍁 Le vent ne souffle pas encore… les feuilles ne sont pas assez rouges.", en: "🍁 The wind isn’t blowing yet… the leaves aren’t red enough.", es: "🍁 El viento aún no sopla… las hojas no están lo bastante rojas." },
+      liesofp:    { fr: "🎭 La marionnette ne bouge pas… les réverbères ne sont pas encore allumés.", en: "🎭 The puppet doesn’t move… the street lamps aren’t lit yet.", es: "🎭 La marioneta no se mueve… las farolas aún no están encendidas." },
       ds3:        { fr: "🔥 Le feu ne prend pas… il fait encore trop clair.", en: "🔥 The fire won’t catch… it’s still too bright.", es: "🔥 El fuego no prende… todavía hay demasiada luz." },
       echecs:     { fr: "♚ Le roi noir attend son adversaire…", en: "♚ The black king is waiting for his opponent…", es: "♚ El rey negro espera a su rival…" }
     };
@@ -286,6 +288,22 @@
       // après l'appui long, le lien vers Wikipédia ne s'ouvre pas
       dsItem.addEventListener("click", function (e) { if (dsLit) { dsLit = false; e.preventDefault(); } }, true);
     }
+
+    // Ghost of Tsushima : avec la couleur de l'automne (thème Orange), trois coups de sabre sur sa place dans mes jeux.
+    // Lies of P : avec le site dans le noir (thème Sombre), tirer sur les quatre fils de P : quatre coups sur sa place.
+    var rankOf = function (q) { var a = document.querySelector('#jeux .wiki-link[data-q="' + q + '"]'); var li = a && a.closest("li"); return li && li.querySelector(".rank"); };
+    var nightSite = function () { return currentTheme() === "dark" ||
+      (currentTheme() === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches); };
+    onClicks(rankOf("Ghost of Tsushima"), 3, function () {
+      if (secrets.hidden || isUnlocked("tsushima")) return;
+      if (currentTheme() === "orange") { unlock("tsushima"); setTimeout(function () { applyTheme("tsushima"); }, 1200); }
+      else toast(WRONG.tsushima[lang()]);
+    });
+    onClicks(rankOf("Lies of P"), 4, function () {
+      if (secrets.hidden || isUnlocked("liesofp")) return;
+      if (nightSite()) { unlock("liesofp"); setTimeout(function () { applyTheme("liesofp"); }, 1200); }
+      else toast(WRONG.liesofp[lang()]);
+    });
 
     // Échecs Premium (encore plus secret) : la promotion du pion.
     // Avec le thème Échecs, toucher les pions blancs (places 4 à 10 des jeux) dans l'ordre,
@@ -508,7 +526,7 @@
 
   // ===== Bouton à côté des drapeaux : tout débloquer / tout verrouiller =====
   var lockAll = document.querySelector(".lock-all");
-  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "ds3", "labo"];
+  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "ds3", "tsushima", "liesofp", "labo"];
   var LOCK_MSG = {
     open:   { fr: "🔓 Tous les thèmes sont débloqués !", en: "🔓 All themes are unlocked!", es: "🔓 ¡Todos los temas están desbloqueados!" },
     closed: { fr: "🔒 Tous les thèmes sont verrouillés.", en: "🔒 All themes are locked.", es: "🔒 Todos los temas están bloqueados." },

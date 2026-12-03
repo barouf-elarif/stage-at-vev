@@ -3525,16 +3525,16 @@ html[data-theme="liesofp"] .hero {
 }
 /* Les fils de marionnette qui se balancent depuis le haut */
 html[data-theme="liesofp"] .hero::before {
-  content: ""; position: absolute; top: 0; right: 3%; width: 160px; height: 230px; z-index: -1; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='260'%20viewBox='0%200%20200%20260'%3E%3Cg%20fill='%238a6a3a'%3E%3Crect%20x='40'%20y='6'%20width='120'%20height='8'%20rx='3'/%3E%3Crect%20x='94'%20y='0'%20width='12'%20height='40'%20rx='3'/%3E%3C/g%3E%3Cg%20stroke='%23d9c08a'%20stroke-width='1.2'%20opacity='.75'%3E%3Cline%20x1='44'%20y1='14'%20x2='60'%20y2='250'/%3E%3Cline%20x1='156'%20y1='14'%20x2='140'%20y2='250'/%3E%3Cline%20x1='100'%20y1='40'%20x2='100'%20y2='220'/%3E%3Cline%20x1='70'%20y1='14'%20x2='80'%20y2='180'/%3E%3Cline%20x1='130'%20y1='14'%20x2='120'%20y2='180'/%3E%3C/g%3E%3C/svg%3E") top center / contain no-repeat; transform-origin: 50% 0;
-  animation: lp-fils 4s ease-in-out infinite alternate;
+  content: ""; position: absolute; top: 0; right: 3%; width: 160px; height: 260px; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='260'%20viewBox='0%200%20160%20260'%3E%3Cg%20fill='%238a6a3a'%3E%3Crect%20x='30'%20y='6'%20width='100'%20height='8'%20rx='3'/%3E%3Crect%20x='74'%20y='0'%20width='12'%20height='36'%20rx='3'/%3E%3C/g%3E%3Cg%20stroke='%23d9c08a'%20stroke-width='1'%20opacity='.75'%3E%3Cline%20x1='34'%20y1='14'%20x2='40'%20y2='152'/%3E%3Cline%20x1='126'%20y1='14'%20x2='120'%20y2='152'/%3E%3Cline%20x1='80'%20y1='36'%20x2='80'%20y2='92'/%3E%3Cline%20x1='58'%20y1='14'%20x2='68'%20y2='212'/%3E%3Cline%20x1='102'%20y1='14'%20x2='94'%20y2='212'/%3E%3C/g%3E%3Cg%20stroke='%236b4f2c'%20stroke-width='6'%20stroke-linecap='round'%20fill='none'%3E%3Cpath%20d='M70%20127%20L54%20140%20L41%20152'/%3E%3Cpath%20d='M90%20127%20L106%20140%20L119%20152'/%3E%3Cpath%20d='M75%20168%20L68%20212%20L70%20244'/%3E%3Cpath%20d='M85%20168%20L94%20212%20L92%20244'/%3E%3C/g%3E%3Cg%20fill='%236b4f2c'%20stroke='%232a1e10'%20stroke-width='1'%3E%3Ccircle%20cx='80'%20cy='104'%20r='12'/%3E%3Cpath%20d='M90%20102%20L106%20100%20L91%20108Z'/%3E%3Crect%20x='77'%20y='115'%20width='6'%20height='8'/%3E%3Crect%20x='67'%20y='122'%20width='26'%20height='40'%20rx='7'/%3E%3Crect%20x='70'%20y='160'%20width='20'%20height='10'%20rx='3'/%3E%3Crect%20x='62'%20y='242'%20width='12'%20height='5'%20rx='2'/%3E%3Crect%20x='88'%20y='242'%20width='12'%20height='5'%20rx='2'/%3E%3C/g%3E%3Cg%20fill='%232a1e10'%3E%3Ccircle%20cx='54'%20cy='140'%20r='2.6'/%3E%3Ccircle%20cx='106'%20cy='140'%20r='2.6'/%3E%3Ccircle%20cx='68'%20cy='212'%20r='2.6'/%3E%3Ccircle%20cx='94'%20cy='212'%20r='2.6'/%3E%3Ccircle%20cx='84'%20cy='101'%20r='1.6'/%3E%3C/g%3E%3Cpath%20d='M69%20130%20H91'%20stroke='%23c9a45c'%20stroke-width='1.5'/%3E%3C/svg%3E") top center / contain no-repeat; transform-origin: 50% 0;
+  animation: lp-fils 5s ease-in-out infinite alternate;
 }
 @keyframes lp-fils { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 /* Le papillon bleu qui volette */
 html[data-theme="liesofp"] .hero::after {
   content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 26px; z-index: -1; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='30'%20viewBox='0%200%2040%2030'%3E%3Cpath%20d='M20%2015%20C12%202%202%202%204%2012%20C5%2018%2014%2018%2020%2015Z'%20fill='%234fb3ff'/%3E%3Cpath%20d='M20%2015%20C28%202%2038%202%2036%2012%20C35%2018%2026%2018%2020%2015Z'%20fill='%234fb3ff'/%3E%3Cpath%20d='M20%2015%20C14%2020%208%2026%2012%2028%20C16%2029%2019%2022%2020%2015Z'%20fill='%231f7fd6'/%3E%3Cpath%20d='M20%2015%20C26%2020%2032%2026%2028%2028%20C24%2029%2021%2022%2020%2015Z'%20fill='%231f7fd6'/%3E%3Crect%20x='19'%20y='9'%20width='2'%20height='14'%20rx='1'%20fill='%230b0f10'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(79,179,255,.9));
-  animation: lp-vol 16s ease-in-out infinite, lp-ailes .25s ease-in-out infinite alternate;
+  animation: lp-vol 40s ease-in-out infinite, lp-ailes .45s ease-in-out infinite alternate;
 }
 @keyframes lp-vol {
   0% { transform: translate(52vw, 260px) rotate(-10deg); } 25% { transform: translate(70vw, 120px) rotate(12deg); }
@@ -3569,6 +3569,34 @@ html[data-theme="liesofp"] .top3 li:first-child .rank { background: radial-gradi
 html[data-theme="liesofp"] .top3.top-rest li .rank { background: #2b3335; color: #d9c08a; border: 1px solid #8a6a3a; }
 html[data-theme="liesofp"] .chip-pop { background: #171b1d; border: 1px solid #c9a45c; }
 html[data-theme="liesofp"] .chip-pop::after { border-top-color: #c9a45c; }
-@media (max-width: 700px) { html[data-theme="liesofp"] .hero::before { left: auto; right: 0; width: 120px; } }
-@media (prefers-reduced-motion: reduce) { html[data-theme="liesofp"] .hero::before, html[data-theme="liesofp"] .hero::after { animation: none; } }
+@media (max-width: 1250px) { html[data-theme="liesofp"] .hero::before { right: 0; width: 100px; height: 165px; opacity: .8; } }
+/* Le brouillard qui dérive sur toute la page */
+html[data-theme="liesofp"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; width: auto; transform: none;
+  background: radial-gradient(ellipse 22% 14% at 25% 75%, rgba(170,182,178,.08), transparent 70%), radial-gradient(ellipse 18% 10% at 70% 45%, rgba(170,182,178,.06), transparent 70%), radial-gradient(ellipse 25% 12% at 50% 95%, rgba(170,182,178,.08), transparent 70%);
+  background-size: 200% 100%; animation: lp-brume 60s linear infinite;
+}
+@keyframes lp-brume { from { background-position: 0 0; } to { background-position: -200% 0; } }
+/* Un grand engrenage qui tourne lentement dans un coin */
+@media (min-width: 1180px) {
+  html[data-theme="liesofp"] body::before {
+    content: ""; position: fixed; left: auto; right: -90px; bottom: -90px; top: auto; width: 320px; height: 320px; z-index: -1; pointer-events: none; opacity: .07;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%20viewBox='0%200%20300%20300'%3E%3Cpolygon%20points='249.4,139.0%20249.4,161.0%20233.0,162.7%20228.3,180.5%20241.6,190.2%20230.6,209.2%20215.6,202.5%20202.5,215.6%20209.2,230.6%20190.2,241.6%20180.5,228.3%20162.7,233.0%20161.0,249.4%20139.0,249.4%20137.3,233.0%20119.5,228.3%20109.8,241.6%2090.8,230.6%2097.5,215.6%2084.4,202.5%2069.4,209.2%2058.4,190.2%2071.7,180.5%2067.0,162.7%2050.6,161.0%2050.6,139.0%2067.0,137.3%2071.7,119.5%2058.4,109.8%2069.4,90.8%2084.4,97.5%2097.5,84.4%2090.8,69.4%20109.8,58.4%20119.5,71.7%20137.3,67.0%20139.0,50.6%20161.0,50.6%20162.7,67.0%20180.5,71.7%20190.2,58.4%20209.2,69.4%20202.5,84.4%20215.6,97.5%20230.6,90.8%20241.6,109.8%20228.3,119.5%20233.0,137.3'%20fill='%23c9a45c'/%3E%3Ccircle%20cx='150'%20cy='150'%20r='52'%20fill='%230f1213'/%3E%3Ccircle%20cx='150'%20cy='150'%20r='20'%20fill='%23c9a45c'/%3E%3Cg%20stroke='%23c9a45c'%20stroke-width='10'%3E%3Cline%20x1='150'%20y1='98'%20x2='150'%20y2='130'/%3E%3Cline%20x1='150'%20y1='170'%20x2='150'%20y2='202'/%3E%3Cline%20x1='98'%20y1='150'%20x2='130'%20y2='150'/%3E%3Cline%20x1='170'%20y1='150'%20x2='202'%20y2='150'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; animation: lp-engrenage 80s linear infinite;
+  }
+}
+@keyframes lp-engrenage { to { transform: rotate(360deg); } }
+/* Ornements Art nouveau dans les coins des cartes */
+html[data-theme="liesofp"] .card {
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cg%20transform='rotate(0%2013%2013)'%20fill='none'%20stroke='%23c9a45c'%20stroke-width='1.4'%20stroke-linecap='round'%3E%3Cpath%20d='M2%2024%20V10%20Q2%202%2010%202%20H24'/%3E%3Cpath%20d='M6%2024%20V12%20Q6%206%2012%206%20H24'%20opacity='.5'/%3E%3Cpath%20d='M10%2010%20q4%20-1%204%203%20q0%203%20-3%203%20q-2%200%20-2%20-2'/%3E%3C/g%3E%3C/svg%3E") left 6px top 6px / 24px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cg%20transform='rotate(90%2013%2013)'%20fill='none'%20stroke='%23c9a45c'%20stroke-width='1.4'%20stroke-linecap='round'%3E%3Cpath%20d='M2%2024%20V10%20Q2%202%2010%202%20H24'/%3E%3Cpath%20d='M6%2024%20V12%20Q6%206%2012%206%20H24'%20opacity='.5'/%3E%3Cpath%20d='M10%2010%20q4%20-1%204%203%20q0%203%20-3%203%20q-2%200%20-2%20-2'/%3E%3C/g%3E%3C/svg%3E") right 6px top 6px / 24px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cg%20transform='rotate(180%2013%2013)'%20fill='none'%20stroke='%23c9a45c'%20stroke-width='1.4'%20stroke-linecap='round'%3E%3Cpath%20d='M2%2024%20V10%20Q2%202%2010%202%20H24'/%3E%3Cpath%20d='M6%2024%20V12%20Q6%206%2012%206%20H24'%20opacity='.5'/%3E%3Cpath%20d='M10%2010%20q4%20-1%204%203%20q0%203%20-3%203%20q-2%200%20-2%20-2'/%3E%3C/g%3E%3C/svg%3E") right 6px bottom 6px / 24px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cg%20transform='rotate(270%2013%2013)'%20fill='none'%20stroke='%23c9a45c'%20stroke-width='1.4'%20stroke-linecap='round'%3E%3Cpath%20d='M2%2024%20V10%20Q2%202%2010%202%20H24'/%3E%3Cpath%20d='M6%2024%20V12%20Q6%206%2012%206%20H24'%20opacity='.5'/%3E%3Cpath%20d='M10%2010%20q4%20-1%204%203%20q0%203%20-3%203%20q-2%200%20-2%20-2'/%3E%3C/g%3E%3C/svg%3E") left 6px bottom 6px / 24px no-repeat, #171b1d;
+}
+/* La lumière des réverbères vacille doucement sur le titre */
+html[data-theme="liesofp"] .hero h1 { animation: lp-gaz 4s ease-in-out infinite; }
+@keyframes lp-gaz { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: .82; } 53% { opacity: 1; } 70% { opacity: .93; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="liesofp"] .hero::before, html[data-theme="liesofp"] .hero::after, html[data-theme="liesofp"] body::before, html[data-theme="liesofp"] body::after, html[data-theme="liesofp"] .hero h1 { animation: none; } }
 @media print { html[data-theme="liesofp"] .hero::before, html[data-theme="liesofp"] .hero::after { display: none; } }
+
+/* Ghost of Tsushima et Lies of P en thèmes secrets : aperçus des boutons */
+.sw-tsushima { background: linear-gradient(180deg, transparent 58%, #d9a441 58% 66%, #6b4a2a 66%), radial-gradient(circle at 70% 42%, #ffe7b0 0 16%, transparent 18%), linear-gradient(180deg, #5a3440, #e39a4c); }
+.sw-liesofp { background: radial-gradient(circle at 50% 50%, #4fb3ff 0 10%, rgba(79,179,255,.35) 18%, transparent 30%), linear-gradient(180deg, transparent 62%, #0b0f10 62%), linear-gradient(180deg, #0d1416, #3a3226); }
+.secret-btn[data-secret="tsushima"] { border-color: #b3261e; }
+.secret-btn[data-secret="liesofp"] { border-color: #c9a45c; }

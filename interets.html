@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elarif Barouf — Centres d’intérêt</title>
   <meta name="description" content="Les centres d’intérêt d’Elarif Barouf : échecs, jeux vidéo et animés.">
-  <script>try { var m = location.search.match(/[?&]theme=([a-z]+)/); var t = m ? m[1] : localStorage.getItem("theme"); var u = JSON.parse(localStorage.getItem("unlocked") || "[]"); if (["noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","gow3","astrobot","ds3"].indexOf(t) > -1 && u.indexOf(t) < 0) t = null; if (["duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","mur","slime","eau","lave","eaulave","ninjago","tsushima","liesofp"].indexOf(t) > -1 && u.indexOf("labo") < 0) t = null; if (["light","dark","violet","vert","orange","eclipse","duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","mur","gow3","slime","astrobot","eau","lave","eaulave","ds3","ninjago","tsushima","liesofp"].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>try { var m = location.search.match(/[?&]theme=([a-z]+)/); var t = m ? m[1] : localStorage.getItem("theme"); var u = JSON.parse(localStorage.getItem("unlocked") || "[]"); if (["noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","gow3","astrobot","ds3","tsushima","liesofp"].indexOf(t) > -1 && u.indexOf(t) < 0) t = null; if (["duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","mur","slime","eau","lave","eaulave","ninjago"].indexOf(t) > -1 && u.indexOf("labo") < 0) t = null; if (["light","dark","violet","vert","orange","eclipse","duolingo","chess","neon","retro","ocean","carnet","espace","sakura","terminal","volcan","bonbon","manga","vev","lego","noel","bloodborne","astro","ragnarok","echecs","halloween","premium","lunesang","mur","gow3","slime","astrobot","eau","lave","eaulave","ds3","ninjago","tsushima","liesofp"].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -293,6 +293,18 @@
             <p class="secret-hint"><span data-lang="fr">Énigme : la cendre cherche la braise. Éteins la lumière du site, puis va t’asseoir près du feu : reste appuyé 3 secondes sur Dark Souls III dans mes jeux.</span><span data-lang="en">Riddle: ash seeketh embers. Turn off the site’s light, then go and sit by the fire: press and hold Dark Souls III in my games for 3 seconds.</span><span data-lang="es">Enigma: la ceniza busca ascuas. Apaga la luz del sitio y ve a sentarte junto al fuego: mantén pulsado Dark Souls III en mis juegos durante 3 segundos.</span></p>
           </div>
         </div>
+        <div class="secret-col">
+          <div class="secret-item">
+            <button type="button" class="secret-btn" data-theme-choice="tsushima" data-secret="tsushima"><span class="swatch sw-tsushima"></span><span class="secret-name">Ghost of Tsushima</span></button>
+            <p class="secret-hint"><span data-lang="fr">Énigme : le vent d’automne guide le Fantôme. Donne au site la couleur des feuilles d’automne, puis provoque un duel : trois coups de sabre sur sa place dans mes jeux.</span><span data-lang="en">Riddle: the autumn wind guides the Ghost. Give the site the colour of autumn leaves, then start a duel: three sword strikes on its place in my games.</span><span data-lang="es">Enigma: el viento de otoño guía al Fantasma. Dale al sitio el color de las hojas de otoño y provoca un duelo: tres golpes de espada en su puesto en mis juegos.</span></p>
+          </div>
+        </div>
+        <div class="secret-col">
+          <div class="secret-item">
+            <button type="button" class="secret-btn" data-theme-choice="liesofp" data-secret="liesofp"><span class="swatch sw-liesofp"></span><span class="secret-name">Lies of P</span></button>
+            <p class="secret-hint"><span data-lang="fr">Énigme : à Krat, les marionnettes ne s’éveillent que la nuit. Éteins la lumière du site, puis tire sur les quatre fils de P : quatre coups sur sa place dans mes jeux.</span><span data-lang="en">Riddle: in Krat, puppets only wake up at night. Turn off the site’s light, then pull P’s four strings: four taps on its place in my games.</span><span data-lang="es">Enigma: en Krat, las marionetas solo despiertan de noche. Apaga la luz del sitio y tira de los cuatro hilos de P: cuatro toques en su puesto en mis juegos.</span></p>
+          </div>
+        </div>
       </div>
       <button type="button" class="secret-reset">🔒 <span data-lang="fr">Tout reverrouiller et recommencer</span><span data-lang="en">Lock everything and start again</span><span data-lang="es">Bloquear todo y empezar de nuevo</span></button>
       <button type="button" class="reset-all">🗑️ <span class="ra-1"><span data-lang="fr">Réinitialiser toute ma progression</span><span data-lang="en">Reset all my progress</span><span data-lang="es">Reiniciar todo mi progreso</span></span><span class="ra-2"><span data-lang="fr">Sûr ? Clique encore : tout sera effacé</span><span data-lang="en">Sure? Click again: everything will be erased</span><span data-lang="es">¿Seguro? Haz clic otra vez: se borrará todo</span></span></button>
@@ -363,8 +375,6 @@
       <button type="button" class="labo-theme" data-theme-choice="lave">🔥 <span data-lang="fr">Lave</span><span data-lang="en">Lava</span><span data-lang="es">Lava</span></button>
       <button type="button" class="labo-theme" data-theme-choice="eaulave">♨️ <span data-lang="fr">Eau &amp; Lave</span><span data-lang="en">Water &amp; Lava</span><span data-lang="es">Agua y Lava</span></button>
       <button type="button" class="labo-theme" data-theme-choice="ninjago">🥷 <span>Ninjago</span></button>
-      <button type="button" class="labo-theme" data-theme-choice="tsushima">🍁 <span>Ghost of Tsushima</span></button>
-      <button type="button" class="labo-theme" data-theme-choice="liesofp">🦋 <span>Lies of P</span></button>
     </div>
     <button type="button" class="reset-all">🗑️ <span class="ra-1"><span data-lang="fr">Réinitialiser toute ma progression</span><span data-lang="en">Reset all my progress</span><span data-lang="es">Reiniciar todo mi progreso</span></span><span class="ra-2"><span data-lang="fr">Sûr ? Clique encore : tout sera effacé</span><span data-lang="en">Sure? Click again: everything will be erased</span><span data-lang="es">¿Seguro? Haz clic otra vez: se borrará todo</span></span></button>
   </div>
