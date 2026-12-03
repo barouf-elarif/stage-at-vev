@@ -1,14 +1,14 @@
 // Thèmes du site : menu déroulant + thèmes secrets (page Centres d'intérêt)
 (function () {
   var THEMES = ["light", "dark", "violet", "vert", "orange", "eclipse", "duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "noel",
-                "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "mur", "gow3", "slime", "astrobot", "eau", "lave", "eaulave", "ds3", "ninjago"];
+                "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "mur", "gow3", "slime", "astrobot", "eau", "lave", "eaulave", "ds3", "ninjago", "tsushima", "liesofp"];
   var menus = document.querySelectorAll(".theme-menu");   // « Thème » et « Thème 2 »
   var buttons = document.querySelectorAll("[data-theme-choice]");
 
   // Thèmes qu'il faut débloquer avant de pouvoir les utiliser
   var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot", "ds3"];
   // Thèmes en test : rangés dans le laboratoire caché, tous débloqués d'un coup avec lui
-  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ninjago"];
+  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ninjago", "tsushima", "liesofp"];
   function keyFor(choice) {
     if (LAB_THEMES.indexOf(choice) > -1) return "labo";
     return LOCKABLE.indexOf(choice) > -1 ? choice : null;
