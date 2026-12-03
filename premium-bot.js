@@ -1,4 +1,4 @@
-// Thème Échecs Premium : jouer contre un bot (à gauche de l'écran, à l'opposé des parties célèbres)
+// Thème Échecs Premium : jouer contre un bot, ou à deux sur le même écran (à gauche de l'écran, à l'opposé des parties célèbres)
 // Petit moteur d'échecs maison : coups légaux (roque, prise en passant, promotion en dame),
 // échec, mat et pat ; le bot cherche le meilleur coup à 1, 2 ou 3 demi-coups selon le niveau.
 (function () {
@@ -7,8 +7,17 @@
   var GLYPH = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙", k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
   var VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
   var T = {
-    card: { fr: "Jouer contre le bot", en: "Play against the bot", es: "Jugar contra el bot" },
+    card: { fr: "Jouer aux échecs", en: "Play chess", es: "Jugar al ajedrez" },
     title: { fr: "♚ Partie contre le bot", en: "♚ Game against the bot", es: "♚ Partida contra el bot" },
+    title2: { fr: "♚ Partie à deux", en: "♚ Two-player game", es: "♚ Partida a dos" },
+    mode: { fr: "Adversaire", en: "Opponent", es: "Rival" },
+    modes: [{ fr: "Le bot", en: "The bot", es: "El bot" }, { fr: "À deux (même écran)", en: "Two players (same screen)", es: "A dos (misma pantalla)" }],
+    flip: { fr: "Tourner l’échiquier à chaque coup", en: "Flip the board after each move", es: "Girar el tablero en cada jugada" },
+    turnW: { fr: "Aux Blancs de jouer.", en: "White to move.", es: "Juegan las blancas." },
+    turnB: { fr: "Aux Noirs de jouer.", en: "Black to move.", es: "Juegan las negras." },
+    winW: { fr: "Échec et mat ! Les Blancs gagnent ♛", en: "Checkmate! White wins ♛", es: "¡Jaque mate! Ganan las blancas ♛" },
+    winB: { fr: "Échec et mat ! Les Noirs gagnent ♛", en: "Checkmate! Black wins ♛", es: "¡Jaque mate! Ganan las negras ♛" },
+    undo2: { fr: "↶ Annuler le dernier coup", en: "↶ Undo last move", es: "↶ Deshacer la última jugada" },
     level: { fr: "Niveau", en: "Level", es: "Nivel" },
     lv: [{ fr: "Facile", en: "Easy", es: "Fácil" }, { fr: "Moyen", en: "Medium", es: "Medio" }, { fr: "Difficile", en: "Hard", es: "Difícil" }],
     color: { fr: "Je joue", en: "I play", es: "Juego con" },
@@ -165,6 +174,9 @@
 
   // ---------- Interface ----------
   var card = null, modal = null, st = null, hist = [], sel = -1, last = null, level = 1, meWhite = true, over = false;
+  // duo : partie à deux sur le même écran (pas de bot) ; flip : l'échiquier se tourne vers le joueur dont c'est le tour
+  var duo = false, flip = false;
+  function mover() { return duo ? st.w : meWhite; }   // la couleur que l'on peut jouer en ce moment
   function isPremium() { return html.dataset.theme === "premium"; }
   function wins() { try { return +localStorage.getItem("premium-bot-wins") || 0; } catch (e) { return 0; } }
 
@@ -197,15 +209,17 @@
 
   function newGame() {
     st = startPos(); hist = []; sel = -1; last = null; over = false;
-    if (!meWhite) setTimeout(botTurn, 400);
+    if (!duo && !meWhite) setTimeout(botTurn, 400);
   }
   function status() {
     var moves = legal(st), check = inCheck(st, st.w);
     if (!moves.length) {
       over = true;
       if (!check) return L(T.draw);
+      if (duo) return st.w ? L(T.winB) : L(T.winW);
       return st.w !== meWhite ? L(T.win) : L(T.lose);
     }
+    if (duo) return (st.w ? L(T.turnW) : L(T.turnB)) + (check ? L(T.check) : "");
     return (st.w === meWhite ? L(T.you) : L(T.think)) + (check ? L(T.check) : "");
   }
   function draw() {
@@ -214,7 +228,8 @@
     if (sel >= 0) legal(st).forEach(function (m) { if (m.f === sel) targets[m.t] = true; });
     var cells = "", check = inCheck(st, st.w) ? kingSq(st.b, st.w) : -1;
     for (var i = 0; i < 64; i++) {
-      var sq = meWhite ? i : 63 - i, p = st.b[sq], r = sq >> 3, f = sq & 7;
+      var whiteDown = duo ? (flip ? st.w : true) : meWhite;
+      var sq = whiteDown ? i : 63 - i, p = st.b[sq], r = sq >> 3, f = sq & 7;
       var cls = "pb-sq " + ((r + f) % 2 ? "dark" : "light") + (sq === sel ? " sel" : "") + (targets[sq] ? (p !== "." ? " cap" : " dot") : "") +
                 (last && (sq === last.f || sq === last.t) ? " last" : "") + (sq === check ? " chk" : "");
       cells += '<button type="button" class="' + cls + '" data-sq="' + sq + '" aria-label="' + "abcdefgh"[f] + (8 - r) + '">' +
@@ -223,25 +238,31 @@
     var msg = status();
     box.innerHTML =
       '<button type="button" class="pb-close" aria-label="' + L(T.close) + '">×</button>' +
-      '<p class="pb-title">' + L(T.title) + "</p>" +
-      '<div class="pb-opts"><label>' + L(T.level) + ' <select class="pb-level">' + T.lv.map(function (o, k) { return '<option value="' + k + '"' + (k === level ? " selected" : "") + ">" + L(o) + "</option>"; }).join("") + "</select></label>" +
-      '<label>' + L(T.color) + ' <select class="pb-color"><option value="w"' + (meWhite ? " selected" : "") + ">" + L(T.white) + '</option><option value="b"' + (!meWhite ? " selected" : "") + ">" + L(T.black) + "</option></select></label></div>" +
+      '<p class="pb-title">' + L(duo ? T.title2 : T.title) + "</p>" +
+      '<div class="pb-opts"><label>' + L(T.mode) + ' <select class="pb-mode">' + T.modes.map(function (o, k) { return '<option value="' + k + '"' + (k === (duo ? 1 : 0) ? " selected" : "") + ">" + L(o) + "</option>"; }).join("") + "</select></label>" +
+      (duo ? '<label class="pb-flip"><input type="checkbox" class="pb-flip-box"' + (flip ? " checked" : "") + "> " + L(T.flip) + "</label></div>" :
+      '<label>' + L(T.level) + ' <select class="pb-level">' + T.lv.map(function (o, k) { return '<option value="' + k + '"' + (k === level ? " selected" : "") + ">" + L(o) + "</option>"; }).join("") + "</select></label>" +
+      '<label>' + L(T.color) + ' <select class="pb-color"><option value="w"' + (meWhite ? " selected" : "") + ">" + L(T.white) + '</option><option value="b"' + (!meWhite ? " selected" : "") + ">" + L(T.black) + "</option></select></label></div>") +
       '<div class="pb-board">' + cells + "</div>" +
       '<p class="pb-msg' + (over ? " over" : "") + '" role="status" aria-live="polite">' + msg + "</p>" +
-      '<div class="pb-foot"><button type="button" class="pb-undo"' + (hist.length && st.w === meWhite && !over ? "" : " disabled") + ">" + L(T.undo) + '</button><button type="button" class="pb-new">' + L(T.newg) + "</button></div>" +
-      '<p class="pb-wins">' + L(T.score) + " : " + wins() + "</p>";
+      '<div class="pb-foot"><button type="button" class="pb-undo"' + (hist.length && (duo || (st.w === meWhite && !over)) ? "" : " disabled") + ">" + L(duo ? T.undo2 : T.undo) + '</button><button type="button" class="pb-new">' + L(T.newg) + "</button></div>" +
+      (duo ? "" : '<p class="pb-wins">' + L(T.score) + " : " + wins() + "</p>");
     box.querySelector(".pb-close").onclick = close;
     box.querySelector(".pb-new").onclick = function () { newGame(); draw(); };
     box.querySelector(".pb-undo").onclick = function () { if (hist.length) { st = hist.pop(); sel = -1; last = null; over = false; draw(); } };
-    box.querySelector(".pb-level").onchange = function () { level = +this.value; };
-    box.querySelector(".pb-color").onchange = function () { meWhite = this.value === "w"; newGame(); draw(); };
+    box.querySelector(".pb-mode").onchange = function () { duo = this.value === "1"; newGame(); draw(); };
+    if (duo) box.querySelector(".pb-flip-box").onchange = function () { flip = this.checked; draw(); };
+    else {
+      box.querySelector(".pb-level").onchange = function () { level = +this.value; };
+      box.querySelector(".pb-color").onchange = function () { meWhite = this.value === "w"; newGame(); draw(); };
+    }
     box.querySelector(".pb-board").onclick = onSquare;
   }
   function onSquare(e) {
     var b = e.target.closest(".pb-sq");
-    if (!b || over || st.w !== meWhite) return;
+    if (!b || over || st.w !== mover()) return;
     var sq = +b.dataset.sq;
-    if (own(st.b[sq], meWhite)) { sel = sq === sel ? -1 : sq; draw(); return; }
+    if (own(st.b[sq], st.w)) { sel = sq === sel ? -1 : sq; draw(); return; }
     if (sel < 0) return;
     var m = legal(st).filter(function (x) { return x.f === sel && x.t === sq; })[0];
     if (!m) { sel = -1; draw(); return; }
@@ -250,10 +271,10 @@
     if (window.premiumClack) window.premiumClack();
     draw();
     if (!legal(st).length) { finish(); return; }
-    setTimeout(botTurn, 350);
+    if (!duo) setTimeout(botTurn, 350);
   }
   function botTurn() {
-    if (over || st.w === meWhite || !st) return;
+    if (duo || over || !st || st.w === meWhite) return;
     var m = botMove(st, level);
     if (!m) return;
     st = play(st, m); last = m;
@@ -263,7 +284,7 @@
   }
   function finish() {
     var moves = legal(st);
-    if (!moves.length && inCheck(st, st.w) && st.w !== meWhite) {   // le bot est mat
+    if (!duo && !moves.length && inCheck(st, st.w) && st.w !== meWhite) {   // le bot est mat (seulement contre le bot)
       try { localStorage.setItem("premium-bot-wins", wins() + 1); } catch (e) {}
       if (window.premiumChime) window.premiumChime();
       paintCard();
