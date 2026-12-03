@@ -3370,3 +3370,75 @@ html[data-theme="ds3"] .fx-quote cite { color: #e3cc8f; }
 .ds3-kindling { animation: ds3-kindle 3s linear forwards; border-radius: 10px; }
 @keyframes ds3-kindle { from { box-shadow: 0 0 0 0 rgba(217,130,43,0); } to { box-shadow: 0 0 0 3px rgba(240,154,62,.9), 0 0 34px 8px rgba(255,140,40,.7); } }
 @media (prefers-reduced-motion: reduce) { .sc-ds3 .sc-ico { animation: none; } }
+
+/* ===================== Ninjago (thème en test du laboratoire) : pagode au crépuscule, tornade de Spinjitzu aux couleurs des éléments ===================== */
+html[data-theme="ninjago"] {
+  --navy: #101826; --navy-light: #1d2a44;
+  --accent: #d62828; --accent-hover: #ef3b3b;
+  --bg: #0e1420; --card: #172033; --text: #e6e9f0; --muted: #9aa5b8; --border: #2a3550;
+  --heading: #f2b705; --chip-bg: #22304a; --chip-text: #ffd54a; --chip-hover: #2b3b5a;
+  color-scheme: dark;
+}
+html[data-theme="ninjago"] body { background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%20viewBox='0%200%20140%20140'%3E%3Cg%20fill='%23f2b705'%20opacity='.06'%3E%3Cpath%20d='M30%2018%20L34%2028%20L44%2030%20L34%2034%20L30%2044%20L26%2034%20L16%2030%20L26%2028Z'/%3E%3Cpath%20d='M104%2086%20L108%2098%20L120%20100%20L108%20104%20L104%20116%20L100%20104%20L88%20100%20L100%2098Z'/%3E%3C/g%3E%3Cg%20fill='%23d62828'%20opacity='.05'%3E%3Ccircle%20cx='104'%20cy='30'%20r='3'/%3E%3Ccircle%20cx='30'%20cy='104'%20r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 140px 140px, radial-gradient(ellipse 70% 40% at 50% 0%, rgba(214,40,40,.12), transparent 70%) fixed, #0e1420; }
+html[data-theme="ninjago"] .hero {
+  position: relative; overflow: hidden; isolation: isolate; padding-bottom: 100px;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='200'%20viewBox='370%200%20140%20200'%3E%3Cg%20fill='%230c0a10'%3E%3Crect%20x='422'%20y='120'%20width='36'%20height='60'/%3E%3Cpath%20d='M394%20128%20Q440%20112%20486%20128%20L470%20120%20Q440%20108%20410%20120Z'/%3E%3Cpath%20d='M400%20128%20H480%20L490%20136%20H390Z'/%3E%3Crect%20x='426'%20y='86'%20width='28'%20height='34'/%3E%3Cpath%20d='M402%2094%20Q440%2080%20478%2094%20L464%2086%20Q440%2076%20416%2086Z'/%3E%3Cpath%20d='M408%2094%20H472%20L482%20101%20H398Z'/%3E%3Crect%20x='430'%20y='56'%20width='20'%20height='30'/%3E%3Cpath%20d='M410%2062%20Q440%2050%20470%2062%20L458%2055%20Q440%2047%20422%2055Z'/%3E%3Cpath%20d='M416%2062%20H464%20L472%2068%20H408Z'/%3E%3Crect%20x='438'%20y='30'%20width='4'%20height='26'/%3E%3Ccircle%20cx='440'%20cy='28'%20r='4'/%3E%3Crect%20x='380'%20y='178'%20width='120'%20height='8'/%3E%3C/g%3E%3Cg%20fill='%23ffb347'%3E%3Crect%20x='434'%20y='140'%20width='12'%20height='16'%20rx='2'%20opacity='.9'/%3E%3Crect%20x='435'%20y='98'%20width='10'%20height='12'%20rx='2'%20opacity='.8'/%3E%3Crect%20x='436'%20y='66'%20width='8'%20height='10'%20rx='2'%20opacity='.7'/%3E%3C/g%3E%3Cg%20fill='%23d62828'%3E%3Cellipse%20cx='396'%20cy='142'%20rx='5'%20ry='7'/%3E%3Cellipse%20cx='484'%20cy='142'%20rx='5'%20ry='7'/%3E%3C/g%3E%3Cg%20fill='%23ffd27a'%20opacity='.7'%3E%3Cellipse%20cx='396'%20cy='142'%20rx='2'%20ry='3'/%3E%3Cellipse%20cx='484'%20cy='142'%20rx='2'%20ry='3'/%3E%3C/g%3E%3C/svg%3E") right 9% bottom 30px / 140px 200px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='220'%20viewBox='0%200%20600%20220'%3E%3Cpath%20d='M0%20220%20V150%20L60%20110%20L110%20140%20L170%2080%20L230%20130%20L290%20100%20L350%20140%20L420%2090%20L480%20130%20L540%20105%20L600%20150%20V220Z'%20fill='%232a1b2e'%20opacity='.75'/%3E%3Cpath%20d='M0%20220%20V180%20L80%20160%20L150%20175%20L240%20155%20L330%20172%20L420%20158%20L520%20176%20L600%20180%20V220Z'%20fill='%23140f1a'/%3E%3C/svg%3E") 0 100% / 600px 220px repeat-x,
+    radial-gradient(circle at 78% 62%, #ffe08a 0 54px, rgba(255,190,80,.5) 56px, rgba(255,140,40,.15) 90px, transparent 130px),
+    linear-gradient(180deg, #101826 0%, #3b1f3f 40%, #a23b2a 72%, #f08a24 100%);
+  border-bottom: 4px solid; border-image: linear-gradient(90deg, #d62828 0 20%, #1e6fd9 20% 40%, #e8eef5 40% 60%, #2b2b2b 60% 80%, #2fb344 80%) 1;
+}
+/* La tornade de Spinjitzu : des bandes aux couleurs des éléments qui tournent */
+html[data-theme="ninjago"] .hero::after {
+  content: ""; position: absolute; left: 56%; bottom: 0; width: 150px; height: 82%; z-index: -1; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 70% 55%, 58% 100%, 42% 100%, 30% 55%);
+  background:
+    linear-gradient(90deg, rgba(14,20,32,.55), transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%, rgba(14,20,32,.55)),
+    repeating-linear-gradient(172deg, #d62828 0 10px, #f2b705 10px 16px, #1e6fd9 16px 27px, #e8eef5 27px 33px, #2fb344 33px 44px, #f2b705 44px 48px) 0 0 / 100% 96px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
+  opacity: .8; filter: blur(1.4px) drop-shadow(0 0 14px rgba(242,183,5,.7));
+  animation: nj-spin .45s linear infinite, nj-sway 2.6s ease-in-out infinite alternate;
+}
+html[data-theme="ninjago"] .hero::before {
+  content: ""; position: absolute; left: calc(56% - 35px); bottom: -20px; width: 220px; height: 60px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(242,183,5,.45), transparent 70%);
+  animation: nj-sway 3s ease-in-out infinite alternate;
+}
+@keyframes nj-spin { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 96px; } }
+@keyframes nj-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+html[data-theme="ninjago"] .hero h1 {
+  text-transform: uppercase; font-weight: 900; letter-spacing: .06em;
+  background: linear-gradient(180deg, #fff3b0 10%, #f2b705 55%, #c77d00); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 #5a0d0d) drop-shadow(0 0 10px rgba(242,183,5,.45));
+}
+html[data-theme="ninjago"] .hero .subtitle, html[data-theme="ninjago"] .hero .dates { text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+html[data-theme="ninjago"] .tag { background: #d62828; color: #fff3b0; border-radius: 4px; }
+html[data-theme="ninjago"] .btn { background: linear-gradient(180deg, #ef3b3b, #a61b1b); color: #fff3b0; border: 2px solid #f2b705; border-radius: 6px; font-weight: 800; letter-spacing: .04em; box-shadow: 0 4px 0 #5a0d0d, 0 0 16px rgba(242,183,5,.35); }
+html[data-theme="ninjago"] .btn:hover { background: linear-gradient(180deg, #ff5252, #c42020); transform: translateY(-2px); }
+html[data-theme="ninjago"] .nav { background: #0b101b; border-bottom: 2px solid #f2b705; }
+html[data-theme="ninjago"] .nav a { color: #e6e9f0; }
+html[data-theme="ninjago"] .nav a:hover, html[data-theme="ninjago"] .nav a.active { color: #f2b705; }
+html[data-theme="ninjago"] .card { border: 1px solid #2a3550; border-radius: 10px; box-shadow: 0 10px 26px rgba(0,0,0,.45);
+  background: linear-gradient(90deg, #d62828 0 20%, #1e6fd9 20% 40%, #e8eef5 40% 60%, #4a4a4a 60% 80%, #2fb344 80%) top / 100% 4px no-repeat, #172033; }
+html[data-theme="ninjago"] .card h2 { border-bottom-color: #f2b705; font-weight: 900; }
+html[data-theme="ninjago"] .card h2::before { content: "🥷 "; }
+html[data-theme="ninjago"] .skills li, html[data-theme="ninjago"] .top3 li { background: #1d2840; border-radius: 6px; }
+html[data-theme="ninjago"] .skills li:nth-child(5n+1) { border-left-color: #d62828; }
+html[data-theme="ninjago"] .skills li:nth-child(5n+2) { border-left-color: #1e6fd9; }
+html[data-theme="ninjago"] .skills li:nth-child(5n+3) { border-left-color: #e8eef5; }
+html[data-theme="ninjago"] .skills li:nth-child(5n+4) { border-left-color: #4a4a4a; }
+html[data-theme="ninjago"] .skills li:nth-child(5n) { border-left-color: #2fb344; }
+html[data-theme="ninjago"] main a:not(.btn) { color: #ffd54a; }
+html[data-theme="ninjago"] .day { border-left-color: #d62828; }
+html[data-theme="ninjago"] .day li::marker { color: #f2b705; }
+html[data-theme="ninjago"] .rank { background: radial-gradient(circle at 40% 35%, #ff6b6b, #a61b1b 75%); color: #fff3b0; border: 2px solid #f2b705; }
+html[data-theme="ninjago"] .top3 li:first-child .rank { background: radial-gradient(circle at 40% 35%, #fff3b0, #f2b705 60%, #c77d00); color: #3a2200; }
+html[data-theme="ninjago"] .top3 li:nth-child(2) .rank { background: radial-gradient(circle at 40% 35%, #7fb2ff, #1e6fd9 75%); color: #fff; }
+html[data-theme="ninjago"] .top3 li:nth-child(3) .rank { background: radial-gradient(circle at 40% 35%, #7fe08f, #2fb344 75%); color: #0b2410; }
+html[data-theme="ninjago"] .top3.top-rest li .rank { background: #22304a; color: #ffd54a; }
+html[data-theme="ninjago"] .chip-pop { background: #172033; border: 1px solid #f2b705; }
+html[data-theme="ninjago"] .chip-pop::after { border-top-color: #f2b705; }
+@media (max-width: 700px) { html[data-theme="ninjago"] .hero::after { left: auto; right: 8%; width: 80px; height: 60%; } html[data-theme="ninjago"] .hero::before { left: auto; right: -20px; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="ninjago"] .hero::after, html[data-theme="ninjago"] .hero::before { animation: none; } }
+@media print { html[data-theme="ninjago"] .hero::after, html[data-theme="ninjago"] .hero::before { display: none; } }
