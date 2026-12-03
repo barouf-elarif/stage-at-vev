@@ -488,9 +488,12 @@
     if (!hero) return;
     html.style.setProperty("--gw-top", (hero.offsetTop + hero.offsetHeight + (nav ? nav.offsetHeight : 0)) + "px");
   }
-  window.addEventListener("resize", function () { if (theme() === "gow3") gwTop(); });
-  if (window.ResizeObserver && document.querySelector(".hero")) new ResizeObserver(function () { if (theme() === "gow3") gwTop(); }).observe(document.querySelector(".hero"));
-  new MutationObserver(function () { if (theme() === "gow3") setTimeout(gwTop, 50); }).observe(html, { attributes: true, attributeFilter: ["lang"] });
+  // (utilisé aussi par les décors des côtés de Ghost of Tsushima)
+  var SIDE_TOP = ["gow3", "tsushima"];
+  function sideTop() { if (SIDE_TOP.indexOf(theme()) > -1) gwTop(); }
+  window.addEventListener("resize", sideTop);
+  if (window.ResizeObserver && document.querySelector(".hero")) new ResizeObserver(sideTop).observe(document.querySelector(".hero"));
+  new MutationObserver(function () { setTimeout(sideTop, 50); }).observe(html, { attributes: true, attributeFilter: ["lang", "data-theme"] });
 
   // Un éclair frappe au loin, derrière l'Olympe
   function gwBolt() {
