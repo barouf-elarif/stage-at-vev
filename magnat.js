@@ -1,7 +1,8 @@
 // Thème « Magnat de la Riviera » (laboratoire) : un jeu de plateau maison où l'on achète des lieux de Nice,
 // des bornes de recharge, et où l'on construit des villas. De 2 à 4 joueurs : humains sur le même écran (chacun son tour) et/ou bots.
 // Durée au choix : 30 ou 60 tours (ensuite le plus riche gagne), ou sans limite (jusqu'à ce qu'il ne reste qu'un joueur).
-// 24 cases : Départ, Embouteillage, Plage, Radar aux coins ; 16 lieux en 8 couleurs ; 2 bornes ; 2 cases Surprise.
+// 32 cases : Départ, Embouteillage, Plage (avec sa cagnotte), Radar aux coins ; 20 lieux en 8 couleurs ; 3 bornes ; 3 cases Surprise ; 2 taxes.
+// Les amendes et les taxes vont dans la cagnotte de la Plage : celui qui s'y arrête la ramasse.
 (function () {
   var html = document.documentElement;
   function L(o) { return typeof o === "string" ? o : (o[html.lang] || o.fr); }
@@ -11,25 +12,32 @@
   var COL = { A: "#c8553d", B: "#e9a23b", C: "#7bb661", D: "#2fa4a9", E: "#3d7dd8", F: "#8e5cc4", G: "#d6457a", H: "#1f2f5c" };
   function P(n, g, price) { return { t: "prop", n: n, g: g, price: price, base: Math.max(4, Math.round(price / 12)), villa: Math.round(price / 20) * 10 }; }
   var CARD = { t: "card", n: { fr: "Surprise", en: "Surprise", es: "Sorpresa" }, ico: "❓" };
+  function B(n) { return { t: "borne", n: n, price: 200, ico: "⚡" }; }
+  function TAX(n, amount, ico) { return { t: "tax", n: n, amount: amount, ico: ico }; }
   var SQ = [
     { t: "go", n: { fr: "Départ", en: "Start", es: "Salida" }, ico: "🏁" },
-    P("Port Lympia", "A", 60), CARD, P("Vieux-Nice", "A", 60), P("Cimiez", "B", 100), P("Mont Boron", "B", 120),
+    P("Port Lympia", "A", 60), CARD, P("Vieux-Nice", "A", 60), TAX({ fr: "Péage", en: "Toll", es: "Peaje" }, 75, "🚧"),
+    P("Cimiez", "B", 100), P("Mont Boron", "B", 100), P("Saint-Roch", "B", 120),
     { t: "jam", n: { fr: "Embouteillage", en: "Traffic jam", es: "Atasco" }, ico: "🚦" },
-    P("Place Garibaldi", "C", 140), P("Place Masséna", "C", 160), { t: "borne", n: "Borne Gare Thiers", price: 200, ico: "⚡" },
-    P("Rauba-Capeù", "D", 180), P("Colline du Château", "D", 200),
+    P("Place Garibaldi", "C", 140), P("Libération", "C", 140), B("Borne Gare Thiers"), P("Place Masséna", "C", 160),
+    P("Rauba-Capeù", "D", 180), P("Colline du Château", "D", 180), P("Cascade du Château", "D", 200),
     { t: "free", n: { fr: "Plage", en: "Beach", es: "Playa" }, ico: "🏖️" },
-    P("Jardin Albert-Ier", "E", 220), CARD, P("Coulée verte", "E", 240), P("Cours Saleya", "F", 260), P("Avenue Jean-Médecin", "F", 280),
+    P("Jardin Albert-Ier", "E", 220), CARD, P("Coulée verte", "E", 220), P("Musée Matisse", "E", 240),
+    B("Borne Allianz Riviera"), P("Cours Saleya", "F", 260), P("Avenue Jean-Médecin", "F", 280),
     { t: "radar", n: { fr: "Radar", en: "Speed camera", es: "Radar" }, ico: "📸" },
-    P("Opéra", "G", 300), P("Le Negresco", "G", 320), { t: "borne", n: "Borne Aéroport", price: 200, ico: "⚡" },
-    P("Promenade des Anglais", "H", 350), P("Baie des Anges", "H", 400)
+    P("Opéra", "G", 300), P("Le Negresco", "G", 320), CARD, B("Borne Aéroport"),
+    P("Promenade des Anglais", "H", 350), TAX({ fr: "Contrôle technique", en: "Car inspection", es: "Inspección técnica" }, 100, "🔧"), P("Baie des Anges", "H", 400)
   ];
   var MULT = [1, 5, 12, 25];   // loyer avec 0, 1, 2 ou 3 villas (sur un groupe complet ; 0 villa = loyer doublé)
-  // case n° i -> ligne / colonne de la grille 7 × 7 (le Départ en bas à droite, on tourne dans le sens des aiguilles d'une montre)
+  var BORNE_RENT = [0, 40, 90, 150];   // loyer d'une borne selon le nombre de bornes du propriétaire
+  var SIDE = 8;   // grille 9 × 9 : 4 coins et 7 cases par côté = 32 cases
+  // case n° i -> ligne / colonne de la grille (le Départ en bas à droite, on tourne dans le sens des aiguilles d'une montre)
   function cell(i) {
-    if (i <= 6) return [7, 7 - i];
-    if (i <= 12) return [7 - (i - 6), 1];
-    if (i <= 18) return [1, 1 + (i - 12)];
-    return [1 + (i - 18), 7];
+    var n = SIDE + 1;
+    if (i <= SIDE) return [n, n - i];
+    if (i <= 2 * SIDE) return [n - (i - SIDE), 1];
+    if (i <= 3 * SIDE) return [1, 1 + (i - 2 * SIDE)];
+    return [1 + (i - 3 * SIDE), n];
   }
 
   // ---------- Textes ----------
@@ -64,6 +72,8 @@
     lose: { fr: "💸 Faillite… la partie est perdue.", en: "💸 Bankrupt… you lost the game.", es: "💸 Quiebra… has perdido la partida." },
     score: { fr: "Victoires", en: "Wins", es: "Victorias" },
     round: { fr: "Tour", en: "Round", es: "Ronda" },
+    props: { fr: "Propriétés", en: "Properties", es: "Propiedades" },
+    pot: { fr: "Cagnotte de la plage", en: "Beach jackpot", es: "Bote de la playa" },
     worth: { fr: "fortune", en: "net worth", es: "fortuna" },
     endWin: { fr: "🏆 Fin des {n} tours : tu es le plus riche avec {w} € !", en: "🏆 {n} rounds done: you are the richest with {w} €!", es: "🏆 Fin de las {n} rondas: ¡eres el más rico con {w} €!" },
     endLose: { fr: "🏁 Fin des {n} tours : {p} gagne avec {w} € (toi : {m} €).", en: "🏁 {n} rounds done: {p} wins with {w} € (you: {m} €).", es: "🏁 Fin de las {n} rondas: gana {p} con {w} € (tú: {m} €)." }
@@ -73,15 +83,18 @@
     fr: { rolled: "lance {a} + {b}", dbl: "double : rejoue !", go: "passe par le Départ : +200 €", bought: "achète {n} ({p} €)", rent: "paie {p} € de loyer à {o}",
           jam: "est coincé dans l’embouteillage : passe son prochain tour", stuck: "est encore dans l’embouteillage", beach: "se repose à la plage 🏖️",
           radar: "est flashé par le radar : −100 €", poor: "n’a pas assez pour acheter {n}", villa: "construit une villa sur {n} (−{p} €)",
-          sell: "vend une villa sur {n} (+{p} €)", sellp: "revend {n} à la banque (+{p} €)", broke: "fait faillite 💸", card: "pioche : {c}" },
+          sell: "vend une villa sur {n} (+{p} €)", sellp: "revend {n} à la banque (+{p} €)", broke: "fait faillite 💸", card: "pioche : {c}",
+          pot: "ramasse la cagnotte de la plage : +{p} € 🏖️", tax: "paie {n} : −{p} €" },
     en: { rolled: "rolls {a} + {b}", dbl: "doubles: rolls again!", go: "passes Start: +200 €", bought: "buys {n} ({p} €)", rent: "pays {p} € rent to {o}",
           jam: "is stuck in a traffic jam: skips the next turn", stuck: "is still stuck in the traffic jam", beach: "relaxes at the beach 🏖️",
           radar: "gets caught by the speed camera: −100 €", poor: "can’t afford {n}", villa: "builds a villa on {n} (−{p} €)",
-          sell: "sells a villa on {n} (+{p} €)", sellp: "sells {n} back to the bank (+{p} €)", broke: "goes bankrupt 💸", card: "draws: {c}" },
+          sell: "sells a villa on {n} (+{p} €)", sellp: "sells {n} back to the bank (+{p} €)", broke: "goes bankrupt 💸", card: "draws: {c}",
+          pot: "collects the beach jackpot: +{p} € 🏖️", tax: "pays {n}: −{p} €" },
     es: { rolled: "tira {a} + {b}", dbl: "dobles: ¡vuelve a tirar!", go: "pasa por la Salida: +200 €", bought: "compra {n} ({p} €)", rent: "paga {p} € de alquiler a {o}",
           jam: "está atrapado en el atasco: pierde el próximo turno", stuck: "sigue en el atasco", beach: "descansa en la playa 🏖️",
           radar: "es cazado por el radar: −100 €", poor: "no puede comprar {n}", villa: "construye una villa en {n} (−{p} €)",
-          sell: "vende una villa en {n} (+{p} €)", sellp: "devuelve {n} al banco (+{p} €)", broke: "quiebra 💸", card: "saca: {c}" }
+          sell: "vende una villa en {n} (+{p} €)", sellp: "devuelve {n} al banco (+{p} €)", broke: "quiebra 💸", card: "saca: {c}",
+          pot: "se lleva el bote de la playa: +{p} € 🏖️", tax: "paga {n}: −{p} €" }
   };
   function msg(k, o) { return M[lg()][k].replace(/\{(\w)\}/g, function (_, x) { return o[x]; }); }
   var CARDS = [
@@ -91,7 +104,16 @@
     { txt: { fr: "Batterie pleine : avance de 4 cases", en: "Battery full: move forward 4 squares", es: "Batería llena: avanza 4 casillas" }, step: 4 },
     { txt: { fr: "Demi-tour : recule de 3 cases", en: "U-turn: move back 3 squares", es: "Media vuelta: retrocede 3 casillas" }, step: -3 },
     { txt: { fr: "Retour au Départ", en: "Back to Start", es: "Vuelve a la Salida" }, to: 0 },
-    { txt: { fr: "Direction la plage !", en: "Off to the beach!", es: "¡Rumbo a la playa!" }, to: 12 },
+    { txt: { fr: "Direction la plage !", en: "Off to the beach!", es: "¡Rumbo a la playa!" }, to: 16 },
+    { txt: { fr: "Prime de fin de stage : +200 €", en: "End-of-internship bonus: +200 €", es: "Prima de fin de prácticas: +200 €" }, money: 200 },
+    { txt: { fr: "Tu as réparé une borne en panne : +120 €", en: "You fixed a broken charger: +120 €", es: "Reparaste un cargador averiado: +120 €" }, money: 120 },
+    { txt: { fr: "Ta photo de la borne gagne un concours : +80 €", en: "Your charger photo wins a contest: +80 €", es: "Tu foto del cargador gana un concurso: +80 €" }, money: 80 },
+    { txt: { fr: "Pneu crevé sur la Promenade : −60 €", en: "Flat tyre on the Promenade: −60 €", es: "Pinchazo en el Paseo: −60 €" }, money: -60 },
+    { txt: { fr: "Excès de vitesse sur la voie rapide : −40 €", en: "Speeding on the expressway: −40 €", es: "Exceso de velocidad en la autovía: −40 €" }, money: -40 },
+    { txt: { fr: "Bouchon sur la voie rapide : va dans l’embouteillage (sans passer par le Départ)", en: "Jam on the expressway: go to the traffic jam (don’t pass Start)", es: "Atasco en la autovía: ve al atasco (sin pasar por la Salida)" }, jam: true },
+    { txt: { fr: "Batterie faible : va à la prochaine borne", en: "Low battery: go to the next charger", es: "Batería baja: ve al próximo cargador" }, borne: true },
+    { txt: { fr: "Balade sur la Promenade des Anglais : vas-y !", en: "Stroll on the Promenade des Anglais: go there!", es: "Paseo por la Promenade des Anglais: ¡ve allí!" }, to: 29 },
+    { txt: { fr: "Tu invites tout le monde au Cours Saleya : 15 € à chaque joueur", en: "You treat everyone at the Cours Saleya: 15 € to each player", es: "Invitas a todos en el Cours Saleya: 15 € a cada jugador" }, each: 15 },
     { txt: { fr: "C’est ton anniversaire : chaque joueur te donne 20 €", en: "It’s your birthday: every player gives you 20 €", es: "Es tu cumpleaños: cada jugador te da 20 €" }, bday: 20 },
     { txt: { fr: "Entretien de tes villas : 25 € par villa", en: "Villa upkeep: 25 € per villa", es: "Mantenimiento de tus villas: 25 € por villa" }, upkeep: 25 }
   ];
@@ -114,7 +136,7 @@
   function newGame() {
     clearTimeout(timer); waiting = null;
     g = { pl: [], own: SQ.map(function () { return -1; }), vil: SQ.map(function () { return 0; }), turn: 0, phase: "roll",
-          dice: [1, 1], dbl: 0, log: [], sel: -1, over: false, result: "", round: 1 };
+          dice: [1, 1], dbl: 0, log: [], sel: -1, over: false, result: "", round: 1, pot: 0 };
     for (var k = 0; k < nbHum + nbBots; k++) {
       var bot = k >= nbHum;
       g.pl.push({ name: bot ? PAWNS[k].bot : nbHum === 1 ? T.you : T.player(k + 1), ico: PAWNS[k].ico, col: PAWNS[k].col, bot: bot, money: 1500, pos: 0, out: false, skip: false });
@@ -126,7 +148,7 @@
   function hasSet(pi, c) { return group(c).every(function (i) { return g.own[i] === pi; }); }
   function rentOf(i) {
     var s = SQ[i], o = g.own[i];
-    if (s.t === "borne") return 50 * SQ.filter(function (x, j) { return x.t === "borne" && g.own[j] === o; }).length;
+    if (s.t === "borne") return BORNE_RENT[SQ.filter(function (x, j) { return x.t === "borne" && g.own[j] === o; }).length];
     if (g.vil[i]) return s.base * MULT[g.vil[i]];
     return hasSet(o, s.g) ? s.base * 2 : s.base;
   }
@@ -146,6 +168,7 @@
     var given = amount;
     if (p.money < 0) { given = amount + p.money; bankrupt(pi); }
     if (to >= 0 && to !== pi) g.pl[to].money += given;
+    else if (to === -1) g.pot += given;   // amendes et taxes : dans la cagnotte de la plage
   }
   function raise(pi) {
     var p = g.pl[pi], i;
@@ -185,15 +208,22 @@
   function land(pi, depth) {
     var p = g.pl[pi], i = p.pos, s = SQ[i];
     if (s.t === "jam") { p.skip = true; log(p, msg("jam", {})); }
-    else if (s.t === "free") log(p, msg("beach", {}));
+    else if (s.t === "free") {
+      if (g.pot > 0) { log(p, msg("pot", { p: g.pot })); p.money += g.pot; g.pot = 0; }
+      else log(p, msg("beach", {}));
+    }
     else if (s.t === "radar") { log(p, msg("radar", {})); pay(pi, 100, -1); }
+    else if (s.t === "tax") { log(p, msg("tax", { n: sqName(i), p: s.amount })); pay(pi, s.amount, -1); }
     else if (s.t === "card" && depth < 3) {
       var c = CARDS[Math.floor(Math.random() * CARDS.length)];
       log(p, msg("card", { c: L(c.txt) }));
       if (c.money > 0) p.money += c.money;
       else if (c.money < 0) pay(pi, -c.money, -1);
       else if (c.step) { moveBy(pi, c.step); land(pi, depth + 1); }
+      else if (c.jam) { p.pos = 8; p.skip = true; log(p, msg("jam", {})); }   // envoyé dans l'embouteillage, sans passer par le Départ
       else if (c.to !== undefined) { moveTo(pi, c.to); land(pi, depth + 1); }
+      else if (c.borne) { var k = p.pos; do { k = (k + 1) % SQ.length; } while (SQ[k].t !== "borne"); moveTo(pi, k); land(pi, depth + 1); }
+      else if (c.each) g.pl.forEach(function (o, k) { if (k !== pi && !o.out && !p.out) pay(pi, c.each, k); });
       else if (c.bday) g.pl.forEach(function (o, k) { if (k !== pi && !o.out && !g.over) pay(k, c.bday, pi); });
       else if (c.upkeep) { var n = g.vil.reduce(function (a, v, j) { return a + (g.own[j] === pi ? v : 0); }, 0); if (n) pay(pi, n * c.upkeep, -1); }
     }
@@ -317,7 +347,7 @@
     if (s.price) {
       h += "<p>" + L(T.price) + " : " + s.price + " € · " + L(T.owner) + " : " + (o < 0 ? L(T.bank) : g.pl[o].ico + " " + esc(nm(g.pl[o]))) + "</p>";
       if (s.t === "prop") h += "<p>" + L(T.rent) + " : " + s.base + " € · ×2 " + (lg() === "fr" ? "avec la couleur" : lg() === "es" ? "con el color" : "with the set") + " · 🏠 " + MULT.slice(1).map(function (m) { return s.base * m; }).join(" / ") + " € · " + L(T.villas) + " : " + g.vil[i] + "/3 (" + s.villa + " €)</p>";
-      else h += "<p>" + L(T.rent) + " : 50 € / 100 €</p>";
+      else h += "<p>" + L(T.rent) + " : " + BORNE_RENT.slice(1).join(" € / ") + " € (1, 2, 3 " + (lg() === "en" ? "chargers" : lg() === "es" ? "cargadores" : "bornes") + ")</p>";
       if (o >= 0 && s.t === "prop" && o !== g.turn) h += "<p>" + L(T.rent) + " → " + rentOf(i) + " €</p>";
     }
     return h + "</div>";
@@ -328,11 +358,13 @@
     for (var i = 0; i < SQ.length; i++) {
       var s = SQ[i], rc = cell(i), o = g.own[i];
       var pawns = g.pl.filter(function (x) { return !x.out && x.pos === i; }).map(function (x) { return '<span class="mg-pawn" style="--c:' + x.col + '">' + x.ico + "</span>"; }).join("");
-      cells += '<button type="button" class="mg-sq mg-t-' + s.t + (g.sel === i ? " sel" : "") + (rc[0] === 1 || rc[0] === 7 ? (rc[1] === 1 || rc[1] === 7 ? " corner" : "") : "") +
+      cells += '<button type="button" class="mg-sq mg-t-' + s.t + (g.sel === i ? " sel" : "") + (i % SIDE === 0 ? " corner" : "") +
         '" data-i="' + i + '" style="grid-row:' + rc[0] + ";grid-column:" + rc[1] + (o >= 0 ? ";--own:" + g.pl[o].col : "") + '">' +
         (s.g ? '<span class="mg-band" style="background:' + COL[s.g] + '">' + (g.vil[i] ? "🏠".repeat(g.vil[i]) : "") + "</span>" : '<span class="mg-ico">' + s.ico + "</span>") +
         '<span class="mg-name">' + esc(sqName(i)) + "</span>" +
         (s.price ? '<span class="mg-price">' + (o >= 0 ? g.pl[o].ico : s.price + " €") + "</span>" : "") +
+        (s.t === "tax" ? '<span class="mg-price">−' + s.amount + " €</span>" : "") +
+        (s.t === "free" && g.pot ? '<span class="mg-pot">💰 ' + g.pot + " €</span>" : "") +
         (pawns ? '<span class="mg-pawns">' + pawns + "</span>" : "") + "</button>";
     }
     var players = g.pl.map(function (x, k) {
@@ -356,11 +388,20 @@
       '<div class="mg-board">' + cells +
         '<div class="mg-center">' +
           '<ul class="mg-players">' + players + "</ul>" +
+          '<p class="mg-potline">🏖️ ' + L(T.pot) + " : <b>" + g.pot + " €</b></p>" +
           '<p class="mg-dice" aria-label="' + g.dice.join(" + ") + '">' + DIE[g.dice[0] - 1] + DIE[g.dice[1] - 1] + '<span class="mg-round">' + L(T.round) + " " + g.round + (maxR ? "/" + maxR : "") + "</span></p>" +
           '<p class="mg-status' + (g.over ? " over" : "") + '" role="status" aria-live="polite">' + status + "</p>" +
           '<div class="mg-btns">' + btns + "</div>" +
           (g.sel >= 0 ? info(g.sel) : '<p class="mg-hint">' + L(T.hint) + "</p>") +
           '<ol class="mg-log">' + g.log.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ol>" +
+          '<div class="mg-props"><p class="mg-props-t">' + L(T.props) + "</p>" + g.pl.map(function (x, k) {
+            var mine = SQ.map(function (q, j) { return j; }).filter(function (j) { return g.own[j] === k; });
+            return '<p class="mg-prow' + (x.out ? " out" : "") + '"><span class="mg-pico">' + x.ico + "</span>" + (mine.length ? mine.map(function (j) {
+              var q = SQ[j];
+              return '<button type="button" class="mg-tag" data-i="' + j + '" style="--t:' + (q.g ? COL[q.g] : "#6c9a3c") + '">' + (q.g ? "" : "⚡ ") + esc(sqName(j)) + (g.vil[j] ? " " + "🏠".repeat(g.vil[j]) : "") + "</button>";
+            }).join("") : '<span class="mg-none">—</span>') + "</p>";
+          }).join("") + "</div>" +
+          '<p class="mg-logo">' + L(T.title).replace("🎲 ", "") + "</p>" +
         "</div></div>" +
       '<p class="mg-wins">' + L(T.score) + " : " + wins() + "</p>";
     box.querySelector(".mg-close").onclick = close;
@@ -373,7 +414,7 @@
     };
     box.querySelector(".mg-len").onchange = function () { maxR = +this.value; if (g.round > maxR && maxR) { newGame(); startTurn(); } else draw(); };
     box.querySelector(".mg-board").onclick = function (e) {
-      var b = e.target.closest(".mg-sq"); if (!b || g.phase === "buy") return;
+      var b = e.target.closest(".mg-sq, .mg-tag"); if (!b || g.phase === "buy") return;
       var i = +b.dataset.i; g.sel = g.sel === i ? -1 : i; draw();
     };
     var on = function (sel, fn) { var el = box.querySelector(sel); if (el) el.onclick = fn; };
