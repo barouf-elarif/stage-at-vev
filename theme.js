@@ -33,6 +33,10 @@
       b.classList.toggle("active", b.dataset.themeChoice === choice);
     });
     try { localStorage.setItem("theme", choice); } catch (e) {}
+    // L'adresse ne doit plus imposer un ancien thème : sinon, au rafraîchissement, le thème de l'adresse (?theme=…) revient
+    if (/[?&]theme=/.test(location.search) && history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
     // Garder le thème quand on passe du CV à la page Centres d'intérêt (et inversement)
     document.querySelectorAll('a[href^="index.html"], a[href^="interets.html"]').forEach(function (a) {
       var base = a.getAttribute("href").replace(/\?[^#]*/, "");
@@ -673,7 +677,7 @@
   });
 
   var saved = null;
-  var fromUrl = location.search.match(/[?&]theme=([a-z]+)/);
+  var fromUrl = location.search.match(/[?&]theme=([a-z0-9]+)/);
   try { saved = fromUrl ? fromUrl[1] : localStorage.getItem("theme"); } catch (e) { saved = fromUrl && fromUrl[1]; }
   applyTheme(saved);
 })();

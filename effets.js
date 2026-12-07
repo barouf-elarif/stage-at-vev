@@ -486,7 +486,10 @@
   function gwTop() {
     var hero = document.querySelector(".hero"), nav = document.querySelector(".nav");
     if (!hero) return;
-    html.style.setProperty("--gw-top", (hero.offsetTop + hero.offsetHeight + (nav ? nav.offsetHeight : 0)) + "px");
+    var v = (hero.offsetTop + hero.offsetHeight + (nav ? nav.offsetHeight : 0)) + "px";
+    html.style.setProperty("--gw-top", v);
+    // retenu pour le prochain chargement : les colonnes sont tout de suite à la bonne hauteur (elles ne sautent plus au rafraîchissement)
+    try { localStorage.setItem("gw-top:" + location.pathname + ":" + (html.lang || "fr"), v); } catch (err) {}
   }
   // (utilisé aussi par les décors des côtés de Ghost of Tsushima)
   var SIDE_TOP = ["gow3", "tsushima"];
