@@ -714,6 +714,25 @@
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  // Fichier local : au clic sur un lien vers l'autre page, on y joint toute la mémoire du site
+  // (le navigateur ne la partage pas entre deux fichiers ; en ligne, elle est déjà partagée)
+  if (location.protocol === "file:") {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="index.html"], a[href^="interets.html"]');
+      if (!a) return;
+      var data = {};
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k.indexOf("gw-top:") !== 0) data[k] = localStorage.getItem(k);
+        }
+      } catch (err) { return; }
+      var href = a.getAttribute("href").replace(/\?[^#]*/, "");
+      var hash = href.indexOf("#") > -1 ? href.slice(href.indexOf("#")) : "";
+      a.setAttribute("href", href.split("#")[0] + "?s=" + encodeURIComponent(JSON.stringify(data)) + hash);
+    }, true);
+  }
+
   var saved = null;
   var fromUrl = location.search.match(/[?&]theme=([a-z0-9]+)/);
   try { saved = fromUrl ? fromUrl[1] : localStorage.getItem("theme"); } catch (e) { saved = fromUrl && fromUrl[1]; }
