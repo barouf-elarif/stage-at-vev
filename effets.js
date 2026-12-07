@@ -1615,6 +1615,10 @@
     var box = document.createElement("div");
     box.className = "ts-gust";
     box.setAttribute("aria-hidden", "true");
+    // accroché à la page (pas à l'écran) : il part de l'endroit qu'on regarde et défile avec le contenu
+    var body = document.body, top = window.scrollY;
+    if (getComputedStyle(body).position !== "static") top -= body.getBoundingClientRect().top + window.scrollY;
+    box.style.top = top + "px";
     var y = rnd(8, 88), dur = rnd(2300, 4300), r = Math.random();
     var count = r < .5 ? 1 : r < .85 ? 2 : 3, longest = 0;
     for (var i = 0; i < count; i++) {

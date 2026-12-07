@@ -3758,7 +3758,7 @@ html[data-theme="magnat"] .chip-pop::after { border-top-color: #1f2f5c; }
   color: transparent; background: linear-gradient(90deg, #c8553d, #e9a23b, #7bb661, #2fa4a9, #3d7dd8, #8e5cc4, #d6457a, #1f2f5c); -webkit-background-clip: text; background-clip: text; opacity: .85; }
 
 /* Ghost of Tsushima : le vent guide (un souffle léger qui traverse l'écran de côté, comme dans le jeu) */
-.ts-gust { position: fixed; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+.ts-gust { position: absolute; left: 0; width: 100%; height: 100vh; z-index: 8; pointer-events: none; overflow: hidden; }
 .ts-wind { position: absolute; width: calc(420px * var(--s, 1)); height: calc(60px * var(--s, 1)); opacity: 0;
   rotate: var(--rot, 0deg); animation: ts-wind 3s cubic-bezier(.35,.1,.35,1) forwards; }
 .ts-wind svg { width: 100%; height: 100%; overflow: visible; display: block; }
