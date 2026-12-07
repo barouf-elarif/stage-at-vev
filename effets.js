@@ -1620,4 +1620,15 @@
       push = 0; lastGust = now;
     }
   }, { passive: true });
+
+  // Même sans défiler, le vent souffle doucement de temps en temps (toutes les 3 à 6 s)
+  (function calme() {
+    setTimeout(function () {
+      if (html.dataset.theme === "tsushima" && !document.hidden && Date.now() - lastGust > 1500) {
+        gust(Math.random() < .5 ? -.4 : .4);
+        lastGust = Date.now();
+      }
+      calme();
+    }, rnd(3000, 6000));
+  })();
 })();
