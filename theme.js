@@ -586,10 +586,18 @@
       track.style.height = (card.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + bar + 4) + "px";
     }
 
-    function setActive(card) {
+    function setActive(card, fromSwipe) {
       if (!card || card === current) return;
+      var had = current;
       current = card;
       fit(card);
+      paintPager();
+      // on était descendu dans une longue partie : on remonte en haut de la nouvelle
+      if (fromSwipe && had) {
+        var navH = document.querySelector(".nav").offsetHeight;
+        var top = track.getBoundingClientRect().top;
+        if (top < navH) window.scrollTo({ top: top + window.scrollY - navH - 6, behavior: "smooth" });
+      }
       links.forEach(function (a) {
         var on = a.getAttribute("href") === "#" + card.id;
         a.classList.toggle("active", on);
@@ -610,7 +618,7 @@
     track.addEventListener("scroll", function () {
       if (!mq.matches) return;
       clearTimeout(t);
-      t = setTimeout(function () { setActive(nearest()); }, 80);
+      t = setTimeout(function () { setActive(nearest(), true); }, 80);
     }, { passive: true });
 
     // Un lien du menu (ou un bouton) vers une partie : on glisse jusqu'à elle
@@ -631,6 +639,36 @@
     if (window.ResizeObserver) {
       slides.forEach(function (c) { new ResizeObserver(function () { if (mq.matches && c === current) fit(c); }).observe(c); });
     }
+
+    // Barre en bas de l'écran : ‹ partie précédente · 3 / 9 · partie suivante ›
+    var pager = document.createElement("nav");
+    pager.className = "swipe-pager";
+    pager.setAttribute("aria-label", "Parties du CV");
+    pager.innerHTML = '<button type="button" class="sp-prev"></button><span class="sp-count"></span><button type="button" class="sp-next"></button>';
+    document.body.appendChild(pager);
+    var spPrev = pager.querySelector(".sp-prev"), spNext = pager.querySelector(".sp-next"), spCount = pager.querySelector(".sp-count");
+    function title(card) { var h = card && card.querySelector("h2"); if (!h) return ""; var s = h.querySelector('[data-lang="' + lang() + '"]') || h; return s.textContent.trim(); }
+    function goTo(card) {
+      if (!card) return;
+      track.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: "smooth" });
+      setActive(card, true);
+      window.vibe && window.vibe(8);
+    }
+    function paintPager() {
+      var i = slides.indexOf(current);
+      if (i < 0) return;
+      spPrev.textContent = i > 0 ? "‹ " + title(slides[i - 1]) : "";
+      spNext.textContent = i < slides.length - 1 ? title(slides[i + 1]) + " ›" : "";
+      spPrev.disabled = i === 0; spNext.disabled = i === slides.length - 1;
+      spCount.textContent = (i + 1) + " / " + slides.length;
+    }
+    spPrev.addEventListener("click", function () { goTo(slides[slides.indexOf(current) - 1]); });
+    spNext.addEventListener("click", function () { goTo(slides[slides.indexOf(current) + 1]); });
+    new MutationObserver(paintPager).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    // la barre n'apparaît que quand on est dans les parties du CV (pas sur l'en-tête)
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { var on = es[0].isIntersecting && mq.matches; pager.classList.toggle("show", on); document.documentElement.classList.toggle("pager-on", on); }, { rootMargin: "-40% 0px -10% 0px" }).observe(track);
+    } else pager.classList.add("show");
 
     function onMq() {
       if (mq.matches) { current = null; setActive(nearest() || slides[0]); }

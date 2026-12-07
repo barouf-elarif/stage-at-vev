@@ -2307,6 +2307,57 @@ html[data-theme="premium"] body::after { background-image: url("data:image/svg+x
   .nav a.active { color: var(--accent); font-weight: 700; }
 }
 
+/* ===== Téléphone : en-tête compact, boutons plus faciles à toucher, barre « partie précédente / suivante » ===== */
+.swipe-pager { display: none; }
+@media (max-width: 700px) {
+  .hero { padding: 52px 0 24px; }
+  .lang-switch { margin-top: -38px; margin-bottom: 14px; gap: 8px; }
+  .theme-menu summary { height: 32px; }
+  .lang-btn, .lock-all { width: 38px; height: 32px; }
+  .theme-list { max-height: 62vh; overflow-y: auto; min-width: 190px; }
+  .theme-list button { padding: 10px 12px; }
+  .tag { font-size: .7rem; margin-bottom: 10px; }
+  .hero h1 { font-size: 1.9rem; }
+  .subtitle { font-size: .92rem; margin-top: 4px; }
+  .dates { margin-top: 10px; font-size: .92rem; }
+  .hero .btn { margin-top: 14px; padding: 9px 18px; font-size: .92rem; }
+  .nav .container { padding-top: 4px; padding-bottom: 4px; }
+  .nav a { padding: 9px 2px; font-size: .95rem; }
+  main.swipe ~ .swipe-hint, .swipe-hint { display: none !important; }
+  /* la barre du bas */
+  .swipe-pager {
+    display: flex; align-items: center; gap: 6px;
+    position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30;
+    padding: 6px; border-radius: 14px;
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    transform: translateY(140%); transition: transform .25s;
+  }
+  .swipe-pager.show { transform: none; }
+  .swipe-pager button {
+    flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 10px; border: none; border-radius: 10px;
+    background: var(--chip-bg); color: var(--heading); font: inherit; font-size: .85rem; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  }
+  .swipe-pager .sp-prev { text-align: left; } .swipe-pager .sp-next { text-align: right; }
+  .swipe-pager button:disabled { visibility: hidden; }
+  .sp-count { flex: none; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  /* le flacon du laboratoire passe au-dessus de la barre et ne cache plus le bas de page */
+  .labo-btn { width: 46px; height: 46px; font-size: 22px; left: 12px; bottom: 12px; transition: transform .2s, bottom .25s; }
+  .labo-panel { left: 10px; bottom: 70px; }
+  footer { padding-bottom: 96px; }
+  /* quand la barre est là, les boutons ronds du bas passent au-dessus */
+  html.pager-on .labo-btn { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  html.pager-on .labo-panel { bottom: calc(130px + env(safe-area-inset-bottom)); }
+  html.pager-on .premium-mute, html.pager-on .fx-mute { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html.pager-on .fx-game, html.pager-on .pz-btn { bottom: calc(130px + env(safe-area-inset-bottom)); }
+  html.pager-on .fx-counter { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html.pager-on .pz-panel, html.pager-on .fx-bubble, html.pager-on .fx-panel { bottom: calc(184px + env(safe-area-inset-bottom)); }
+  html.pager-on .secret-toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .premium-mute, .pz-btn, .fx-counter, .fx-mute { transition: bottom .25s; }
+}
+@media print { .swipe-pager { display: none !important; } }
+
 /* ===== Thème secret Halloween : violet nuit, orange citrouille, chauves-souris ===== */
 .sw-halloween { background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Cdefs%3E%3CradialGradient%20id='g'%20cx='.7'%20cy='.25'%20r='.5'%3E%3Cstop%20offset='0'%20stop-color='%23ffd36b'/%3E%3Cstop%20offset='1'%20stop-color='%23ffd36b'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width='40'%20height='40'%20fill='%232a1145'/%3E%3Ccircle%20cx='29'%20cy='9'%20r='12'%20fill='url(%23g)'/%3E%3Ccircle%20cx='29'%20cy='9'%20r='5'%20fill='%23ffe6a0'/%3E%3Cg%20transform='translate(5%209)%20scale(.5)'%3E%3Crect%20x='27'%20y='2'%20width='6'%20height='10'%20rx='2'%20fill='%233d5a1e'/%3E%3Cellipse%20cx='18'%20cy='32'%20rx='14'%20ry='20'%20fill='%23e8650f'/%3E%3Cellipse%20cx='42'%20cy='32'%20rx='14'%20ry='20'%20fill='%23e8650f'/%3E%3Cellipse%20cx='30'%20cy='32'%20rx='16'%20ry='22'%20fill='%23ff7f1a'/%3E%3Cpath%20fill='%23ffd36b'%20d='M19%2026%20L25%2020%20L27%2029%20Z%20M41%2026%20L35%2020%20L33%2029%20Z%20M17%2038%20Q30%2048%2043%2038%20L39%2037%20L37%2041%20L33%2038%20L30%2042%20L27%2038%20L23%2041%20L21%2037%20Z'/%3E%3C/g%3E%3C/svg%3E") center / cover; }
 html[data-theme="halloween"] {
