@@ -1614,8 +1614,8 @@
     if ((dy > 0) !== (push > 0)) push = 0;
     push += dy;
     var now = Date.now();
-    // il faut avoir vraiment fait défiler la page, et le vent ne revient pas trop souvent
-    if (!busy && Math.abs(push) > 500 && now - lastGust > 4000) {
+    // un souffle à peu près tous les 220 px défilés, au plus un toutes les 1,5 s
+    if (Math.abs(push) > 220 && now - lastGust > 1500) {
       gust(push > 0 ? -1 : 1);
       push = 0; lastGust = now;
     }
