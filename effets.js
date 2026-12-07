@@ -1559,3 +1559,70 @@
   }).observe(html, { attributes: true, attributeFilter: ["lang"] });
   update();
 })();
+
+// =====================================================================
+// Ghost of Tsushima : des courants d'air quand on fait défiler la page
+// (le vent monte quand on descend, il descend quand on remonte, avec quelques feuilles emportées)
+// =====================================================================
+(function () {
+  var html = document.documentElement;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var lastY = window.scrollY, push = 0, lastGust = 0, live = 0;
+  var LEAVES = ["#b3261e", "#d0342a", "#d9a441", "#e39a4c"];
+
+  function streak(x, up, delay, scale) {
+    var w = document.createElement("div");
+    w.className = "ts-wind";
+    var bend = (Math.random() < .5 ? -1 : 1) * (14 + Math.random() * 16);
+    var d = "M30 420 C" + (30 + bend) + " 330 " + (30 - bend) + " 230 30 140 S" + (30 + bend * .6) + " 40 " + (30 + bend * .2) + " 0 c" + (bend > 0 ? "-2 -16 -22 -14 -18 -2 c3 8 14 6 12 -2" : "2 -16 22 -14 18 -2 c-3 8 -14 6 -12 -2") + "";
+    w.innerHTML = '<svg viewBox="0 0 60 420" aria-hidden="true"><path d="' + d + '" pathLength="100"/><path class="ts-wind-2" d="' + d + '" pathLength="100" transform="translate(7 18)"/></svg>';
+    w.style.left = x + "vw";
+    w.style.setProperty("--s", scale);
+    w.style.animationDelay = delay + "ms";
+    w.querySelectorAll("path").forEach(function (p) { p.style.animationDelay = delay + "ms"; });
+    if (!up) w.classList.add("down");
+    return w;
+  }
+  function leaf(x, up, delay) {
+    var l = document.createElement("div");
+    l.className = "ts-leaf" + (up ? "" : " down");
+    l.innerHTML = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6 C5 0 14 0 19 6 C14 12 5 12 1 6Z" fill="' + LEAVES[Math.floor(Math.random() * LEAVES.length)] + '"/><path d="M2 6 H17" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg>';
+    l.style.left = x + "vw";
+    l.style.setProperty("--dx", (Math.random() * 16 - 8) + "vw");
+    l.style.setProperty("--r", (Math.random() < .5 ? -1 : 1) * (300 + Math.random() * 400) + "deg");
+    l.style.animationDelay = delay + "ms";
+    return l;
+  }
+  function gust(up, power) {
+    if (live > 3) return;
+    live++;
+    var box = document.createElement("div");
+    box.className = "ts-gust";
+    box.setAttribute("aria-hidden", "true");
+    var n = 2 + Math.round(power * 3);
+    for (var i = 0; i < n; i++) {
+      var side = Math.random();
+      // surtout sur les côtés et les bords des cartes, plus rarement au milieu du texte
+      var x = side < .4 ? 2 + Math.random() * 18 : side < .8 ? 80 + Math.random() * 16 : 25 + Math.random() * 50;
+      box.appendChild(streak(x, up, Math.random() * 250, .7 + Math.random() * .6));
+    }
+    var m = Math.round(power * 3);
+    for (var k = 0; k < m; k++) box.appendChild(leaf(5 + Math.random() * 90, up, 100 + Math.random() * 300));
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); live--; }, 2000);
+  }
+
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, dy = y - lastY;
+    lastY = y;
+    if (html.dataset.theme !== "tsushima") { push = 0; return; }
+    if ((dy > 0) !== (push > 0)) push = 0;   // changement de sens : on repart de zéro
+    push += dy;
+    var now = Date.now();
+    if (Math.abs(push) > 140 && now - lastGust > 450) {
+      gust(push > 0, Math.min(1, Math.abs(push) / 600));
+      push = 0; lastGust = now;
+    }
+  }, { passive: true });
+})();
