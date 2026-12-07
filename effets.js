@@ -1641,14 +1641,14 @@
     // en défilant, plus de souffles, mais jamais à intervalle régulier
     if (Math.abs(push) > need && now - lastGust > gap) {
       gust(push > 0 ? -1 : 1);
-      push = 0; lastGust = now; need = rnd(140, 380); gap = rnd(700, 2200);
+      push = 0; lastGust = now; need = rnd(110, 300); gap = rnd(550, 1700);
     }
   }, { passive: true });
 
   // Même sans défiler, le vent souffle tout le temps, à un rythme irrégulier :
   // parfois deux souffles rapprochés, parfois un long calme
   (function calme() {
-    var r = Math.random(), wait = r < .2 ? rnd(600, 1400) : r < .8 ? rnd(2500, 5500) : rnd(6000, 9000);
+    var r = Math.random(), wait = r < .25 ? rnd(500, 1200) : r < .85 ? rnd(2000, 4300) : rnd(5000, 7500);
     setTimeout(function () {
       if (html.dataset.theme === "tsushima" && !document.hidden && Date.now() - lastGust > 500) {
         gust(rnd(-.5, .5));
