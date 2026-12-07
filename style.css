@@ -3757,21 +3757,16 @@ html[data-theme="magnat"] .chip-pop::after { border-top-color: #1f2f5c; }
 .mg-logo { margin: 14px 0 0; text-align: center; font-weight: 900; font-size: clamp(16px, 3vw, 30px); letter-spacing: .06em; text-transform: uppercase;
   color: transparent; background: linear-gradient(90deg, #c8553d, #e9a23b, #7bb661, #2fa4a9, #3d7dd8, #8e5cc4, #d6457a, #1f2f5c); -webkit-background-clip: text; background-clip: text; opacity: .85; }
 
-/* Ghost of Tsushima : courants d'air au défilement (traits de vent et feuilles emportées) */
+/* Ghost of Tsushima : le vent guide (un souffle léger qui traverse l'écran de côté, comme dans le jeu) */
 .ts-gust { position: fixed; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
-.ts-wind { position: absolute; bottom: -10vh; width: calc(60px * var(--s, 1)); height: calc(420px * var(--s, 1)); opacity: 0;
-  animation: ts-wind-up 1.3s cubic-bezier(.3,.1,.4,1) forwards; }
-.ts-wind.down { bottom: auto; top: -10vh; transform: scaleY(-1); animation-name: ts-wind-down; }
-.ts-wind svg { width: 100%; height: 100%; overflow: visible; }
-.ts-wind path { fill: none; stroke: rgba(110,84,58,.5); stroke-width: 3; stroke-linecap: round;
-  stroke-dasharray: 42 100; stroke-dashoffset: 42; animation: ts-wind-draw 1.3s ease-out forwards; }
-.ts-wind path.ts-wind-2 { stroke: rgba(255,250,240,.85); stroke-width: 1.8; stroke-dasharray: 30 100; }
+.ts-wind { position: absolute; left: -30vw; width: calc(420px * var(--s, 1)); height: calc(60px * var(--s, 1)); opacity: 0;
+  animation: ts-wind 3s cubic-bezier(.35,.1,.35,1) forwards; }
+.ts-wind svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.ts-wind path { fill: none; stroke: rgba(255,251,242,.75); stroke-width: 1.6; stroke-linecap: round;
+  filter: drop-shadow(0 0 1px rgba(110,84,58,.45)); stroke-dasharray: 45 100; stroke-dashoffset: 45; animation: ts-wind-draw 3s ease-in-out forwards; }
 @keyframes ts-wind-draw { to { stroke-dashoffset: -100; } }
-@keyframes ts-wind-up { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 80% { opacity: .9; } 100% { opacity: 0; translate: 4vw -70vh; } }
-@keyframes ts-wind-down { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 80% { opacity: .9; } 100% { opacity: 0; translate: 4vw 70vh; } }
-.ts-leaf { position: absolute; bottom: -4vh; width: 16px; height: 10px; opacity: 0; animation: ts-leaf-up 1.7s ease-out forwards; }
-.ts-leaf.down { bottom: auto; top: -4vh; animation-name: ts-leaf-down; }
+@keyframes ts-wind { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: .9; } 75% { opacity: .7; } 100% { opacity: 0; transform: translate(125vw, var(--dy)); } }
+.ts-leaf { position: absolute; left: -3vw; width: 14px; height: 9px; opacity: 0; animation: ts-leaf 3.2s ease-in-out forwards; }
 .ts-leaf svg { width: 100%; height: 100%; display: block; }
-@keyframes ts-leaf-up { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -80vh) rotate(var(--r)); } }
-@keyframes ts-leaf-down { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), 80vh) rotate(var(--r)); } }
+@keyframes ts-leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 1; } 50% { transform: translate(55vw, calc(var(--dy) * .3)) rotate(calc(var(--r) * .5)); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(106vw, var(--dy)) rotate(var(--r)); } }
 @media print { .ts-gust { display: none; } }
