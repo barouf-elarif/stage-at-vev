@@ -1528,84 +1528,6 @@
   }
 
   // =====================================================================
-  // Vitrines, comme le thème Premium (bot à gauche, parties célèbres à droite) :
-  //  - Palesang       : carte « La chasse » à gauche, messages de chasseurs à droite
-  //  - God of War III : carte « Combat contre les dieux » à gauche, le Panthéon à droite
-  // (seulement sur les grands écrans ; sur les petits, le bouton rond en bas à droite suffit)
-  // =====================================================================
-  var NOTES = [
-    { fr: "La lune est rouge ce soir. Reste prudent.", en: "The moon is red tonight. Stay careful.", es: "La luna está roja esta noche. Ten cuidado." },
-    { fr: "Le sang soigne… mais il change aussi celui qui le boit.", en: "Blood heals… but it also changes those who drink it.", es: "La sangre cura… pero también cambia a quien la bebe." },
-    { fr: "Les Échos de sang s’échangent contre du courage à la boutique.", en: "Blood Echoes can be traded for courage at the shop.", es: "Los Ecos de sangre se cambian por valor en la tienda." },
-    { fr: "Plus de Lucidité, plus de secrets révélés.", en: "More Insight, more secrets revealed.", es: "Más Perspicacia, más secretos revelados." },
-    { fr: "Un secret attend tout en bas. Continue de descendre.", en: "A secret waits at the very bottom. Keep going down.", es: "Un secreto espera abajo del todo. Sigue bajando." },
-    { fr: "Frappe au bon moment, pas avant.", en: "Strike at the right moment, not before.", es: "Golpea en el momento justo, no antes." },
-    { fr: "Courage, chasseur : la nuit finira.", en: "Take heart, hunter: the night will end.", es: "Ánimo, cazador: la noche terminará." },
-    { fr: "Méfie-toi des corbeaux. Ils regardent.", en: "Beware the crows. They are watching.", es: "Cuidado con los cuervos. Están mirando." }
-  ];
-  // Dark Souls III : messages écrits au sol, comme ceux que les joueurs se laissent
-  var DS_NOTES = [
-    { fr: "Feu de camp devant.", en: "Bonfire ahead.", es: "Hoguera adelante." },
-    { fr: "Essaie la roulade.", en: "Try rolling.", es: "Prueba a rodar." },
-    { fr: "Ennemi puissant devant. Courage.", en: "Strong foe ahead. Be brave.", es: "Enemigo poderoso adelante. Valor." },
-    { fr: "Attention : coup retardé. Attends…", en: "Beware: delayed attack. Wait…", es: "Cuidado: ataque retardado. Espera…" },
-    { fr: "Les âmes achètent de la force à la boutique.", en: "Souls buy strength at the shop.", es: "Las almas compran fuerza en la tienda." },
-    { fr: "Un feu attend tout en bas. Descends.", en: "A bonfire waits at the very bottom. Go down.", es: "Una hoguera espera abajo del todo. Baja." },
-    { fr: "Louange au soleil !", en: "Praise the Sun!", es: "¡Alabado sea el sol!" },
-    { fr: "Repose-toi près du feu, Sans-braise.", en: "Rest by the fire, Unkindled.", es: "Descansa junto al fuego, Deshecho." }
-  ];
-  var SC = {
-    lunesang: { ico: "🩸", name: HT.title, count: HT.count, key: "fx-hunt", total: BOSSES.length, notes: NOTES,
-      head: { fr: "Message d’un chasseur", en: "A hunter’s message", es: "Mensaje de un cazador" }, sign: { fr: "un chasseur inconnu", en: "an unknown hunter", es: "un cazador desconocido" } },
-    gow3: { ico: "⚡", name: GT.title, count: GT.count, key: "fx-gods", total: GODS.length },
-    ds3: { ico: "🔥", name: DT.title, count: DT.count, key: "fx-ds3", total: LORDS.length, notes: DS_NOTES,
-      head: { fr: "Message au sol", en: "Message on the ground", es: "Mensaje en el suelo" }, sign: { fr: "un Sans-braise inconnu", en: "an unknown Unkindled", es: "un Deshecho desconocido" } }
-  };
-  var scCard = null, scShow = null, scTimer = 0, scNote = 0, scFor = null;
-  function showcase(th) {
-    clearInterval(scTimer);
-    if (scCard) { scCard.remove(); scCard = null; }
-    if (scShow) { scShow.remove(); scShow = null; }
-    scFor = SC[th] ? th : null;
-    if (!scFor) return;
-    var c = SC[th];
-    scCard = el("button", "sc-card sc-" + th + " fx-ui");
-    scCard.type = "button";
-    scCard.addEventListener("click", function (e) { e.stopPropagation(); openPanel(); });
-    document.body.appendChild(scCard);
-    scShow = el("div", "sc-show sc-" + th + " fx-ui");
-    scShow.setAttribute("aria-hidden", "true");
-    document.body.appendChild(scShow);
-    scNote = c.notes ? Math.floor(Math.random() * c.notes.length) : 0;
-    paintShowcase();
-    // Le compteur suit les victoires ; les messages changent toutes les 7 secondes
-    scTimer = setInterval(function () {
-      var cc = SC[scFor];
-      if (cc && cc.notes && !calm) {
-        var t = scShow && scShow.querySelector(".sc-note");
-        if (t) { t.classList.add("out"); setTimeout(function () { scNote = (scNote + 1) % cc.notes.length; paintShowcase(); }, 400); return; }
-      }
-      paintShowcase();
-    }, c.notes ? 7000 : 1500);
-  }
-  function paintShowcase() {
-    if (!scFor || !scCard) return;
-    var c = SC[scFor], done = Math.min(load(c.key, 0), c.total);
-    scCard.innerHTML = '<span class="sc-ico">' + c.ico + '</span><span class="sc-txt">' + L(c.name) + '</span><span class="sc-sub">' + L(c.count) + " : " + done + " / " + c.total + "</span>";
-    scCard.title = L(c.name);
-    if (c.notes) {
-      scShow.innerHTML = '<p class="sc-head">✉ ' + L(c.head) + '</p>' +
-        '<p class="sc-note">« ' + L(c.notes[scNote % c.notes.length]) + ' »</p>' +
-        '<p class="sc-sign">— ' + L(c.sign) + "</p>";
-    } else {
-      scShow.innerHTML = '<p class="sc-head">Ω ' + L({ fr: "Le Panthéon", en: "The Pantheon", es: "El Panteón" }) + '</p><ul class="sc-gods">' +
-        GODS.map(function (g, k) { return '<li class="' + (k < done ? "down" : k === done ? "next" : "") + '">' + (k < done ? "✕ " : k === done ? "⚔ " : "") + L(g.n) + "</li>"; }).join("") + "</ul>" +
-        '<p class="sc-sign">' + (done >= GODS.length ? L({ fr: "L’Olympe est tombé.", en: "Olympus has fallen.", es: "El Olimpo ha caído." }) : L({ fr: "Prochain dieu à abattre", en: "Next god to slay", es: "Próximo dios a derrotar" }) + " : " + L(GODS[done].n)) + "</p>";
-    }
-  }
-  new MutationObserver(function () { paintShowcase(); }).observe(html, { attributes: true, attributeFilter: ["lang"] });
-
-  // =====================================================================
   // Suivre le thème choisi (et la langue)
   // =====================================================================
   var was = null;
@@ -1625,7 +1547,6 @@
     }
     showBeast(now === "bloodborne");   // le Monstre clérical vit dans le thème Bloodborne
     showGow(now === "gow3");
-    showcase(now);
     was = now;
   }
   new MutationObserver(update).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
