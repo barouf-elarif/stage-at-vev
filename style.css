@@ -3759,14 +3759,14 @@ html[data-theme="magnat"] .chip-pop::after { border-top-color: #1f2f5c; }
 
 /* Ghost of Tsushima : le vent guide (un souffle léger qui traverse l'écran de côté, comme dans le jeu) */
 .ts-gust { position: fixed; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
-.ts-wind { position: absolute; left: -30vw; width: calc(420px * var(--s, 1)); height: calc(60px * var(--s, 1)); opacity: 0;
-  animation: ts-wind 3s cubic-bezier(.35,.1,.35,1) forwards; }
+.ts-wind { position: absolute; width: calc(420px * var(--s, 1)); height: calc(60px * var(--s, 1)); opacity: 0;
+  rotate: var(--rot, 0deg); animation: ts-wind 3s cubic-bezier(.35,.1,.35,1) forwards; }
 .ts-wind svg { width: 100%; height: 100%; overflow: visible; display: block; }
 .ts-wind path { fill: none; stroke: rgba(255,251,242,.88); stroke-width: 2; stroke-linecap: round;
   filter: drop-shadow(0 0 1.5px rgba(110,84,58,.6)); stroke-dasharray: 45 100; stroke-dashoffset: 45; animation: ts-wind-draw 3s ease-in-out forwards; }
 @keyframes ts-wind-draw { to { stroke-dashoffset: -100; } }
-@keyframes ts-wind { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 75% { opacity: .85; } 100% { opacity: 0; transform: translate(125vw, var(--dy)); } }
-.ts-leaf { position: absolute; left: -3vw; width: 14px; height: 9px; opacity: 0; animation: ts-leaf 3.2s ease-in-out forwards; }
+@keyframes ts-wind { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 70% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--dx, 110vw), var(--dy)); } }
+.ts-leaf { position: absolute; width: 14px; height: 9px; opacity: 0; animation: ts-leaf 3.2s ease-in-out forwards; }
 .ts-leaf svg { width: 100%; height: 100%; display: block; }
 @keyframes ts-leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 1; } 50% { transform: translate(55vw, calc(var(--dy) * .3)) rotate(calc(var(--r) * .5)); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(106vw, var(--dy)) rotate(var(--r)); } }
 @media print { .ts-gust { display: none; } }

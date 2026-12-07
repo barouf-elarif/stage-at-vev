@@ -1568,43 +1568,63 @@
 (function () {
   var html = document.documentElement;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var lastY = window.scrollY, push = 0, lastGust = 0, busy = false;
+  var lastY = window.scrollY, push = 0, lastGust = 0, need = 220, gap = 1500;
   var LEAVES = ["#b3261e", "#d0342a", "#d9a441"];
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
-  function wisp(y, dir, delay) {
+  // Un filet de vent : forme, longueur, angle, vitesse et point de départ tirés au hasard à chaque fois
+  function wisp(y, dir, delay, dur) {
     var w = document.createElement("div");
     w.className = "ts-wind";
-    var b = rnd(8, 16);
-    var d = "M0 30 C80 " + (30 - b) + " 160 " + (30 + b) + " 250 30 S370 " + (30 - b * .6) + " 400 28 c14 -2 18 -16 6 -18 c-8 -1 -10 8 -3 9";
+    var n = 2 + Math.floor(Math.random() * 3), step = 400 / n, d = "M0 30", b, k;
+    for (k = 1; k <= n; k++) {
+      b = rnd(5, 18) * (k % 2 ? 1 : -1);
+      d += " Q" + Math.round(step * (k - .5)) + " " + Math.round(30 + b) + " " + Math.round(step * k) + " " + Math.round(30 + rnd(-4, 4));
+    }
+    if (Math.random() < .7) d += Math.random() < .5 ? " c14 -2 18 -16 6 -18 c-8 -1 -10 8 -3 9" : " c14 2 18 16 6 18 c-8 1 -10 -8 -3 -9";
     w.innerHTML = '<svg viewBox="0 0 420 60" aria-hidden="true"><path d="' + d + '" pathLength="100"/></svg>';
+    var p = w.firstChild.firstChild;
     w.style.top = y + "vh";
-    w.style.setProperty("--dy", (dir * rnd(6, 12)) + "vh");
-    w.style.setProperty("--s", rnd(.8, 1.15));
-    w.style.animationDelay = w.firstChild.firstChild.style.animationDelay = delay + "ms";
+    w.style.left = rnd(-35, 30) + "vw";
+    w.style.setProperty("--dx", rnd(60, 110) + "vw");
+    w.style.setProperty("--dy", (dir * rnd(4, 14) + rnd(-4, 4)) + "vh");
+    w.style.setProperty("--s", rnd(.55, 1.3));
+    w.style.setProperty("--rot", rnd(-6, 6) + "deg");
+    w.style.animationDuration = p.style.animationDuration = dur + "ms";
+    w.style.animationDelay = p.style.animationDelay = delay + "ms";
+    p.style.strokeDasharray = rnd(30, 60) + " 100";
+    p.style.strokeWidth = rnd(1.4, 2.4);
     return w;
   }
-  function leaf(y, dir, delay) {
+  function leaf(y, dir, delay, dur) {
     var l = document.createElement("div");
     l.className = "ts-leaf";
     l.innerHTML = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6 C5 0 14 0 19 6 C14 12 5 12 1 6Z" fill="' + LEAVES[Math.floor(Math.random() * LEAVES.length)] + '"/></svg>';
     l.style.top = y + "vh";
-    l.style.setProperty("--dy", (dir * rnd(10, 20)) + "vh");
-    l.style.setProperty("--r", rnd(360, 720) + "deg");
+    l.style.left = rnd(-4, 20) + "vw";
+    l.style.setProperty("--dy", (dir * rnd(6, 20) + rnd(-6, 6)) + "vh");
+    l.style.setProperty("--r", (Math.random() < .5 ? -1 : 1) * rnd(300, 800) + "deg");
+    l.style.animationDuration = dur * rnd(1, 1.25) + "ms";
     l.style.animationDelay = delay + "ms";
+    var sz = rnd(.7, 1.2);
+    l.style.width = 14 * sz + "px"; l.style.height = 9 * sz + "px";
     return l;
   }
+  // Une rafale : un à trois filets plus ou moins proches, parfois une feuille
   function gust(dir) {
-    busy = true;
     var box = document.createElement("div");
     box.className = "ts-gust";
     box.setAttribute("aria-hidden", "true");
-    var y = rnd(20, 70);
-    box.appendChild(wisp(y, dir, 0));
-    if (Math.random() < .5) box.appendChild(wisp(y + rnd(4, 9), dir, rnd(150, 300)));
-    if (Math.random() < .6) box.appendChild(leaf(y + rnd(-2, 6), dir, rnd(100, 400)));
+    var y = rnd(8, 88), dur = rnd(2300, 4300), r = Math.random();
+    var count = r < .5 ? 1 : r < .85 ? 2 : 3, longest = 0;
+    for (var i = 0; i < count; i++) {
+      var delay = i ? rnd(80, 600) : 0, dd = dur * rnd(.85, 1.15);
+      box.appendChild(wisp(Math.min(95, Math.max(3, y + (i ? rnd(-10, 10) : 0))), dir, delay, dd));
+      longest = Math.max(longest, delay + dd);
+    }
+    if (Math.random() < .45) { var ld = rnd(0, 500); box.appendChild(leaf(y + rnd(-4, 6), dir, ld, dur)); longest = Math.max(longest, ld + dur * 1.3); }
     document.body.appendChild(box);
-    setTimeout(function () { box.remove(); busy = false; }, 3400);
+    setTimeout(function () { box.remove(); }, longest + 200);
   }
 
   window.addEventListener("scroll", function () {
@@ -1614,21 +1634,23 @@
     if ((dy > 0) !== (push > 0)) push = 0;
     push += dy;
     var now = Date.now();
-    // un souffle à peu près tous les 220 px défilés, au plus un toutes les 1,5 s
-    if (Math.abs(push) > 220 && now - lastGust > 1500) {
+    // en défilant, plus de souffles, mais jamais à intervalle régulier
+    if (Math.abs(push) > need && now - lastGust > gap) {
       gust(push > 0 ? -1 : 1);
-      push = 0; lastGust = now;
+      push = 0; lastGust = now; need = rnd(140, 380); gap = rnd(700, 2200);
     }
   }, { passive: true });
 
-  // Même sans défiler, le vent souffle doucement de temps en temps (toutes les 3 à 6 s)
+  // Même sans défiler, le vent souffle tout le temps, à un rythme irrégulier :
+  // parfois deux souffles rapprochés, parfois un long calme
   (function calme() {
+    var r = Math.random(), wait = r < .2 ? rnd(600, 1400) : r < .8 ? rnd(2500, 5500) : rnd(6000, 9000);
     setTimeout(function () {
-      if (html.dataset.theme === "tsushima" && !document.hidden && Date.now() - lastGust > 1500) {
-        gust(Math.random() < .5 ? -.4 : .4);
+      if (html.dataset.theme === "tsushima" && !document.hidden && Date.now() - lastGust > 500) {
+        gust(rnd(-.5, .5));
         lastGust = Date.now();
       }
       calme();
-    }, rnd(3000, 6000));
+    }, wait);
   })();
 })();
