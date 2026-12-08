@@ -628,8 +628,8 @@
   // =====================================================================
   var BOSSES = [
     { n: { fr: "Le Monstre clérical", en: "Cleric Beast", es: "Bestia clerical" }, speed: .6, zone: .26, img: "images/monstre-clerical.webp" },
-    { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .7, zone: .24 },
-    { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: .9, zone: .21 },
+    { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .7, zone: .24, img: "images/pere-gascoigne.webp" },
+    { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: .9, zone: .21, img: "images/ludwig.webp" },
     { n: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, speed: 1.1, zone: .18 },
     { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.3, zone: .16 },
     { n: { fr: "La Présence de la Lune", en: "Moon Presence", es: "La Presencia Lunar" }, speed: 1.55, zone: .14 }
