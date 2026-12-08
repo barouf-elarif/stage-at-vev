@@ -1002,9 +1002,17 @@ main { padding-top: 36px; padding-bottom: 36px; }
 .project-link:hover { text-decoration: underline; }
 
 /* Journal de stage */
-.day { border-left: 4px solid var(--accent); padding: 4px 0 4px 18px; margin-top: 18px; }
+.day { border-left: 4px solid var(--accent); padding: 2px 0 2px 18px; margin-top: 10px; }
 .day:first-of-type { margin-top: 0; }
-.day h3 { color: var(--heading); font-size: 1.05rem; margin-bottom: 8px; }
+.day h3 { color: var(--heading); font-size: 1.05rem; margin-bottom: 0; display: inline; }
+/* Journal : seule la date est visible, on clique dessus pour voir ce que j'ai fait ce jour-là */
+.day > summary { list-style: none; cursor: pointer; padding: 6px 0; display: flex; align-items: center; gap: 10px; user-select: none; }
+.day > summary::-webkit-details-marker { display: none; }
+.day > summary::after { content: "▸"; margin-left: auto; padding-right: 6px; color: var(--muted); transition: transform .2s; }
+.day[open] > summary::after { transform: rotate(90deg); }
+.day > summary:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.day[open] > summary { margin-bottom: 6px; }
+.day > ul { padding-bottom: 6px; }
 .day ul { padding-left: 18px; }
 .day li { margin-bottom: 6px; }
 .day ul ul { margin-top: 4px; }
