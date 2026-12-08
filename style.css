@@ -3612,6 +3612,8 @@ html[data-theme="liesofp"] .hero h1 { animation: lp-gaz 4s ease-in-out infinite;
 .sw-liesofp { background: radial-gradient(circle at 50% 50%, #4fb3ff 0 10%, rgba(79,179,255,.35) 18%, transparent 30%), linear-gradient(180deg, transparent 62%, #0b0f10 62%), linear-gradient(180deg, #0d1416, #3a3226); }
 .secret-btn[data-secret="tsushima"] { border-color: #b3261e; }
 .secret-btn[data-secret="liesofp"] { border-color: #c9a45c; }
+.sw-spiderman { background: radial-gradient(circle at 50% 30%, #fff 0 3px, transparent 4px), repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,.55) 0 1deg, transparent 1deg 18deg), linear-gradient(135deg, #c8202e 0 50%, #1f4fa8 50%); }
+.secret-btn[data-secret="spiderman"] { border-color: #c8202e; }
 
 /* ===================== Ghost of Tsushima : décors des côtés, à l'encre (sumi-e)
    Accrochés à la page (ils défilent avec elle), chacun une seule fois. Rien ne flotte :
@@ -3779,7 +3781,7 @@ html[data-theme="magnat"] .chip-pop::after { border-top-color: #1f2f5c; }
 @keyframes ts-leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 1; } 50% { transform: translate(55vw, calc(var(--dy) * .3)) rotate(calc(var(--r) * .5)); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(106vw, var(--dy)) rotate(var(--r)); } }
 @media print { .ts-gust { display: none; } }
 
-/* ===================== Spider-Man (thème en test du laboratoire) : New York en plein jour, gratte-ciel et châteaux d'eau, toile, héros qui se balance ===================== */
+/* ===================== Marvel’s Spider-Man (thème secret) : New York en plein jour, gratte-ciel et châteaux d'eau, toile, héros qui se balance ===================== */
 html[data-theme="spiderman"] {
   --navy: #1f3f7a; --navy-light: #2f5aa8;
   --accent: #c8202e; --accent-hover: #e2303e;
