@@ -84,7 +84,9 @@
   function getUnlocked() {
     try { return JSON.parse(localStorage.getItem("unlocked") || "[]"); } catch (e) { return []; }
   }
-  function isUnlocked(id) { return getUnlocked().indexOf(id) > -1; }
+  // Le laboratoire n'existe que sur mon ordinateur (fichier ouvert en local ou localhost), jamais sur le site en ligne
+  var LAB_LOCAL = (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
+  function isUnlocked(id) { return (id !== "labo" || LAB_LOCAL) && getUnlocked().indexOf(id) > -1; }
 
   function refreshLocks() {
     document.querySelectorAll("[data-secret], [data-menu-lock]").forEach(function (b) {
@@ -483,6 +485,11 @@
   // Ensuite un petit flacon 🧪 apparaît en bas à gauche de l'écran.
   var labBtn = document.querySelector(".labo-btn");
   var labPanel = document.querySelector(".labo-panel");
+  if (!LAB_LOCAL) {   // en ligne : on retire le flacon et le panneau de la page
+    if (labBtn) labBtn.remove();
+    if (labPanel) labPanel.remove();
+    labBtn = labPanel = null;
+  }
   var LAB_MSG = { fr: "🧪 Laboratoire débloqué ! Le flacon en bas à gauche ouvre mes thèmes en test.",
                   en: "🧪 Lab unlocked! The flask at the bottom left opens my test themes.",
                   es: "🧪 ¡Laboratorio desbloqueado! El frasco abajo a la izquierda abre mis temas de prueba." };
@@ -493,6 +500,7 @@
   }
   function closeLab() { openLab(false); }
   function unlockLab() {
+    if (!LAB_LOCAL) return;
     if (isUnlocked("labo")) { openLab(true); return; }
     var list = getUnlocked(); list.push("labo");
     try { localStorage.setItem("unlocked", JSON.stringify(list)); } catch (e) {}
@@ -538,7 +546,7 @@
 
   // ===== Bouton à côté des drapeaux : tout débloquer / tout verrouiller =====
   var lockAll = document.querySelector(".lock-all");
-  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "ds3", "tsushima", "liesofp", "spiderman", "labo"];
+  var ALL_LOCKED = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "premium", "lunesang", "gow3", "astrobot", "ds3", "tsushima", "liesofp", "spiderman", "labo"].filter(function (id) { return id !== "labo" || LAB_LOCAL; });
   var LOCK_MSG = {
     open:   { fr: "🔓 Tous les thèmes sont débloqués !", en: "🔓 All themes are unlocked!", es: "🔓 ¡Todos los temas están desbloqueados!" },
     closed: { fr: "🔒 Tous les thèmes sont verrouillés.", en: "🔒 All themes are locked.", es: "🔒 Todos los temas están bloqueados." },
