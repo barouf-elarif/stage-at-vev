@@ -841,34 +841,6 @@ html[data-theme="eclipse"] .hero { background: radial-gradient(circle at 85% 20%
 html[data-theme="eclipse"] .card h2 { border-bottom-color: var(--accent); }
 html[data-theme="eclipse"] .stat-label .duo-link { color: #58cc02; }
 
-/* Thème Aurore : l'inverse d'Éclipse (blanc et rouge), comme le yin et le yang */
-html[data-theme="aurore"] {
-  --navy: #ffffff;
-  --navy-light: #ffe9ec;
-  --accent: #e0162b;
-  --accent-hover: #b80f21;
-  --bg: #faf7f7;
-  --card: #ffffff;
-  --text: #1f1a1a;
-  --muted: #6b5a5c;
-  --border: #f0d9dc;
-  --heading: #000000;
-  --chip-bg: #fde4e7;
-  --chip-text: #b0101f;
-  --chip-hover: #fbd0d6;
-  color-scheme: light;
-}
-html[data-theme="aurore"] .hero { color: #111111; background: radial-gradient(circle at 15% 80%, #ffc2cb 0%, #fff0f2 35%, #ffffff 70%); border-bottom: 1px solid var(--border); }
-html[data-theme="aurore"] .tag { background: rgba(224,22,43,.08); color: #b0101f; }
-html[data-theme="aurore"] .back-link { color: #b0101f; }
-html[data-theme="aurore"] .theme-menu summary { color: #111111; border-color: rgba(0,0,0,.25); }
-html[data-theme="aurore"] .theme-menu summary:hover,
-html[data-theme="aurore"] .theme-menu[open] summary { border-color: #e0162b; background: rgba(224,22,43,.06); }
-html[data-theme="aurore"] .lang-btn.active { border-color: #e0162b; }
-html[data-theme="aurore"] .chip-pop { background: #111111; }
-html[data-theme="aurore"] .chip-pop::after { border-top-color: #111111; }
-html[data-theme="aurore"] .stat-label .duo-link { color: #46a302; }
-
 /* Thème Noël : vert sapin, rouge, doré et neige */
 html[data-theme="noel"] {
   --navy: #0b3a20;
