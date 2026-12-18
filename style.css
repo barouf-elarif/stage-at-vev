@@ -3387,6 +3387,8 @@ html[data-theme="ds3"] footer { color: #6f685d; letter-spacing: .08em; }
    - tout au fond : la crypte du feu de camp à gauche, le long pont de planches au-dessus de l'abîme, et le Seigneur Wolnir qui en surgit. */
 @media (min-width: 1240px) {
   html[data-theme="ds3"] { background: #0b0a09; --dsg: 1500px; }
+  /* Centres d'intérêt est plus courte (en-tête plus petit) : le sol remonte pour laisser la place aux catacombes */
+  html[data-theme="ds3"]:has(.hero-small) { --dsg: 1050px; }
   html[data-theme="ds3"] body { position: relative; isolation: isolate; }
   html[data-theme="ds3"] body::before {
     content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: auto; height: auto; z-index: -1; pointer-events: none; transform: none; animation: none; opacity: .92;
