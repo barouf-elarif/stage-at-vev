@@ -4,23 +4,27 @@
       <stop offset="0" stop-color="#2c4256"/>
       <stop offset="1" stop-color="#14212d"/>
     </linearGradient>
-    <linearGradient id="lettres" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="362">
+    <linearGradient id="lame" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="282" y2="0">
       <stop offset="0" stop-color="#3cc2b2"/>
+      <stop offset="0.5" stop-color="#7fe3d6"/>
+      <stop offset="0.5" stop-color="#2fa597"/>
       <stop offset="1" stop-color="#23877b"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#fond)"/>
-  <!-- monogramme « EB » (Elarif Barouf), dessiné en formes pour ne dépendre d'aucune police -->
-  <g transform="translate(-9 0)" fill="url(#lettres)">
-    <!-- E -->
-    <rect x="120" y="150" width="44" height="212"/>
-    <rect x="120" y="150" width="112" height="42"/>
-    <rect x="120" y="235" width="96" height="42"/>
-    <rect x="120" y="320" width="112" height="42"/>
-    <!-- B -->
-    <rect x="270" y="150" width="44" height="212"/>
-    <path d="M292 171 H338 A42.5 42.5 0 0 1 338 256 H292 M292 256 H346 A42.5 42.5 0 0 1 346 341 H292" fill="none" stroke="url(#lettres)" stroke-width="42"/>
+  <!-- épée en diagonale : lame vert-bleu, garde et pommeau jaunes (couleurs du site) -->
+  <g transform="rotate(45 256 256) translate(256 256) scale(0.92) translate(-256 -271)">
+    <!-- lame avec son arête au milieu -->
+    <path d="M256 70 L282 128 V330 H230 V128 Z" fill="url(#lame)"/>
+    <!-- garde -->
+    <rect x="178" y="328" width="156" height="30" rx="13" fill="#ffd166"/>
+    <circle cx="186" cy="343" r="15" fill="#ffd166"/>
+    <circle cx="326" cy="343" r="15" fill="#ffd166"/>
+    <!-- poignée et ses liens -->
+    <rect x="240" y="358" width="32" height="80" rx="6" fill="#1b6f65"/>
+    <rect x="238" y="376" width="36" height="8" rx="4" fill="#14212d" opacity=".45"/>
+    <rect x="238" y="400" width="36" height="8" rx="4" fill="#14212d" opacity=".45"/>
+    <!-- pommeau -->
+    <circle cx="256" cy="454" r="22" fill="#ffd166"/>
   </g>
-  <!-- trait jaune sous les lettres, rappel du jaune de l'éclair -->
-  <rect x="111" y="390" width="290" height="16" rx="8" fill="#ffd166"/>
 </svg>
