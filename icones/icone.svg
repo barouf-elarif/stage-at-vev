@@ -4,27 +4,23 @@
       <stop offset="0" stop-color="#2c4256"/>
       <stop offset="1" stop-color="#14212d"/>
     </linearGradient>
-    <linearGradient id="prise" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="lettres" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="362">
       <stop offset="0" stop-color="#3cc2b2"/>
       <stop offset="1" stop-color="#23877b"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#fond)"/>
-  <!-- prise Type 2 vue de face : un cercle au haut aplati, 7 broches -->
-  <g transform="translate(-10 -28)">
-    <path d="M176 140 H336 L356 162 A150 150 0 1 1 156 162 Z" fill="url(#prise)"/>
-    <path d="M188 164 H324 L336 178 A126 126 0 1 1 176 178 Z" fill="#14212d"/>
-    <g fill="#3cc2b2">
-      <circle cx="218" cy="214" r="18"/>
-      <circle cx="294" cy="214" r="18"/>
-      <circle cx="176" cy="286" r="23"/>
-      <circle cx="256" cy="286" r="23"/>
-      <circle cx="336" cy="286" r="23"/>
-      <circle cx="216" cy="356" r="23"/>
-      <circle cx="296" cy="356" r="23"/>
-    </g>
+  <!-- monogramme « EB » (Elarif Barouf), dessiné en formes pour ne dépendre d'aucune police -->
+  <g transform="translate(-9 0)" fill="url(#lettres)">
+    <!-- E -->
+    <rect x="120" y="150" width="44" height="212"/>
+    <rect x="120" y="150" width="112" height="42"/>
+    <rect x="120" y="235" width="96" height="42"/>
+    <rect x="120" y="320" width="112" height="42"/>
+    <!-- B -->
+    <rect x="270" y="150" width="44" height="212"/>
+    <path d="M292 171 H338 A42.5 42.5 0 0 1 338 256 H292 M292 256 H346 A42.5 42.5 0 0 1 346 341 H292" fill="none" stroke="url(#lettres)" stroke-width="42"/>
   </g>
-  <!-- pastille avec l'éclair -->
-  <circle cx="378" cy="384" r="70" fill="#ffd166" stroke="#14212d" stroke-width="12"/>
-  <path d="M388 328 L350 394 H376 L364 442 L410 372 H382 L398 328Z" fill="#14212d"/>
+  <!-- trait jaune sous les lettres, rappel du jaune de l'éclair -->
+  <rect x="111" y="390" width="290" height="16" rx="8" fill="#ffd166"/>
 </svg>
