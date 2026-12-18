@@ -8,7 +8,8 @@
   // Thèmes qu'il faut débloquer avant de pouvoir les utiliser
   var LOCKABLE = ["noel", "bloodborne", "astro", "ragnarok", "echecs", "halloween", "premium", "lunesang", "gow3", "astrobot", "ds3", "tsushima", "liesofp", "spiderman"];
   // Thèmes en test : rangés dans le laboratoire caché, tous débloqués d'un coup avec lui
-  var LAB_THEMES = ["duolingo", "chess", "neon", "retro", "ocean", "carnet", "espace", "sakura", "terminal", "volcan", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ninjago", "magnat", "demons", "inazuma", "cite", "yotei", "overture", "symbiote", "miles"];
+  // (Chess, Néon, Espace et Volcan en sont sortis : ils sont en ligne et cachent chacun une énigme)
+  var LAB_THEMES = ["duolingo", "retro", "ocean", "carnet", "sakura", "terminal", "bonbon", "manga", "vev", "lego", "mur", "slime", "eau", "lave", "eaulave", "ninjago", "magnat", "demons", "inazuma", "cite", "yotei", "overture", "symbiote", "miles"];
   function keyFor(choice) {
     if (LAB_THEMES.indexOf(choice) > -1) return "labo";
     return LOCKABLE.indexOf(choice) > -1 ? choice : null;
@@ -67,10 +68,12 @@
   // ===== Thèmes secrets =====
   // Trouver la section : 8 clics de suite sur le score Elo (comme les 8 cases d'un côté de l'échiquier).
   // Ensuite chaque thème a son énigme :
-  //  - Échecs     : les deux rois face à face : le roi noir (n°1 des animés) puis le roi blanc (n°1 des jeux)
+  //  - Échecs     : l'échiquier (thème Chess), puis les deux rois face à face : le roi noir (n°1 des animés) puis le roi blanc (n°1 des jeux)
   //  - Bloodborne : le ciel noir et rouge (thème Éclipse), puis 3 clics sur la place n°1 des jeux
-  //  - Astro      : la lumière allumée (thème Clair), puis 5 clics sur la place n°2 des jeux (une par lettre de « ASTRO »)
+  //  - Astro      : le petit robot dans les étoiles (thème Espace), puis 5 clics sur la place n°2 des jeux (une par lettre de « ASTRO »)
   //  - God of War : le grand hiver avant le Ragnarök (thème Noël, avec la neige), puis 3 clics sur la place n°3 des jeux
+  //  - Dark Souls III : les braises (thème Volcan), puis rester appuyé 3 s sur Dark Souls III dans les jeux
+  //  - Lies of P   : les lumières de la ville (thème Néon), puis 4 clics sur sa place dans les jeux
   //  - Astro Bot : avec le thème Astro’s Playroom, retrouver les 3 bots perdus cachés dans la page (voir plus bas)
   var secrets = document.getElementById("secrets");
   var NAMES = { bloodborne: "Bloodborne", astro: "Astro’s Playroom", ragnarok: "God of War", echecs: { fr: "Échecs", en: "Chess", es: "Ajedrez" }, halloween: "Halloween", premium: { fr: "Échecs Premium", en: "Premium Chess", es: "Ajedrez Premium" }, lunesang: { fr: "Palesang", en: "Paleblood", es: "Sangre pálida" }, gow3: "God of War III", slime: "Slime Rancher", astrobot: "Astro Bot", ds3: "Dark Souls III", tsushima: "Ghost of Tsushima", liesofp: "Lies of P", spiderman: "Spider-Man", mur: { fr: "Le Mur", en: "The Wall", es: "El Muro" }, noel: { fr: "Noël", en: "Christmas", es: "Navidad" } };
@@ -231,35 +234,35 @@
     var WRONG = {
       bloodborne: { fr: "☀️ Le soleil brille encore… la chasse n’a pas commencé.", en: "☀️ The sun is still shining… the hunt hasn’t begun.", es: "☀️ El sol aún brilla… la caza no ha empezado." },
       ragnarok:   { fr: "🍂 Il ne neige pas encore… le grand hiver n’est pas arrivé.", en: "🍂 It isn’t snowing yet… the great winter hasn’t come.", es: "🍂 Todavía no nieva… el gran invierno no ha llegado." },
-      astro:      { fr: "🌙 Il fait trop sombre… le petit robot dort encore.", en: "🌙 It’s too dark… the little robot is still asleep.", es: "🌙 Está demasiado oscuro… el pequeño robot sigue durmiendo." },
+      astro:      { fr: "🌍 Le petit robot est encore sur Terre… il rêve des étoiles.", en: "🌍 The little robot is still on Earth… it dreams of the stars.", es: "🌍 El pequeño robot sigue en la Tierra… sueña con las estrellas." },
       slime:      { fr: "🥕 Le slime renifle… cette couleur ne lui donne pas faim.", en: "🥕 The slime sniffs… this colour doesn’t make it hungry.", es: "🥕 El slime olfatea… este color no le da hambre." },
       tsushima:   { fr: "🍁 Le vent ne souffle pas encore… les feuilles ne sont pas assez rouges.", en: "🍁 The wind isn’t blowing yet… the leaves aren’t red enough.", es: "🍁 El viento aún no sopla… las hojas no están lo bastante rojas." },
-      liesofp:    { fr: "🎭 La marionnette ne bouge pas… les réverbères ne sont pas encore allumés.", en: "🎭 The puppet doesn’t move… the street lamps aren’t lit yet.", es: "🎭 La marioneta no se mueve… las farolas aún no están encendidas." },
+      liesofp:    { fr: "🎭 La marionnette ne bouge pas… les lumières de la ville ne sont pas encore allumées.", en: "🎭 The puppet doesn’t move… the city lights aren’t on yet.", es: "🎭 La marioneta no se mueve… las luces de la ciudad aún no están encendidas." },
       spiderman:  { fr: "🕷️ Le sens d’araignée picote… mais on n’est pas à New York.", en: "🕷️ Spider-sense is tingling… but this isn’t New York.", es: "🕷️ El sentido arácnido cosquillea… pero esto no es Nueva York." },
-      ds3:        { fr: "🔥 Le feu ne prend pas… il fait encore trop clair.", en: "🔥 The fire won’t catch… it’s still too bright.", es: "🔥 El fuego no prende… todavía hay demasiada luz." },
-      echecs:     { fr: "♚ Le roi noir attend son adversaire…", en: "♚ The black king is waiting for his opponent…", es: "♚ El rey negro espera a su rival…" }
+      ds3:        { fr: "🔥 Le feu ne prend pas… il n’y a pas encore de braises.", en: "🔥 The fire won’t catch… there are no embers yet.", es: "🔥 El fuego no prende… todavía no hay ascuas." },
+      echecs:     { fr: "♚ Le roi noir attend son adversaire…", en: "♚ The black king is waiting for his opponent…", es: "♚ El rey negro espera a su rival…" },
+      echecsBoard: { fr: "♟️ Il n’y a pas d’échiquier… les rois ne peuvent pas se saluer.", en: "♟️ There’s no chessboard… the kings can’t greet each other.", es: "♟️ No hay tablero… los reyes no pueden saludarse." }
     };
-    var light = function () { return currentTheme() === "light" ||
-      (currentTheme() === "auto" && !window.matchMedia("(prefers-color-scheme: dark)").matches); };
     onClicks(top[0], 3, function () {
       if (secrets.hidden || isUnlocked("bloodborne")) return;
       if (currentTheme() === "eclipse") unlock("bloodborne"); else toast(WRONG.bloodborne[lang()]);
     });
     onClicks(top[1], 5, function () {
       if (secrets.hidden || isUnlocked("astro")) return;
-      if (light()) unlock("astro"); else toast(WRONG.astro[lang()]);
+      if (currentTheme() === "espace") unlock("astro"); else toast(WRONG.astro[lang()]);
     });
 
-    // Échecs : toucher le roi noir (n°1 des animés), puis le roi blanc (n°1 des jeux) dans les 4 secondes
+    // Échecs : avec le thème Chess (l'échiquier), toucher le roi noir (n°1 des animés), puis le roi blanc (n°1 des jeux) dans les 4 secondes
     var blackKing = document.querySelector("#animes .top3:not(.top-rest) > li .rank");
     var blackTime = 0;
     if (blackKing) blackKing.addEventListener("click", function () {
       if (secrets.hidden || isUnlocked("echecs")) return;
+      if (currentTheme() !== "chess") { blackTime = 0; toast(WRONG.echecsBoard[lang()]); return; }
       blackTime = Date.now();
       toast(WRONG.echecs[lang()]);
     });
     if (top[0]) top[0].addEventListener("click", function () {
-      if (secrets.hidden || isUnlocked("echecs") || !blackTime) return;
+      if (secrets.hidden || isUnlocked("echecs") || !blackTime || currentTheme() !== "chess") return;
       if (Date.now() - blackTime < 4000) { blackTime = 0; unlock("echecs"); }
     });
     onClicks(top[2], 3, function () {
@@ -267,19 +270,17 @@
       if (currentTheme() === "noel") unlock("ragnarok"); else toast(WRONG.ragnarok[lang()]);
     });
 
-    // Dark Souls III : « la cendre cherche la braise ». Avec le site dans le noir (thème Sombre),
+    // Dark Souls III : « la cendre cherche la braise ». Avec le feu du thème Volcan,
     // rester appuyé 3 secondes sur Dark Souls III dans mes jeux, comme on s'assoit près d'un feu de camp.
     var dsGame = document.querySelector('#jeux .wiki-link[data-q="Dark Souls III"]');
     var dsItem = dsGame && dsGame.closest("li");
     if (dsItem) {
       var dsTimer = null, dsLit = false;
-      var dark = function () { return currentTheme() === "dark" ||
-        (currentTheme() === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches); };
       var dsStop = function () { clearTimeout(dsTimer); dsItem.classList.remove("ds3-kindling"); };
       dsItem.addEventListener("pointerdown", function (e) {
         if (e.button !== undefined && e.button !== 0) return;
         if (secrets.hidden || isUnlocked("ds3")) return;
-        if (!dark()) { toast(WRONG.ds3[lang()]); return; }
+        if (currentTheme() !== "volcan") { toast(WRONG.ds3[lang()]); return; }
         dsLit = false;
         dsItem.classList.add("ds3-kindling");
         clearTimeout(dsTimer);
@@ -297,10 +298,8 @@
     }
 
     // Ghost of Tsushima : avec la couleur de l'automne (thème Orange), trois coups de sabre sur sa place dans mes jeux.
-    // Lies of P : avec le site dans le noir (thème Sombre), tirer sur les quatre fils de P : quatre coups sur sa place.
+    // Lies of P : avec les lumières de la ville allumées (thème Néon), tirer sur les quatre fils de P : quatre coups sur sa place.
     var rankOf = function (q) { var a = document.querySelector('#jeux .wiki-link[data-q="' + q + '"]'); var li = a && a.closest("li"); return li && li.querySelector(".rank"); };
-    var nightSite = function () { return currentTheme() === "dark" ||
-      (currentTheme() === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches); };
     onClicks(rankOf("Ghost of Tsushima"), 3, function () {
       if (secrets.hidden || isUnlocked("tsushima")) return;
       if (currentTheme() === "orange") { unlock("tsushima"); setTimeout(function () { applyTheme("tsushima"); }, 1200); }
@@ -308,7 +307,7 @@
     });
     onClicks(rankOf("Lies of P"), 4, function () {
       if (secrets.hidden || isUnlocked("liesofp")) return;
-      if (nightSite()) { unlock("liesofp"); setTimeout(function () { applyTheme("liesofp"); }, 1200); }
+      if (currentTheme() === "neon") { unlock("liesofp"); setTimeout(function () { applyTheme("liesofp"); }, 1200); }
       else toast(WRONG.liesofp[lang()]);
     });
     // Marvel's Spider-Man : le héros ne protège que sa ville. Avec le site en anglais (comme à New York),
