@@ -2833,9 +2833,11 @@ html[data-theme="astrobot"] .fx-quote cite { color: #7fd0ff; }
 .reset-all.armed .ra-1 { display: none; }
 .reset-all.armed .ra-2 { display: inline; }
 
-/* Astro Bot n'apparaît dans les thèmes secrets qu'après avoir débloqué Astro's Playroom */
-.secret-item[data-needs="astro"] { display: none; }
-html.has-astro .secret-item[data-needs="astro"] { display: flex; }
+/* Astro Bot reste caché jusqu'à ce qu'on le trouve (comme God of War III, Palesang et Échecs Premium) :
+   avant, seul son indice « Encore plus secret » apparaît sous Astro's Playroom */
+html.has-astrobot .ultra-item[data-ultra="astrobot"] { display: flex !important; }
+.ultra-item[data-ultra="astrobot"] .secret-btn { border-color: #2f7de1; }
+html.has-astro:not(.has-astrobot) .ultra-hint[data-ultra-hint="astrobot"] { display: block; color: #1f5fae; }
 
 /* ===== Astro Bot : en-tête vivant, bots cachés, mini-jeu (effets.js) ===== */
 html[data-theme="astrobot"] .hero { animation: ab-ship 6s ease-in-out infinite; }
