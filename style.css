@@ -1348,6 +1348,10 @@ kbd { font-family: inherit; font-size: .85em; background: var(--bg); border: 1px
 .theme-list button.active { color: var(--accent); font-weight: 700; }
 .theme-list button.active::after { content: "✓"; margin-left: auto; }
 @media print { .theme-menu { display: none; } }
+/* Le menu des thèmes (dans le héros) reste au-dessus du titre et de la barre de navigation, et n'est pas coupé par le héros, quel que soit le thème */
+.hero { position: relative; z-index: 11; }
+html body .hero > .container.lang-switch { position: relative; z-index: 30; }
+html .hero:has(.theme-menu[open]) { overflow-x: clip; overflow-y: visible; }
 
 /* Ajustements du thème sombre */
 html[data-theme="dark"] .stat-label .duo-link { color: #58cc02; }
