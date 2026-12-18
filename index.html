@@ -220,665 +220,698 @@
 
       <!-- ===== Version française ===== -->
       <div data-lang="fr">
-        <details class="day">
-          <summary><h3>Lundi 23 novembre</h3></summary>
-          <ul>
-            <li><strong>Mise en place des comptes :</strong> création de mon adresse mail VEV et de mon compte GitHub.</li>
-            <li><strong>Installation du poste de travail :</strong> installation de Linux Fedora 44 sur l’ordinateur qu’on m’a prêté. J’ai démarré depuis une clé USB en passant par le BIOS.</li>
-            <li><strong>Navigateur :</strong> installation de Google Chrome depuis la logithèque de Fedora (l’application « Logiciels »), qui permet d’installer des programmes sans passer par le terminal.</li>
-            <li><strong>Découverte de l’entreprise :</strong> VEV développe des logiciels de gestion pour la recharge de véhicules électriques. Ils permettent notamment de :
-              <ul>
-                <li>localiser les bornes de recharge ;</li>
-                <li>savoir qui les utilise et qui a le droit de les utiliser ;</li>
-                <li>suivre la position des véhicules ;</li>
-                <li>suivre l’énergie consommée par les batteries.</li>
-              </ul>
-              <details class="photo"><summary>🖼️ Voir l’offre de VEV en image</summary><a href="images/vev-offre-fr.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/vev-offre-fr.jpg" alt="L’offre d’électrification de bout en bout de VEV" loading="lazy"></a><span class="photo-cap">L’offre d’électrification de bout en bout de VEV · Cliquer pour agrandir</span></details>
-            </li>
-            <li><strong>Les types de bornes :</strong> j’ai découvert deux types de prises (clique dessus pour voir une photo) :
-              <ul>
-                <li>la <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Type 2</button><span class="chip-pop plug-pop" role="status"><img src="images/type2.webp" alt="Prise Type 2" loading="lazy"><span class="plug-cap">Prise Type 2</span></span></span>, en courant alternatif (AC) ;</li>
-                <li>le <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Combo CCS2</button><span class="chip-pop plug-pop" role="status"><img src="images/ccs2.jpg" alt="Prise Combo CCS2" loading="lazy"><span class="plug-cap">Prise Combo CCS2</span></span></span>, en courant continu (DC), plus puissant.</li>
-              </ul>
-            </li>
-            <li><strong>Atelier maquette :</strong> j’ai découpé des feuilles qui ont servi de base à une maquette, puis on les a scotchées sur une planche. J’ai ensuite coupé des bandes LED à la bonne longueur, et on m’a expliqué le rôle des différents composants.
-              <details class="photo"><summary>📷 Voir la photo de la maquette</summary><a href="images/maquette.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/maquette.jpg" alt="Plan de la maquette, imprimé et scotché sur la planche" loading="lazy"></a><span class="photo-cap">Plan de la maquette, imprimé et scotché sur la planche · Cliquer pour agrandir</span></details>
-            </li>
-            <li><strong>Personnalisation de l’environnement :</strong> installation de l’extension GNOME Dash to Panel. Elle ajoute en bas de l’écran une barre des tâches comme sur Windows, avec les applications épinglées, les fenêtres ouvertes, l’horloge et les icônes système.
-              <details class="photo"><summary>📷 Voir mon poste de travail</summary><a href="images/poste.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/poste.jpg" alt="Mon poste de travail : l’écran avec la barre des tâches Dash to Panel en bas, et l’ordinateur portable sous Fedora" loading="lazy"></a><span class="photo-cap">Mon poste de travail : l’écran avec la barre des tâches Dash to Panel en bas, et l’ordinateur portable sous Fedora · Cliquer pour agrandir</span></details>
-            </li>
-          </ul>
-        </details>
-
-        <details class="day">
-          <summary><h3>Mardi 24 novembre</h3></summary>
-          <ul>
-            <li><strong>Comptes :</strong> fin de la configuration de GitHub et création d’un compte sur la plateforme VEV, qui me permet de voir l’état de tous les véhicules.</li>
-            <li><strong>Outils de développement :</strong> installation de VS Code depuis le terminal, puis de Claude.</li>
-            <li><strong>Projet personnel :</strong> avec Claude, j’ai créé un site web qui contient mon CV. J’y mettrai tout ce que je réalise pendant le stage.</li>
-            <li><strong>Projet GitHub :</strong> création du dépôt « stage-at-vev » sur GitHub, où je mets tout mon travail du stage. Avec Claude dans VS Code, on a initialisé Git (<code>git init</code>), ajouté les fichiers (<code>git add</code>), fait les commits (<code>git commit</code>), relié le dossier au dépôt (<code>git remote add origin</code>) et envoyé le code (<code>git push</code>). À chaque modification, je fais un nouveau commit et un push.</li>
-            <li><strong>Invitation d’un invité :</strong> j’ai ajouté une personne sur mon projet pour qu’elle puisse le voir et y participer : <em>Settings &gt; Collaborators &gt; Add people</em>, puis son nom d’utilisateur GitHub. La personne reçoit une invitation qu’elle doit accepter.</li>
-            <li><strong>Test d’une borne :</strong> on m’a montré comment vérifier qu’une borne de recharge fonctionne bien, en chargeant une voiture :
-              <ul>
-                <li>on passe un badge (ou on utilise l’application) pour autoriser la charge ;</li>
-                <li>on branche la voiture et on vérifie que la charge démarre ;</li>
-                <li>on suit la charge en direct sur la plateforme VEV (statut de la borne, puissance, énergie) ;</li>
-                <li>on arrête la charge et on vérifie que la borne se libère correctement.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Mercredi 25 novembre</h3></summary>
-          <ul>
-            <li><strong>Mise en ligne du site :</strong> j’ai activé GitHub Pages sur mon dépôt. Mon site est maintenant public et accessible à tout le monde sur Internet, à l’adresse <a href="https://barouf-elarif.github.io/stage-at-vev/" target="_blank" rel="noopener">barouf-elarif.github.io/stage-at-vev</a>.</li>
-            <li><strong>Site en trois langues :</strong> ajout de l’espagnol en plus du français et de l’anglais, avec des drapeaux en haut de la page pour changer de langue.</li>
-            <li><strong>Photos :</strong> ajout de photos des prises Type 2 et Combo CCS2 (elles s’affichent quand on clique sur le nom), du plan de la maquette et d’une image qui présente l’offre de VEV, que j’ai fait traduire en anglais et en espagnol.</li>
-            <li><strong>Liens :</strong> mon profil Duolingo, des pages Wikipédia pour mes jeux et animés préférés, et mon adresse mail VEV dans la partie Contact.</li>
-            <li><strong>Ce que j’ai appris pour la première fois :</strong>
-              <ul>
-                <li><strong>GitHub Pages :</strong> héberge mon site gratuitement, et chaque <code>git push</code> le met à jour.</li>
-                <li><strong>Commit et push :</strong> mon site ne se mettait pas à jour parce que j’avais fait le commit sans le push : le commit enregistre sur mon ordinateur, le push envoie sur GitHub.</li>
-                <li><strong>Le cache :</strong> après un push, je recharge avec <kbd>Ctrl</kbd> + <kbd>F5</kbd> pour voir la nouvelle version.</li>
-                <li><strong>Le poids des images :</strong> j’ai réduit la photo de la maquette de 3,4 Mo à 220 Ko pour que le site charge plus vite.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Jeudi 26 novembre</h3></summary>
-          <ul>
-            <li><strong>Maquette :</strong> j’ai continué la maquette en ajoutant des routes en 3D. On a posé les routes sur des supports en 3D faits spécialement pour la maquette, puis on les a collés sur la maquette avec du scratch.
-              <details class="photo"><summary>📷 Voir la photo des routes 3D</summary><a href="images/maquette-routes.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/maquette-routes.jpg" alt="Les routes 3D posées sur leurs supports, sur le plan de la maquette" loading="lazy"></a><span class="photo-cap">Les routes 3D posées sur leurs supports, sur le plan de la maquette · Cliquer pour agrandir</span></details>
-            </li>
-            <li><strong>Thèmes du site :</strong> ajout d’un menu pour changer l’apparence du site : 7 thèmes au choix : automatique, clair, sombre, et des thèmes de couleur (Éclipse, Violet, Vert et Orange).</li>
-            <li><strong>6 thèmes secrets :</strong> 4 thèmes inspirés de mes centres d’intérêt (Bloodborne, Astro’s Playroom, God of War Ragnarök, Échecs), à débloquer en résolvant des énigmes, et 2 thèmes de saison dans le menu (Halloween, et Noël avec de la neige animée), à débloquer en trouvant des objets cachés dans les autres thèmes.</li>
-            <li><strong>Version téléphone :</strong> sur téléphone, les parties du CV s’affichent en carrousel qu’on fait glisser, et la barre de navigation défile.</li>
-            <li><strong>Photo :</strong> ajout d’une photo de mon poste de travail dans la personnalisation de l’environnement.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Vendredi 27 novembre</h3></summary>
-          <ul>
-            <li><strong>Test d’une borne en extérieur :</strong> on a refait le test de charge d’une voiture, comme mardi, mais cette fois j’ai installé moi-même les câbles dehors et on a mis des protections par-dessus pour que personne ne marche dessus.
-              <details class="photo photo-carousel"><summary>📷 Voir les photos du test (8)</summary><div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du test de la borne"><div class="carousel-track"><figure class="carousel-slide"><a href="images/borne-27-disjoncteur.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-disjoncteur.jpg" alt="Le disjoncteur 63 A (PC 2) qui alimente la borne" loading="lazy"></a><figcaption>Le disjoncteur 63 A (PC 2) qui alimente la borne</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-prises.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-prises.jpg" alt="La prise industrielle PC 2 63 A sur laquelle on branche la borne" loading="lazy"></a><figcaption>La prise industrielle PC 2 63 A sur laquelle on branche la borne</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-protections.jpg" alt="On pose les protections sur les câbles, le long du trottoir" loading="lazy"></a><figcaption>On pose les protections sur les câbles, le long du trottoir</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections-2.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-protections-2.jpg" alt="Je mets les protections pour que personne ne marche sur les câbles" loading="lazy"></a><figcaption>Je mets les protections pour que personne ne marche sur les câbles</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-branchement.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-branchement.jpg" alt="Le connecteur CCS2 branché sur la voiture" loading="lazy"></a><figcaption>Le connecteur CCS2 branché sur la voiture</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-borne.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-ecran-borne.jpg" alt="L’écran de la borne : charge en cours en CCS Combo 2" loading="lazy"></a><figcaption>L’écran de la borne : charge en cours en CCS Combo 2</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-voiture.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-ecran-voiture.jpg" alt="Dans la voiture : la charge est bien détectée" loading="lazy"></a><figcaption>Dans la voiture : la charge est bien détectée</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-equipe.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-equipe.jpg" alt="Devant l’atelier, après le test" loading="lazy"></a><figcaption>Devant l’atelier, après le test</figcaption></figure></div><button type="button" class="carousel-btn carousel-prev" aria-label="Photo précédente">‹</button><button type="button" class="carousel-btn carousel-next" aria-label="Photo suivante">›</button><div class="carousel-dots"></div></div></details>
-            </li>
-            <li><strong>Claude Code :</strong> j’ai installé Claude Code, l’assistant de programmation d’Anthropic, directement dans le terminal avec une seule commande : <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Ensuite, je tape <code>claude</code> dans le dossier du site et je lui explique en français ce que je veux changer.</li>
-            <li><strong>Simulateur de recharge :</strong> nouvelle partie interactive du CV qui reprend les étapes du test de borne : passer le badge, brancher (Type 2 ou Combo CCS2), démarrer la charge, la suivre en direct et libérer la borne. On peut choisir la puissance de la borne (de 3,7 à 22 kW en Type 2, de 50 à 350 kW en CCS2), le prix est de 0,56 €/kWh, et un comparatif montre combien le même trajet aurait coûté en diesel, à la borne et à la maison, avec l’économie par mois et par an et le CO₂ évité.</li>
-            <li><strong>Photos du test :</strong> ajout d’un carrousel de 8 photos du test de la borne, avec les visages et les plaques d’immatriculation floutés.</li>
-            <li><strong>Nouveaux thèmes :</strong>
-              <ul>
-                <li><strong>Échecs Premium</strong> (or et argent) : poussière d’or, étincelles, sons, et un mini-échiquier qui rejoue trois parties célèbres : la partie de l’Opéra de Morphy (1858), l’Immortelle d’Anderssen (1851) et le mat de Légal (1750) ;</li>
-                <li>2 thèmes légendaires encore plus secrets : <strong>Palesang</strong> et <strong>God of War III</strong>, et un nouveau thème secret <strong>Slime Rancher</strong> avec son énigme ;</li>
-                <li>un laboratoire caché avec 15 thèmes en test (Duolingo, Chess, Néon, Rétro, Océan, Carnet, Espace, Sakura, Terminal, Volcan, Bonbon, Manga, VEV, Lego et Le Mur) ;</li>
-                <li>un bouton 🔓 à côté des drapeaux pour débloquer ou reverrouiller tous les thèmes d’un coup.</li>
-              </ul>
-            </li>
-            <li><strong>Corrections :</strong> un thème verrouillé ne réapparaît plus quand on recharge la page, et recharger la page ne renvoie plus au journal.</li>
-            <li><strong>Ce que j’ai appris :</strong> avant de publier des photos sur Internet, il faut flouter les visages des personnes (droit à l’image) et enlever les informations cachées dans les photos, comme la position GPS.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Lundi 30 novembre</h3></summary>
-          <ul>
-            <li><strong>Maquette :</strong> j’ai découpé de l’herbe artificielle à la bonne forme pour la rajouter sur la maquette, autour des routes.</li>
-            <li><strong>Simulateur de recharge amélioré :</strong>
-              <ul>
-                <li>choix de la voiture : Tesla (Model 3, Model Y, Model S) ou d’autres marques (Zoé, Mégane E-Tech, e-208, ID.3, MG4, Ioniq 5, EV6, 500e, Spring), et la voiture limite la puissance de la borne ;</li>
-                <li>on peut régler la batterie au départ, l’objectif de charge (la charge s’arrête toute seule) et les prix ;</li>
-                <li>comparatif avec le diesel et l’essence côte à côte : coût aux 100 km, économies par mois, par an et sur 5 ans, CO₂ évité, temps de charge pour chaque puissance de borne et prix de trajets (lycée, Marseille, Lyon, Paris) ;</li>
-                <li>tout est rangé dans des onglets pour que ce soit plus clair.</li>
-              </ul>
-            </li>
-            <li><strong>Échecs :</strong> des puzzles « Mat en 1 » et « Mat en 2 » à résoudre, et un bot contre qui on peut jouer, avec 3 niveaux (facile, moyen, difficile). Sur la page Centres d’intérêt, j’ai ajouté mon ouverture préférée (1. e4) et un puzzle que tout le monde peut faire.</li>
-            <li><strong>Centres d’intérêt :</strong> le genre de chaque jeu et de chaque animé (avec un lien vers Wikipédia), et ce que chacun de mes centres d’intérêt m’apporte.</li>
-            <li><strong>Thèmes secrets :</strong>
-              <ul>
-                <li>un mini-jeu dans chaque thème légendaire : la chasse (Palesang), le combat contre les dieux (God of War III), le ranch (Slime Rancher) et le sauvetage des bots (Astro Bot), avec une monnaie à gagner et une boutique ;</li>
-                <li>un nouveau thème secret <strong>Astro Bot</strong>, à débloquer en retrouvant 3 bots perdus cachés dans la page ;</li>
-                <li>des citations dans l’en-tête de chaque thème secret, et le Monstre clérical derrière les toits dans le thème Bloodborne ;</li>
-                <li>un bouton pour réinitialiser toute ma progression.</li>
-              </ul>
-            </li>
-            <li><strong>Version téléphone :</strong> le téléphone vibre quand on réussit un coup ou qu’on débloque un thème, et quand on le secoue, la citation change et le thème réagit.</li>
-            <li><strong>Ce que j’ai appris :</strong> Firefox garde ce qu’il y avait dans les champs d’une page quand on la recharge. Le menu « Voiture » du simulateur restait donc grisé après un rechargement. On l’a corrigé en ajoutant <code>autocomplete="off"</code> sur les champs.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Mardi 1er décembre</h3></summary>
-          <ul>
-            <li><strong>Slack :</strong> j’ai installé Slack, la messagerie de l’entreprise. Mon maître de stage a créé un canal rien que pour moi.</li>
-            <li><strong>Infos pour mon simulateur :</strong> j’ai demandé à tous les employés de VEV des informations sur leurs voitures (nom, moteur, puissance, consommation, type de carburant) pour comparer les voitures thermiques et électriques dans mon simulateur.</li>
-            <li><strong>Laboratoire :</strong> trois nouveaux thèmes en test : Eau, Lave, et Eau &amp; Lave. Le thème Océan devient Fond marin.</li>
-            <li><strong>God of War III :</strong> le décor de l’Olympe dans l’en-tête (montagne, temple doré, nuages et éclairs) et de vraies colonnes grecques sur les côtés de la page.</li>
-            <li><strong>Dark Souls III :</strong> nouveau thème secret, au même niveau que Palesang et God of War III, avec son mini-jeu : il faut esquiver les coups du boss au bon moment pour contre-attaquer.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Mercredi 2 décembre</h3></summary>
-          <ul>
-            <li><strong>Maquette :</strong> on a dénudé des petits fils électriques, c’est-à-dire enlevé la gaine en plastique au bout de chaque fil, pour pouvoir les brancher et les installer dans la maquette.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Jeudi 3 décembre</h3></summary>
-          <ul>
-            <li><strong>Nouveaux thèmes :</strong> Ninjago dans le laboratoire, et deux nouveaux thèmes secrets : <strong>Ghost of Tsushima</strong> (champ doré, torii et soleil couchant) et <strong>Lies of P</strong> (la ville de Krat la nuit, dans la brume).</li>
-            <li><strong>Échecs Premium :</strong> on peut maintenant jouer à deux sur le même écran, en plus de jouer contre le bot.</li>
-            <li><strong>Ghost of Tsushima :</strong> décors sur les côtés de la page : un temple, une grande montagne et des bambous.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Vendredi 4 décembre</h3></summary>
-          <ul>
-            <li><strong>Magnat de la Riviera :</strong> nouveau thème du laboratoire avec un jeu de plateau jouable :
-              <ul>
-                <li>on joue contre des bots, ou à plusieurs sur le même écran ;</li>
-                <li>un plateau de 32 cases, avec une cagnotte, des taxes, des bornes de recharge et des cartes ;</li>
-                <li>on choisit la durée de la partie : 30 tours, 60 tours ou sans limite.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Lundi 7 décembre</h3></summary>
-          <ul>
-            <li><strong>Simulateur de recharge :</strong> il a maintenant son propre site (electro-comparateur). Dans mon CV, il est remplacé par une carte avec un lien vers ce site.</li>
-            <li><strong>Icône du site :</strong> une prise de recharge Type 2 avec un éclair. Elle s’affiche dans l’onglet du navigateur et sur l’écran du téléphone quand on ajoute le site en raccourci.</li>
-            <li><strong>Version téléphone :</strong> en-tête plus compact, boutons plus faciles à toucher, et une barre en bas de l’écran pour passer à la partie précédente ou suivante du CV.</li>
-            <li><strong>Thèmes secrets :</strong>
-              <ul>
-                <li>Ghost of Tsushima : un samouraï au loin dans le champ, de la brume, des oiseaux, et le vent guide du jeu qui souffle quand on fait défiler la page ;</li>
-                <li>Lies of P : le grand Hôtel Krat dans l’en-tête, l’Ergo bleu qui flotte et une rue de Krat sur les côtés, qu’on descend comme un niveau du jeu.</li>
-              </ul>
-            </li>
-            <li><strong>Corrections :</strong> le thème choisi reste bien affiché quand on recharge la page, et les thèmes débloqués restent quand on passe d’une page du site à l’autre.</li>
-            <li><strong>Ce que j’ai appris :</strong> quand on ouvre le site depuis les fichiers de l’ordinateur, Firefox donne à chaque page sa propre mémoire (le <code>localStorage</code>). Ce qui est enregistré sur une page n’est donc pas connu par l’autre, alors qu’en ligne les deux pages partagent la même mémoire.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Mardi 8 décembre</h3></summary>
-          <ul>
-            <li><strong>Journal :</strong> seuls les jours sont affichés, et on clique sur un jour pour voir ce que j’ai fait.</li>
-            <li><strong>Thèmes secrets :</strong> <strong>Spider-Man</strong> devient le 8e thème secret (New York en plein jour, avec son énigme), et les portraits du Père Gascoigne et de Ludwig arrivent dans la chasse.</li>
-            <li><strong>Laboratoire :</strong> trois nouveaux thèmes (Demon’s Souls, Inazuma Eleven et d’autres) et cinq « évolutions » à tester : La Cité des Anneaux, Ghost of Yōtei, Lies of P : Overture, Symbiote et Miles Morales.</li>
-            <li><strong>Demon’s Souls :</strong> l’intérieur du Nexus d’après une image de référence, avec la statue suspendue, les cercles dorés et les cinq archipierres autour du cercle.</li>
-            <li><strong>Lies of P :</strong> des couleurs et un grain accordés aux images du jeu.</li>
-            <li><strong>Simulateur :</strong> il reprend maintenant les thèmes du CV, avec un menu pour les choisir.</li>
-            <li><strong>Ce que j’ai appris :</strong> pour qu’une image ressemble à son décor, il faut accorder ses couleurs et sa texture, pas seulement la poser dessus.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Mercredi 9 décembre</h3></summary>
-          <ul>
-            <li><strong>Simulateur :</strong> le comparateur et le simulateur sont séparés en deux sections (la ville, la voiture et les économies d’un côté ; la recharge, son coût et son temps de l’autre), et le simulateur passe en haut de la page avec son propre menu « Voiture à recharger ».</li>
-            <li><strong>Comparateur :</strong> chaque voiture électrique est comparée à sa jumelle thermique (par exemple la e-208 et la Peugeot 208 essence ou diesel), dont on utilise la consommation.</li>
-            <li><strong>Lies of P :</strong> le clown est retiré du thème.</li>
-            <li><strong>Ce que j’ai appris :</strong> comparer deux voitures n’a de sens que si elles sont vraiment similaires.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Jeudi 10 décembre</h3></summary>
-          <ul>
-            <li><strong>Simulateur :</strong> avec mon tuteur, on l’a simplifié et réorganisé : le titre est plus clair, la section « Ta voiture et où tu charges » disparaît et les champs de voiture personnalisée passent dans le simulateur.</li>
-            <li><strong>Réglages :</strong> l’objectif de charge est à 80 % par défaut, l’étape « Brancher » ne montre qu’un seul connecteur (celui du lieu choisi) et un bouton « Réinitialiser » remet tout à zéro en gardant la langue et le thème.</li>
-            <li><strong>Textes et pied de page :</strong> des mentions sans source sont supprimées, et le pied de page passe en trois blocs (l’auteur, le stage chez VEV, VEV-IQ).</li>
-            <li><strong>Ce que j’ai appris :</strong> simplifier, c’est enlever ce qui n’aide pas l’utilisateur et regrouper ce qui va ensemble.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Mercredi 16 décembre</h3></summary>
-          <ul>
-            <li><strong>Laboratoire :</strong> mes thèmes en test ne sont plus sur le site en ligne. Le flacon 🧪 et le laboratoire n’apparaissent que sur mon ordinateur (fichier ouvert en local ou localhost).</li>
-            <li><strong>Simulateur :</strong> les réglages affichent la fiche de la voiture choisie (batterie, consommation, autonomie, puissance de charge maximale en AC et en DC), et deux voitures BYD arrivent : la Dolphin et la Seal.</li>
-            <li><strong>Prises :</strong> la prise Combo CCS2 est toujours visible. Si on branche une prise qui ne va pas avec le lieu de charge, le simulateur passe tout seul au bon lieu (DC en ville ou borne publique AC).</li>
-            <li><strong>Sources :</strong> un lien « Voir les sources » sous le bandeau mène à la note des sources, qui est surlignée quand on y arrive.</li>
-            <li><strong>Présentation :</strong> préparation du plan d’une présentation du simulateur aux employés de VEV, prévue la semaine prochaine.</li>
-            <li><strong>Ce que j’ai appris :</strong> ce qui est encore en test doit rester chez moi, et seul ce qui est terminé doit être publié.</li>
-          </ul>
-        </details>
+        <div class="week">
+          <h3 class="week-title">Semaine 1 <span class="week-dates">23 – 27 novembre</span></h3>
+          <details class="day">
+            <summary><h3>Lundi 23 novembre</h3></summary>
+            <ul>
+              <li><strong>Mise en place des comptes :</strong> création de mon adresse mail VEV et de mon compte GitHub.</li>
+              <li><strong>Installation du poste de travail :</strong> installation de Linux Fedora 44 sur l’ordinateur qu’on m’a prêté. J’ai démarré depuis une clé USB en passant par le BIOS.</li>
+              <li><strong>Navigateur :</strong> installation de Google Chrome depuis la logithèque de Fedora (l’application « Logiciels »), qui permet d’installer des programmes sans passer par le terminal.</li>
+              <li><strong>Découverte de l’entreprise :</strong> VEV développe des logiciels de gestion pour la recharge de véhicules électriques. Ils permettent notamment de :
+                <ul>
+                  <li>localiser les bornes de recharge ;</li>
+                  <li>savoir qui les utilise et qui a le droit de les utiliser ;</li>
+                  <li>suivre la position des véhicules ;</li>
+                  <li>suivre l’énergie consommée par les batteries.</li>
+                </ul>
+                <details class="photo"><summary>🖼️ Voir l’offre de VEV en image</summary><a href="images/vev-offre-fr.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/vev-offre-fr.jpg" alt="L’offre d’électrification de bout en bout de VEV" loading="lazy"></a><span class="photo-cap">L’offre d’électrification de bout en bout de VEV · Cliquer pour agrandir</span></details>
+              </li>
+              <li><strong>Les types de bornes :</strong> j’ai découvert deux types de prises (clique dessus pour voir une photo) :
+                <ul>
+                  <li>la <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Type 2</button><span class="chip-pop plug-pop" role="status"><img src="images/type2.webp" alt="Prise Type 2" loading="lazy"><span class="plug-cap">Prise Type 2</span></span></span>, en courant alternatif (AC) ;</li>
+                  <li>le <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Combo CCS2</button><span class="chip-pop plug-pop" role="status"><img src="images/ccs2.jpg" alt="Prise Combo CCS2" loading="lazy"><span class="plug-cap">Prise Combo CCS2</span></span></span>, en courant continu (DC), plus puissant.</li>
+                </ul>
+              </li>
+              <li><strong>Atelier maquette :</strong> j’ai découpé des feuilles qui ont servi de base à une maquette, puis on les a scotchées sur une planche. J’ai ensuite coupé des bandes LED à la bonne longueur, et on m’a expliqué le rôle des différents composants.
+                <details class="photo"><summary>📷 Voir la photo de la maquette</summary><a href="images/maquette.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/maquette.jpg" alt="Plan de la maquette, imprimé et scotché sur la planche" loading="lazy"></a><span class="photo-cap">Plan de la maquette, imprimé et scotché sur la planche · Cliquer pour agrandir</span></details>
+              </li>
+              <li><strong>Personnalisation de l’environnement :</strong> installation de l’extension GNOME Dash to Panel. Elle ajoute en bas de l’écran une barre des tâches comme sur Windows, avec les applications épinglées, les fenêtres ouvertes, l’horloge et les icônes système.
+                <details class="photo"><summary>📷 Voir mon poste de travail</summary><a href="images/poste.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/poste.jpg" alt="Mon poste de travail : l’écran avec la barre des tâches Dash to Panel en bas, et l’ordinateur portable sous Fedora" loading="lazy"></a><span class="photo-cap">Mon poste de travail : l’écran avec la barre des tâches Dash to Panel en bas, et l’ordinateur portable sous Fedora · Cliquer pour agrandir</span></details>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Mardi 24 novembre</h3></summary>
+            <ul>
+              <li><strong>Comptes :</strong> fin de la configuration de GitHub et création d’un compte sur la plateforme VEV, qui me permet de voir l’état de tous les véhicules.</li>
+              <li><strong>Outils de développement :</strong> installation de VS Code depuis le terminal, puis de Claude.</li>
+              <li><strong>Projet personnel :</strong> avec Claude, j’ai créé un site web qui contient mon CV. J’y mettrai tout ce que je réalise pendant le stage.</li>
+              <li><strong>Projet GitHub :</strong> création du dépôt « stage-at-vev » sur GitHub, où je mets tout mon travail du stage. Avec Claude dans VS Code, on a initialisé Git (<code>git init</code>), ajouté les fichiers (<code>git add</code>), fait les commits (<code>git commit</code>), relié le dossier au dépôt (<code>git remote add origin</code>) et envoyé le code (<code>git push</code>). À chaque modification, je fais un nouveau commit et un push.</li>
+              <li><strong>Invitation d’un invité :</strong> j’ai ajouté une personne sur mon projet pour qu’elle puisse le voir et y participer : <em>Settings &gt; Collaborators &gt; Add people</em>, puis son nom d’utilisateur GitHub. La personne reçoit une invitation qu’elle doit accepter.</li>
+              <li><strong>Test d’une borne :</strong> on m’a montré comment vérifier qu’une borne de recharge fonctionne bien, en chargeant une voiture :
+                <ul>
+                  <li>on passe un badge (ou on utilise l’application) pour autoriser la charge ;</li>
+                  <li>on branche la voiture et on vérifie que la charge démarre ;</li>
+                  <li>on suit la charge en direct sur la plateforme VEV (statut de la borne, puissance, énergie) ;</li>
+                  <li>on arrête la charge et on vérifie que la borne se libère correctement.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Mercredi 25 novembre</h3></summary>
+            <ul>
+              <li><strong>Mise en ligne du site :</strong> j’ai activé GitHub Pages sur mon dépôt. Mon site est maintenant public et accessible à tout le monde sur Internet, à l’adresse <a href="https://barouf-elarif.github.io/stage-at-vev/" target="_blank" rel="noopener">barouf-elarif.github.io/stage-at-vev</a>.</li>
+              <li><strong>Site en trois langues :</strong> ajout de l’espagnol en plus du français et de l’anglais, avec des drapeaux en haut de la page pour changer de langue.</li>
+              <li><strong>Photos :</strong> ajout de photos des prises Type 2 et Combo CCS2 (elles s’affichent quand on clique sur le nom), du plan de la maquette et d’une image qui présente l’offre de VEV, que j’ai fait traduire en anglais et en espagnol.</li>
+              <li><strong>Liens :</strong> mon profil Duolingo, des pages Wikipédia pour mes jeux et animés préférés, et mon adresse mail VEV dans la partie Contact.</li>
+              <li><strong>Ce que j’ai appris pour la première fois :</strong>
+                <ul>
+                  <li><strong>GitHub Pages :</strong> héberge mon site gratuitement, et chaque <code>git push</code> le met à jour.</li>
+                  <li><strong>Commit et push :</strong> mon site ne se mettait pas à jour parce que j’avais fait le commit sans le push : le commit enregistre sur mon ordinateur, le push envoie sur GitHub.</li>
+                  <li><strong>Le cache :</strong> après un push, je recharge avec <kbd>Ctrl</kbd> + <kbd>F5</kbd> pour voir la nouvelle version.</li>
+                  <li><strong>Le poids des images :</strong> j’ai réduit la photo de la maquette de 3,4 Mo à 220 Ko pour que le site charge plus vite.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Jeudi 26 novembre</h3></summary>
+            <ul>
+              <li><strong>Maquette :</strong> j’ai continué la maquette en ajoutant des routes en 3D. On a posé les routes sur des supports en 3D faits spécialement pour la maquette, puis on les a collés sur la maquette avec du scratch.
+                <details class="photo"><summary>📷 Voir la photo des routes 3D</summary><a href="images/maquette-routes.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/maquette-routes.jpg" alt="Les routes 3D posées sur leurs supports, sur le plan de la maquette" loading="lazy"></a><span class="photo-cap">Les routes 3D posées sur leurs supports, sur le plan de la maquette · Cliquer pour agrandir</span></details>
+              </li>
+              <li><strong>Thèmes du site :</strong> ajout d’un menu pour changer l’apparence du site : 7 thèmes au choix : automatique, clair, sombre, et des thèmes de couleur (Éclipse, Violet, Vert et Orange).</li>
+              <li><strong>6 thèmes secrets :</strong> 4 thèmes inspirés de mes centres d’intérêt (Bloodborne, Astro’s Playroom, God of War Ragnarök, Échecs), à débloquer en résolvant des énigmes, et 2 thèmes de saison dans le menu (Halloween, et Noël avec de la neige animée), à débloquer en trouvant des objets cachés dans les autres thèmes.</li>
+              <li><strong>Version téléphone :</strong> sur téléphone, les parties du CV s’affichent en carrousel qu’on fait glisser, et la barre de navigation défile.</li>
+              <li><strong>Photo :</strong> ajout d’une photo de mon poste de travail dans la personnalisation de l’environnement.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Vendredi 27 novembre</h3></summary>
+            <ul>
+              <li><strong>Test d’une borne en extérieur :</strong> on a refait le test de charge d’une voiture, comme mardi, mais cette fois j’ai installé moi-même les câbles dehors et on a mis des protections par-dessus pour que personne ne marche dessus.
+                <details class="photo photo-carousel"><summary>📷 Voir les photos du test (8)</summary><div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du test de la borne"><div class="carousel-track"><figure class="carousel-slide"><a href="images/borne-27-disjoncteur.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-disjoncteur.jpg" alt="Le disjoncteur 63 A (PC 2) qui alimente la borne" loading="lazy"></a><figcaption>Le disjoncteur 63 A (PC 2) qui alimente la borne</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-prises.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-prises.jpg" alt="La prise industrielle PC 2 63 A sur laquelle on branche la borne" loading="lazy"></a><figcaption>La prise industrielle PC 2 63 A sur laquelle on branche la borne</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-protections.jpg" alt="On pose les protections sur les câbles, le long du trottoir" loading="lazy"></a><figcaption>On pose les protections sur les câbles, le long du trottoir</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections-2.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-protections-2.jpg" alt="Je mets les protections pour que personne ne marche sur les câbles" loading="lazy"></a><figcaption>Je mets les protections pour que personne ne marche sur les câbles</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-branchement.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-branchement.jpg" alt="Le connecteur CCS2 branché sur la voiture" loading="lazy"></a><figcaption>Le connecteur CCS2 branché sur la voiture</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-borne.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-ecran-borne.jpg" alt="L’écran de la borne : charge en cours en CCS Combo 2" loading="lazy"></a><figcaption>L’écran de la borne : charge en cours en CCS Combo 2</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-voiture.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-ecran-voiture.jpg" alt="Dans la voiture : la charge est bien détectée" loading="lazy"></a><figcaption>Dans la voiture : la charge est bien détectée</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-equipe.jpg" target="_blank" rel="noopener" title="Cliquer pour agrandir"><img src="images/borne-27-equipe.jpg" alt="Devant l’atelier, après le test" loading="lazy"></a><figcaption>Devant l’atelier, après le test</figcaption></figure></div><button type="button" class="carousel-btn carousel-prev" aria-label="Photo précédente">‹</button><button type="button" class="carousel-btn carousel-next" aria-label="Photo suivante">›</button><div class="carousel-dots"></div></div></details>
+              </li>
+              <li><strong>Claude Code :</strong> j’ai installé Claude Code, l’assistant de programmation d’Anthropic, directement dans le terminal avec une seule commande : <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Ensuite, je tape <code>claude</code> dans le dossier du site et je lui explique en français ce que je veux changer.</li>
+              <li><strong>Simulateur de recharge :</strong> nouvelle partie interactive du CV qui reprend les étapes du test de borne : passer le badge, brancher (Type 2 ou Combo CCS2), démarrer la charge, la suivre en direct et libérer la borne. On peut choisir la puissance de la borne (de 3,7 à 22 kW en Type 2, de 50 à 350 kW en CCS2), le prix est de 0,56 €/kWh, et un comparatif montre combien le même trajet aurait coûté en diesel, à la borne et à la maison, avec l’économie par mois et par an et le CO₂ évité.</li>
+              <li><strong>Photos du test :</strong> ajout d’un carrousel de 8 photos du test de la borne, avec les visages et les plaques d’immatriculation floutés.</li>
+              <li><strong>Nouveaux thèmes :</strong>
+                <ul>
+                  <li><strong>Échecs Premium</strong> (or et argent) : poussière d’or, étincelles, sons, et un mini-échiquier qui rejoue trois parties célèbres : la partie de l’Opéra de Morphy (1858), l’Immortelle d’Anderssen (1851) et le mat de Légal (1750) ;</li>
+                  <li>2 thèmes légendaires encore plus secrets : <strong>Palesang</strong> et <strong>God of War III</strong>, et un nouveau thème secret <strong>Slime Rancher</strong> avec son énigme ;</li>
+                  <li>un laboratoire caché avec 15 thèmes en test (Duolingo, Chess, Néon, Rétro, Océan, Carnet, Espace, Sakura, Terminal, Volcan, Bonbon, Manga, VEV, Lego et Le Mur) ;</li>
+                  <li>un bouton 🔓 à côté des drapeaux pour débloquer ou reverrouiller tous les thèmes d’un coup.</li>
+                </ul>
+              </li>
+              <li><strong>Corrections :</strong> un thème verrouillé ne réapparaît plus quand on recharge la page, et recharger la page ne renvoie plus au journal.</li>
+              <li><strong>Ce que j’ai appris :</strong> avant de publier des photos sur Internet, il faut flouter les visages des personnes (droit à l’image) et enlever les informations cachées dans les photos, comme la position GPS.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Semaine 2 <span class="week-dates">30 novembre – 4 décembre</span></h3>
+          <details class="day">
+            <summary><h3>Lundi 30 novembre</h3></summary>
+            <ul>
+              <li><strong>Maquette :</strong> j’ai découpé de l’herbe artificielle à la bonne forme pour la rajouter sur la maquette, autour des routes.</li>
+              <li><strong>Simulateur de recharge amélioré :</strong>
+                <ul>
+                  <li>choix de la voiture : Tesla (Model 3, Model Y, Model S) ou d’autres marques (Zoé, Mégane E-Tech, e-208, ID.3, MG4, Ioniq 5, EV6, 500e, Spring), et la voiture limite la puissance de la borne ;</li>
+                  <li>on peut régler la batterie au départ, l’objectif de charge (la charge s’arrête toute seule) et les prix ;</li>
+                  <li>comparatif avec le diesel et l’essence côte à côte : coût aux 100 km, économies par mois, par an et sur 5 ans, CO₂ évité, temps de charge pour chaque puissance de borne et prix de trajets (lycée, Marseille, Lyon, Paris) ;</li>
+                  <li>tout est rangé dans des onglets pour que ce soit plus clair.</li>
+                </ul>
+              </li>
+              <li><strong>Échecs :</strong> des puzzles « Mat en 1 » et « Mat en 2 » à résoudre, et un bot contre qui on peut jouer, avec 3 niveaux (facile, moyen, difficile). Sur la page Centres d’intérêt, j’ai ajouté mon ouverture préférée (1. e4) et un puzzle que tout le monde peut faire.</li>
+              <li><strong>Centres d’intérêt :</strong> le genre de chaque jeu et de chaque animé (avec un lien vers Wikipédia), et ce que chacun de mes centres d’intérêt m’apporte.</li>
+              <li><strong>Thèmes secrets :</strong>
+                <ul>
+                  <li>un mini-jeu dans chaque thème légendaire : la chasse (Palesang), le combat contre les dieux (God of War III), le ranch (Slime Rancher) et le sauvetage des bots (Astro Bot), avec une monnaie à gagner et une boutique ;</li>
+                  <li>un nouveau thème secret <strong>Astro Bot</strong>, à débloquer en retrouvant 3 bots perdus cachés dans la page ;</li>
+                  <li>des citations dans l’en-tête de chaque thème secret, et le Monstre clérical derrière les toits dans le thème Bloodborne ;</li>
+                  <li>un bouton pour réinitialiser toute ma progression.</li>
+                </ul>
+              </li>
+              <li><strong>Version téléphone :</strong> le téléphone vibre quand on réussit un coup ou qu’on débloque un thème, et quand on le secoue, la citation change et le thème réagit.</li>
+              <li><strong>Ce que j’ai appris :</strong> Firefox garde ce qu’il y avait dans les champs d’une page quand on la recharge. Le menu « Voiture » du simulateur restait donc grisé après un rechargement. On l’a corrigé en ajoutant <code>autocomplete="off"</code> sur les champs.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Mardi 1er décembre</h3></summary>
+            <ul>
+              <li><strong>Slack :</strong> j’ai installé Slack, la messagerie de l’entreprise. Mon maître de stage a créé un canal rien que pour moi.</li>
+              <li><strong>Infos pour mon simulateur :</strong> j’ai demandé à tous les employés de VEV des informations sur leurs voitures (nom, moteur, puissance, consommation, type de carburant) pour comparer les voitures thermiques et électriques dans mon simulateur.</li>
+              <li><strong>Laboratoire :</strong> trois nouveaux thèmes en test : Eau, Lave, et Eau &amp; Lave. Le thème Océan devient Fond marin.</li>
+              <li><strong>God of War III :</strong> le décor de l’Olympe dans l’en-tête (montagne, temple doré, nuages et éclairs) et de vraies colonnes grecques sur les côtés de la page.</li>
+              <li><strong>Dark Souls III :</strong> nouveau thème secret, au même niveau que Palesang et God of War III, avec son mini-jeu : il faut esquiver les coups du boss au bon moment pour contre-attaquer.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Mercredi 2 décembre</h3></summary>
+            <ul>
+              <li><strong>Maquette :</strong> on a dénudé des petits fils électriques, c’est-à-dire enlevé la gaine en plastique au bout de chaque fil, pour pouvoir les brancher et les installer dans la maquette.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Jeudi 3 décembre</h3></summary>
+            <ul>
+              <li><strong>Nouveaux thèmes :</strong> Ninjago dans le laboratoire, et deux nouveaux thèmes secrets : <strong>Ghost of Tsushima</strong> (champ doré, torii et soleil couchant) et <strong>Lies of P</strong> (la ville de Krat la nuit, dans la brume).</li>
+              <li><strong>Échecs Premium :</strong> on peut maintenant jouer à deux sur le même écran, en plus de jouer contre le bot.</li>
+              <li><strong>Ghost of Tsushima :</strong> décors sur les côtés de la page : un temple, une grande montagne et des bambous.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Vendredi 4 décembre</h3></summary>
+            <ul>
+              <li><strong>Magnat de la Riviera :</strong> nouveau thème du laboratoire avec un jeu de plateau jouable :
+                <ul>
+                  <li>on joue contre des bots, ou à plusieurs sur le même écran ;</li>
+                  <li>un plateau de 32 cases, avec une cagnotte, des taxes, des bornes de recharge et des cartes ;</li>
+                  <li>on choisit la durée de la partie : 30 tours, 60 tours ou sans limite.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Semaine 3 <span class="week-dates">7 – 11 décembre</span></h3>
+          <details class="day">
+            <summary><h3>Lundi 7 décembre</h3></summary>
+            <ul>
+              <li><strong>Simulateur de recharge :</strong> il a maintenant son propre site (electro-comparateur). Dans mon CV, il est remplacé par une carte avec un lien vers ce site.</li>
+              <li><strong>Icône du site :</strong> une prise de recharge Type 2 avec un éclair. Elle s’affiche dans l’onglet du navigateur et sur l’écran du téléphone quand on ajoute le site en raccourci.</li>
+              <li><strong>Version téléphone :</strong> en-tête plus compact, boutons plus faciles à toucher, et une barre en bas de l’écran pour passer à la partie précédente ou suivante du CV.</li>
+              <li><strong>Thèmes secrets :</strong>
+                <ul>
+                  <li>Ghost of Tsushima : un samouraï au loin dans le champ, de la brume, des oiseaux, et le vent guide du jeu qui souffle quand on fait défiler la page ;</li>
+                  <li>Lies of P : le grand Hôtel Krat dans l’en-tête, l’Ergo bleu qui flotte et une rue de Krat sur les côtés, qu’on descend comme un niveau du jeu.</li>
+                </ul>
+              </li>
+              <li><strong>Corrections :</strong> le thème choisi reste bien affiché quand on recharge la page, et les thèmes débloqués restent quand on passe d’une page du site à l’autre.</li>
+              <li><strong>Ce que j’ai appris :</strong> quand on ouvre le site depuis les fichiers de l’ordinateur, Firefox donne à chaque page sa propre mémoire (le <code>localStorage</code>). Ce qui est enregistré sur une page n’est donc pas connu par l’autre, alors qu’en ligne les deux pages partagent la même mémoire.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Mardi 8 décembre</h3></summary>
+            <ul>
+              <li><strong>Journal :</strong> seuls les jours sont affichés, et on clique sur un jour pour voir ce que j’ai fait.</li>
+              <li><strong>Thèmes secrets :</strong> <strong>Spider-Man</strong> devient le 8e thème secret (New York en plein jour, avec son énigme), et les portraits du Père Gascoigne et de Ludwig arrivent dans la chasse.</li>
+              <li><strong>Laboratoire :</strong> trois nouveaux thèmes (Demon’s Souls, Inazuma Eleven et d’autres) et cinq « évolutions » à tester : La Cité des Anneaux, Ghost of Yōtei, Lies of P : Overture, Symbiote et Miles Morales.</li>
+              <li><strong>Demon’s Souls :</strong> l’intérieur du Nexus d’après une image de référence, avec la statue suspendue, les cercles dorés et les cinq archipierres autour du cercle.</li>
+              <li><strong>Lies of P :</strong> des couleurs et un grain accordés aux images du jeu.</li>
+              <li><strong>Simulateur :</strong> il reprend maintenant les thèmes du CV, avec un menu pour les choisir.</li>
+              <li><strong>Ce que j’ai appris :</strong> pour qu’une image ressemble à son décor, il faut accorder ses couleurs et sa texture, pas seulement la poser dessus.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Mercredi 9 décembre</h3></summary>
+            <ul>
+              <li><strong>Simulateur :</strong> le comparateur et le simulateur sont séparés en deux sections (la ville, la voiture et les économies d’un côté ; la recharge, son coût et son temps de l’autre), et le simulateur passe en haut de la page avec son propre menu « Voiture à recharger ».</li>
+              <li><strong>Comparateur :</strong> chaque voiture électrique est comparée à sa jumelle thermique (par exemple la e-208 et la Peugeot 208 essence ou diesel), dont on utilise la consommation.</li>
+              <li><strong>Lies of P :</strong> le clown est retiré du thème.</li>
+              <li><strong>Ce que j’ai appris :</strong> comparer deux voitures n’a de sens que si elles sont vraiment similaires.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Jeudi 10 décembre</h3></summary>
+            <ul>
+              <li><strong>Simulateur :</strong> avec mon tuteur, on l’a simplifié et réorganisé : le titre est plus clair, la section « Ta voiture et où tu charges » disparaît et les champs de voiture personnalisée passent dans le simulateur.</li>
+              <li><strong>Réglages :</strong> l’objectif de charge est à 80 % par défaut, l’étape « Brancher » ne montre qu’un seul connecteur (celui du lieu choisi) et un bouton « Réinitialiser » remet tout à zéro en gardant la langue et le thème.</li>
+              <li><strong>Textes et pied de page :</strong> des mentions sans source sont supprimées, et le pied de page passe en trois blocs (l’auteur, le stage chez VEV, VEV-IQ).</li>
+              <li><strong>Ce que j’ai appris :</strong> simplifier, c’est enlever ce qui n’aide pas l’utilisateur et regrouper ce qui va ensemble.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Semaine 4 <span class="week-dates">14 – 18 décembre</span></h3>
+          <details class="day">
+            <summary><h3>Mercredi 16 décembre</h3></summary>
+            <ul>
+              <li><strong>Laboratoire :</strong> mes thèmes en test ne sont plus sur le site en ligne. Le flacon 🧪 et le laboratoire n’apparaissent que sur mon ordinateur (fichier ouvert en local ou localhost).</li>
+              <li><strong>Simulateur :</strong> les réglages affichent la fiche de la voiture choisie (batterie, consommation, autonomie, puissance de charge maximale en AC et en DC), et deux voitures BYD arrivent : la Dolphin et la Seal.</li>
+              <li><strong>Prises :</strong> la prise Combo CCS2 est toujours visible. Si on branche une prise qui ne va pas avec le lieu de charge, le simulateur passe tout seul au bon lieu (DC en ville ou borne publique AC).</li>
+              <li><strong>Sources :</strong> un lien « Voir les sources » sous le bandeau mène à la note des sources, qui est surlignée quand on y arrive.</li>
+              <li><strong>Présentation :</strong> préparation du plan d’une présentation du simulateur aux employés de VEV, prévue la semaine prochaine.</li>
+              <li><strong>Ce que j’ai appris :</strong> ce qui est encore en test doit rester chez moi, et seul ce qui est terminé doit être publié.</li>
+            </ul>
+          </details>
+        </div>
       </div>
 
       <!-- ===== English version ===== -->
       <div data-lang="en">
-        <details class="day">
-          <summary><h3>Monday, November 23</h3></summary>
-          <ul>
-            <li><strong>Account setup:</strong> created my VEV email address and my GitHub account.</li>
-            <li><strong>Workstation setup:</strong> installed Linux Fedora 44 on the computer I was lent. I booted from a USB stick through the BIOS.</li>
-            <li><strong>Web browser:</strong> installed Google Chrome from the Fedora software center (the “Software” app), which lets you install programs without using the terminal.</li>
-            <li><strong>Discovering the company:</strong> VEV develops management software for electric vehicle charging. It makes it possible to:
-              <ul>
-                <li>locate charging stations;</li>
-                <li>know who uses them and who is allowed to use them;</li>
-                <li>track vehicle locations;</li>
-                <li>monitor the energy consumed by the batteries.</li>
-              </ul>
-              <details class="photo"><summary>🖼️ See VEV’s offer in a picture</summary><a href="images/vev-offre-en.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/vev-offre-en.jpg" alt="VEV’s end-to-end electrification offer" loading="lazy"></a><span class="photo-cap">VEV’s end-to-end electrification offer · Click to enlarge</span></details>
-            </li>
-            <li><strong>Charger types:</strong> I learned about two types of connectors (click one to see a photo):
-              <ul>
-                <li><span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Type 2</button><span class="chip-pop plug-pop" role="status"><img src="images/type2.webp" alt="Type 2 connector" loading="lazy"><span class="plug-cap">Type 2 connector</span></span></span>, alternating current (AC);</li>
-                <li><span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Combo CCS2</button><span class="chip-pop plug-pop" role="status"><img src="images/ccs2.jpg" alt="Combo CCS2 connector" loading="lazy"><span class="plug-cap">Combo CCS2 connector</span></span></span>, direct current (DC), more powerful.</li>
-              </ul>
-            </li>
-            <li><strong>Model workshop:</strong> I cut out sheets that served as the base for a model, then we taped them onto a board. I then cut LED strips to the right length, and the role of the different components was explained to me.
-              <details class="photo"><summary>📷 See a photo of the model</summary><a href="images/maquette.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/maquette.jpg" alt="Plan of the model, printed and taped onto the board" loading="lazy"></a><span class="photo-cap">Plan of the model, printed and taped onto the board · Click to enlarge</span></details>
-            </li>
-            <li><strong>Customizing the desktop:</strong> installed the GNOME extension Dash to Panel. It adds a Windows-style taskbar at the bottom of the screen, with pinned apps, open windows, the clock and system icons.
-              <details class="photo"><summary>📷 See my workstation</summary><a href="images/poste.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/poste.jpg" alt="My workstation: the screen with the Dash to Panel taskbar at the bottom, and the laptop running Fedora" loading="lazy"></a><span class="photo-cap">My workstation: the screen with the Dash to Panel taskbar at the bottom, and the laptop running Fedora · Click to enlarge</span></details>
-            </li>
-          </ul>
-        </details>
-
-        <details class="day">
-          <summary><h3>Tuesday, November 24</h3></summary>
-          <ul>
-            <li><strong>Accounts:</strong> finished setting up GitHub and created an account on the VEV platform, which lets me see the status of all vehicles.</li>
-            <li><strong>Development tools:</strong> installed VS Code from the terminal, then Claude.</li>
-            <li><strong>Personal project:</strong> with Claude, I built a website containing my CV. I will add everything I do during the internship to it.</li>
-            <li><strong>GitHub project:</strong> created the “stage-at-vev” repository on GitHub, where I keep all my internship work. With Claude in VS Code, we initialized Git (<code>git init</code>), added the files (<code>git add</code>), made commits (<code>git commit</code>), linked the folder to the repository (<code>git remote add origin</code>) and pushed the code (<code>git push</code>). After each change, I make a new commit and push it.</li>
-            <li><strong>Inviting a guest:</strong> I added a person to my project so they can see it and contribute: <em>Settings &gt; Collaborators &gt; Add people</em>, then their GitHub username. The person receives an invitation they have to accept.</li>
-            <li><strong>Testing a charger:</strong> I was shown how to check that a charging station works properly, by charging a car:
-              <ul>
-                <li>you swipe a badge (or use the app) to authorize the charge;</li>
-                <li>you plug in the car and check that charging starts;</li>
-                <li>you follow the charge live on the VEV platform (charger status, power, energy);</li>
-                <li>you stop the charge and check that the charger is released properly.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Wednesday, November 25</h3></summary>
-          <ul>
-            <li><strong>Publishing the website:</strong> I enabled GitHub Pages on my repository. My website is now public and anyone can see it on the Internet at <a href="https://barouf-elarif.github.io/stage-at-vev/" target="_blank" rel="noopener">barouf-elarif.github.io/stage-at-vev</a>.</li>
-            <li><strong>A website in three languages:</strong> added Spanish alongside French and English, with flags at the top of the page to switch language.</li>
-            <li><strong>Pictures:</strong> added photos of the Type 2 and Combo CCS2 connectors (they appear when you click the name), the plan of the model, and a picture presenting VEV’s offer, which I had translated into English and Spanish.</li>
-            <li><strong>Links:</strong> my Duolingo profile, Wikipedia pages for my favourite games and anime, and my VEV email address in the Contact section.</li>
-            <li><strong>What I learned for the first time:</strong>
-              <ul>
-                <li><strong>GitHub Pages:</strong> hosts my website for free, and each <code>git push</code> updates it.</li>
-                <li><strong>Commit and push:</strong> my site wasn’t updating because I had committed without pushing: a commit saves on my computer, a push sends to GitHub.</li>
-                <li><strong>The cache:</strong> after a push, I reload with <kbd>Ctrl</kbd> + <kbd>F5</kbd> to see the new version.</li>
-                <li><strong>Image size:</strong> I shrank the model photo from 3.4 MB to 220 KB so the site loads faster.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Thursday, November 26</h3></summary>
-          <ul>
-            <li><strong>Model:</strong> I kept working on the model by adding 3D roads. We placed the roads on 3D supports made especially for the model, then attached them to the model with Velcro.
-              <details class="photo"><summary>📷 See a photo of the 3D roads</summary><a href="images/maquette-routes.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/maquette-routes.jpg" alt="The 3D roads on their supports, on the plan of the model" loading="lazy"></a><span class="photo-cap">The 3D roads on their supports, on the plan of the model · Click to enlarge</span></details>
-            </li>
-            <li><strong>Website themes:</strong> added a menu to change how the site looks: 7 themes to choose from: automatic, light, dark, and colour themes (Eclipse, Purple, Green and Orange).</li>
-            <li><strong>6 secret themes:</strong> 4 themes inspired by my interests (Bloodborne, Astro’s Playroom, God of War Ragnarök, Chess), unlocked by solving riddles, and 2 seasonal themes in the menu (Halloween, and Christmas with animated snow), unlocked by finding objects hidden in the other themes.</li>
-            <li><strong>Phone version:</strong> on a phone, the parts of the CV are shown in a carousel you can swipe, and the navigation bar scrolls.</li>
-            <li><strong>Picture:</strong> added a photo of my workstation in the desktop customization section.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Friday, November 27</h3></summary>
-          <ul>
-            <li><strong>Testing a charger outdoors:</strong> we did the car charging test again, like on Tuesday, but this time I set up the cables outside myself and we put covers over them so that nobody walks on them.
-              <details class="photo photo-carousel"><summary>📷 See photos of the test (8)</summary><div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos of the charger test"><div class="carousel-track"><figure class="carousel-slide"><a href="images/borne-27-disjoncteur.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-disjoncteur.jpg" alt="The 63 A circuit breaker (PC 2) that powers the charger" loading="lazy"></a><figcaption>The 63 A circuit breaker (PC 2) that powers the charger</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-prises.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-prises.jpg" alt="The PC 2 63 A industrial socket the charger is plugged into" loading="lazy"></a><figcaption>The PC 2 63 A industrial socket the charger is plugged into</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-protections.jpg" alt="Laying covers over the cables along the path" loading="lazy"></a><figcaption>Laying covers over the cables along the path</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections-2.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-protections-2.jpg" alt="I put the covers on so that nobody walks on the cables" loading="lazy"></a><figcaption>I put the covers on so that nobody walks on the cables</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-branchement.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-branchement.jpg" alt="The CCS2 connector plugged into the car" loading="lazy"></a><figcaption>The CCS2 connector plugged into the car</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-borne.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-ecran-borne.jpg" alt="The charger’s screen: CCS Combo 2 charging in progress" loading="lazy"></a><figcaption>The charger’s screen: CCS Combo 2 charging in progress</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-voiture.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-ecran-voiture.jpg" alt="Inside the car: charging is detected" loading="lazy"></a><figcaption>Inside the car: charging is detected</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-equipe.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-equipe.jpg" alt="In front of the workshop, after the test" loading="lazy"></a><figcaption>In front of the workshop, after the test</figcaption></figure></div><button type="button" class="carousel-btn carousel-prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-btn carousel-next" aria-label="Next photo">›</button><div class="carousel-dots"></div></div></details>
-            </li>
-            <li><strong>Claude Code:</strong> I installed Claude Code, Anthropic’s coding assistant, directly in the terminal with a single command: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Then I type <code>claude</code> in the website’s folder and explain in French what I want to change.</li>
-            <li><strong>Charging simulator:</strong> a new interactive part of the CV that follows the steps of the charger test: swipe the badge, plug in (Type 2 or Combo CCS2), start charging, follow it live and release the charger. You can choose the charger’s power (3.7 to 22 kW with Type 2, 50 to 350 kW with CCS2), the price is €0.56/kWh, and a comparison shows how much the same trip would have cost with diesel, at the charger and at home, with the savings per month and per year and the CO₂ avoided.</li>
-            <li><strong>Test photos:</strong> added a carousel of 8 photos of the charger test, with faces and number plates blurred.</li>
-            <li><strong>New themes:</strong>
-              <ul>
-                <li><strong>Premium Chess</strong> (gold and silver): gold dust, sparks, sounds, and a mini chessboard that replays three famous games: Morphy’s Opera Game (1858), Anderssen’s Immortal Game (1851) and Légal’s Mate (1750);</li>
-                <li>2 legendary themes that are even more secret: <strong>Paleblood</strong> and <strong>God of War III</strong>, plus a new secret theme, <strong>Slime Rancher</strong>, with its own riddle;</li>
-                <li>a hidden lab with 15 test themes (Duolingo, Chess, Neon, Retro, Ocean, Notebook, Space, Sakura, Terminal, Volcano, Candy, Manga, VEV, Lego and The Wall);</li>
-                <li>a 🔓 button next to the flags to unlock or lock all the themes at once.</li>
-              </ul>
-            </li>
-            <li><strong>Fixes:</strong> a locked theme no longer comes back when the page is reloaded, and reloading the page no longer jumps to the journal.</li>
-            <li><strong>What I learned:</strong> before publishing photos online, you have to blur people’s faces (image rights) and remove the information hidden in the photos, such as the GPS location.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Monday, November 30</h3></summary>
-          <ul>
-            <li><strong>Model:</strong> I cut artificial grass to the right shape to add it to the model, around the roads.</li>
-            <li><strong>Improved charging simulator:</strong>
-              <ul>
-                <li>choice of car: Tesla (Model 3, Model Y, Model S) or other brands (Zoé, Mégane E-Tech, e-208, ID.3, MG4, Ioniq 5, EV6, 500e, Spring), and the car limits the charger’s power;</li>
-                <li>you can set the starting battery level, the charging target (charging stops on its own) and the prices;</li>
-                <li>comparison with diesel and petrol side by side: cost per 100 km, savings per month, per year and over 5 years, CO₂ avoided, charging time for each charger power and the price of trips (school, Marseille, Lyon, Paris);</li>
-                <li>everything is organised in tabs to make it clearer.</li>
-              </ul>
-            </li>
-            <li><strong>Chess:</strong> “Mate in 1” and “Mate in 2” puzzles to solve, and a bot you can play against, with 3 levels (easy, medium, hard). On the Interests page, I added my favourite opening (1. e4) and a puzzle that everyone can try.</li>
-            <li><strong>Interests:</strong> the genre of each game and anime (with a link to Wikipedia), and what each of my interests brings me.</li>
-            <li><strong>Secret themes:</strong>
-              <ul>
-                <li>a mini-game in each legendary theme: the hunt (Paleblood), the fight against the gods (God of War III), the ranch (Slime Rancher) and the bot rescue (Astro Bot), with a currency to earn and a shop;</li>
-                <li>a new secret theme, <strong>Astro Bot</strong>, unlocked by finding 3 lost bots hidden in the page;</li>
-                <li>quotes in the header of each secret theme, and the Cleric Beast behind the rooftops in the Bloodborne theme;</li>
-                <li>a button to reset all my progress.</li>
-              </ul>
-            </li>
-            <li><strong>Phone version:</strong> the phone vibrates when you play a good move or unlock a theme, and when you shake it, the quote changes and the theme reacts.</li>
-            <li><strong>What I learned:</strong> Firefox keeps what was in a page’s fields when you reload it. So the simulator’s “Car” menu stayed greyed out after a reload. We fixed it by adding <code>autocomplete="off"</code> to the fields.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Tuesday, December 1</h3></summary>
-          <ul>
-            <li><strong>Slack:</strong> I installed Slack, the company’s messaging app. My internship supervisor created a channel just for me.</li>
-            <li><strong>Information for my simulator:</strong> I asked all VEV employees for information about their cars (name, engine, power, consumption, fuel type) to compare combustion and electric cars in my simulator.</li>
-            <li><strong>Lab:</strong> three new test themes: Water, Lava, and Water &amp; Lava. The Ocean theme becomes Seabed.</li>
-            <li><strong>God of War III:</strong> the Olympus scenery in the header (mountain, golden temple, clouds and lightning) and real Greek columns on the sides of the page.</li>
-            <li><strong>Dark Souls III:</strong> a new secret theme, at the same level as Paleblood and God of War III, with its mini-game: you have to dodge the boss’s attacks at the right moment to strike back.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Wednesday, December 2</h3></summary>
-          <ul>
-            <li><strong>Model:</strong> we stripped small electric wires, which means removing the plastic sheath at the end of each wire, so they could be connected and installed in the model.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Thursday, December 3</h3></summary>
-          <ul>
-            <li><strong>New themes:</strong> Ninjago in the lab, and two new secret themes: <strong>Ghost of Tsushima</strong> (golden field, torii and sunset) and <strong>Lies of P</strong> (the city of Krat at night, in the fog).</li>
-            <li><strong>Premium Chess:</strong> two players can now play on the same screen, as well as against the bot.</li>
-            <li><strong>Ghost of Tsushima:</strong> scenery on the sides of the page: a temple, a big mountain and bamboo.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Friday, December 4</h3></summary>
-          <ul>
-            <li><strong>Riviera Tycoon:</strong> a new lab theme with a playable board game:
-              <ul>
-                <li>play against bots, or with several players on the same screen;</li>
-                <li>a 32-square board, with a jackpot, taxes, charging stations and cards;</li>
-                <li>choose how long the game lasts: 30 turns, 60 turns or no limit.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Monday, December 7</h3></summary>
-          <ul>
-            <li><strong>Charging simulator:</strong> it now has its own website (electro-comparateur). In my CV, it is replaced by a card with a link to that site.</li>
-            <li><strong>Site icon:</strong> a Type 2 charging plug with a lightning bolt. It shows in the browser tab and on the phone’s home screen when the site is added as a shortcut.</li>
-            <li><strong>Phone version:</strong> a more compact header, buttons that are easier to tap, and a bar at the bottom of the screen to go to the previous or next part of the CV.</li>
-            <li><strong>Secret themes:</strong>
-              <ul>
-                <li>Ghost of Tsushima: a samurai far away in the field, mist, birds, and the game’s guiding wind blowing when you scroll the page;</li>
-                <li>Lies of P: the grand Hotel Krat in the header, blue Ergo floating, and a street of Krat on the sides that you walk down like a level of the game.</li>
-              </ul>
-            </li>
-            <li><strong>Fixes:</strong> the chosen theme stays when the page is reloaded, and unlocked themes stay when going from one page of the site to the other.</li>
-            <li><strong>What I learned:</strong> when the site is opened from the computer’s files, Firefox gives each page its own memory (<code>localStorage</code>). What is saved on one page is not known by the other, whereas online both pages share the same memory.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Tuesday, December 8</h3></summary>
-          <ul>
-            <li><strong>Journal:</strong> only the days are shown, and you click a day to see what I did.</li>
-            <li><strong>Secret themes:</strong> <strong>Spider-Man</strong> becomes the 8th secret theme (New York in broad daylight, with its riddle), and portraits of Father Gascoigne and Ludwig join the hunt.</li>
-            <li><strong>Lab:</strong> three new themes (Demon’s Souls, Inazuma Eleven and others) and five “evolutions” to test: The City of Rings, Ghost of Yōtei, Lies of P: Overture, Symbiote and Miles Morales.</li>
-            <li><strong>Demon’s Souls:</strong> the inside of the Nexus based on a reference image, with the hanging statue, the golden circles and the five archstones around the circle.</li>
-            <li><strong>Lies of P:</strong> colours and grain matched to the game’s images.</li>
-            <li><strong>Simulator:</strong> it now uses the CV’s themes, with a menu to choose them.</li>
-            <li><strong>What I learned:</strong> for an image to look like it belongs in its scenery, you have to match its colours and texture, not just place it on top.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Wednesday, December 9</h3></summary>
-          <ul>
-            <li><strong>Simulator:</strong> the comparator and the simulator are split into two sections (the city, the car and the savings on one side; charging, its cost and its time on the other), and the simulator moves to the top of the page with its own “Car to charge” menu.</li>
-            <li><strong>Comparator:</strong> each electric car is compared with its petrol or diesel twin (for example the e-208 and the Peugeot 208), whose consumption is used.</li>
-            <li><strong>Lies of P:</strong> the clown is removed from the theme.</li>
-            <li><strong>What I learned:</strong> comparing two cars only makes sense if they are really similar.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Thursday, December 10</h3></summary>
-          <ul>
-            <li><strong>Simulator:</strong> with my tutor, we simplified and reorganised it: the title is clearer, the “Your car and where you charge” section is gone and the custom-car fields moved into the simulator.</li>
-            <li><strong>Settings:</strong> the charging target defaults to 80%, the “Plug in” step shows a single connector (the one for the chosen place) and a “Reset” button puts everything back to zero while keeping the language and theme.</li>
-            <li><strong>Texts and footer:</strong> some unsourced statements are removed, and the footer is now in three blocks (the author, the internship at VEV, VEV-IQ).</li>
-            <li><strong>What I learned:</strong> simplifying means removing what does not help the user and grouping what belongs together.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Wednesday, December 16</h3></summary>
-          <ul>
-            <li><strong>Lab:</strong> my test themes are no longer on the online site. The 🧪 flask and the lab only appear on my computer (file opened locally or localhost).</li>
-            <li><strong>Simulator:</strong> the settings show the chosen car’s details (battery, consumption, range, maximum AC and DC charging power), and two BYD cars are added: the Dolphin and the Seal.</li>
-            <li><strong>Connectors:</strong> the Combo CCS2 connector is always visible. If you plug in a connector that does not match the charging location, the simulator switches to the right location by itself (city DC or public AC charger).</li>
-            <li><strong>Sources:</strong> a “See the sources” link under the banner leads to the sources note, which is highlighted when you get there.</li>
-            <li><strong>Presentation:</strong> planning a presentation of the simulator to VEV employees, scheduled for next week.</li>
-            <li><strong>What I learned:</strong> what is still being tested should stay with me, and only what is finished should be published.</li>
-          </ul>
-        </details>
+        <div class="week">
+          <h3 class="week-title">Week 1 <span class="week-dates">November 23 – 27</span></h3>
+          <details class="day">
+            <summary><h3>Monday, November 23</h3></summary>
+            <ul>
+              <li><strong>Account setup:</strong> created my VEV email address and my GitHub account.</li>
+              <li><strong>Workstation setup:</strong> installed Linux Fedora 44 on the computer I was lent. I booted from a USB stick through the BIOS.</li>
+              <li><strong>Web browser:</strong> installed Google Chrome from the Fedora software center (the “Software” app), which lets you install programs without using the terminal.</li>
+              <li><strong>Discovering the company:</strong> VEV develops management software for electric vehicle charging. It makes it possible to:
+                <ul>
+                  <li>locate charging stations;</li>
+                  <li>know who uses them and who is allowed to use them;</li>
+                  <li>track vehicle locations;</li>
+                  <li>monitor the energy consumed by the batteries.</li>
+                </ul>
+                <details class="photo"><summary>🖼️ See VEV’s offer in a picture</summary><a href="images/vev-offre-en.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/vev-offre-en.jpg" alt="VEV’s end-to-end electrification offer" loading="lazy"></a><span class="photo-cap">VEV’s end-to-end electrification offer · Click to enlarge</span></details>
+              </li>
+              <li><strong>Charger types:</strong> I learned about two types of connectors (click one to see a photo):
+                <ul>
+                  <li><span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Type 2</button><span class="chip-pop plug-pop" role="status"><img src="images/type2.webp" alt="Type 2 connector" loading="lazy"><span class="plug-cap">Type 2 connector</span></span></span>, alternating current (AC);</li>
+                  <li><span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Combo CCS2</button><span class="chip-pop plug-pop" role="status"><img src="images/ccs2.jpg" alt="Combo CCS2 connector" loading="lazy"><span class="plug-cap">Combo CCS2 connector</span></span></span>, direct current (DC), more powerful.</li>
+                </ul>
+              </li>
+              <li><strong>Model workshop:</strong> I cut out sheets that served as the base for a model, then we taped them onto a board. I then cut LED strips to the right length, and the role of the different components was explained to me.
+                <details class="photo"><summary>📷 See a photo of the model</summary><a href="images/maquette.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/maquette.jpg" alt="Plan of the model, printed and taped onto the board" loading="lazy"></a><span class="photo-cap">Plan of the model, printed and taped onto the board · Click to enlarge</span></details>
+              </li>
+              <li><strong>Customizing the desktop:</strong> installed the GNOME extension Dash to Panel. It adds a Windows-style taskbar at the bottom of the screen, with pinned apps, open windows, the clock and system icons.
+                <details class="photo"><summary>📷 See my workstation</summary><a href="images/poste.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/poste.jpg" alt="My workstation: the screen with the Dash to Panel taskbar at the bottom, and the laptop running Fedora" loading="lazy"></a><span class="photo-cap">My workstation: the screen with the Dash to Panel taskbar at the bottom, and the laptop running Fedora · Click to enlarge</span></details>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Tuesday, November 24</h3></summary>
+            <ul>
+              <li><strong>Accounts:</strong> finished setting up GitHub and created an account on the VEV platform, which lets me see the status of all vehicles.</li>
+              <li><strong>Development tools:</strong> installed VS Code from the terminal, then Claude.</li>
+              <li><strong>Personal project:</strong> with Claude, I built a website containing my CV. I will add everything I do during the internship to it.</li>
+              <li><strong>GitHub project:</strong> created the “stage-at-vev” repository on GitHub, where I keep all my internship work. With Claude in VS Code, we initialized Git (<code>git init</code>), added the files (<code>git add</code>), made commits (<code>git commit</code>), linked the folder to the repository (<code>git remote add origin</code>) and pushed the code (<code>git push</code>). After each change, I make a new commit and push it.</li>
+              <li><strong>Inviting a guest:</strong> I added a person to my project so they can see it and contribute: <em>Settings &gt; Collaborators &gt; Add people</em>, then their GitHub username. The person receives an invitation they have to accept.</li>
+              <li><strong>Testing a charger:</strong> I was shown how to check that a charging station works properly, by charging a car:
+                <ul>
+                  <li>you swipe a badge (or use the app) to authorize the charge;</li>
+                  <li>you plug in the car and check that charging starts;</li>
+                  <li>you follow the charge live on the VEV platform (charger status, power, energy);</li>
+                  <li>you stop the charge and check that the charger is released properly.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Wednesday, November 25</h3></summary>
+            <ul>
+              <li><strong>Publishing the website:</strong> I enabled GitHub Pages on my repository. My website is now public and anyone can see it on the Internet at <a href="https://barouf-elarif.github.io/stage-at-vev/" target="_blank" rel="noopener">barouf-elarif.github.io/stage-at-vev</a>.</li>
+              <li><strong>A website in three languages:</strong> added Spanish alongside French and English, with flags at the top of the page to switch language.</li>
+              <li><strong>Pictures:</strong> added photos of the Type 2 and Combo CCS2 connectors (they appear when you click the name), the plan of the model, and a picture presenting VEV’s offer, which I had translated into English and Spanish.</li>
+              <li><strong>Links:</strong> my Duolingo profile, Wikipedia pages for my favourite games and anime, and my VEV email address in the Contact section.</li>
+              <li><strong>What I learned for the first time:</strong>
+                <ul>
+                  <li><strong>GitHub Pages:</strong> hosts my website for free, and each <code>git push</code> updates it.</li>
+                  <li><strong>Commit and push:</strong> my site wasn’t updating because I had committed without pushing: a commit saves on my computer, a push sends to GitHub.</li>
+                  <li><strong>The cache:</strong> after a push, I reload with <kbd>Ctrl</kbd> + <kbd>F5</kbd> to see the new version.</li>
+                  <li><strong>Image size:</strong> I shrank the model photo from 3.4 MB to 220 KB so the site loads faster.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Thursday, November 26</h3></summary>
+            <ul>
+              <li><strong>Model:</strong> I kept working on the model by adding 3D roads. We placed the roads on 3D supports made especially for the model, then attached them to the model with Velcro.
+                <details class="photo"><summary>📷 See a photo of the 3D roads</summary><a href="images/maquette-routes.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/maquette-routes.jpg" alt="The 3D roads on their supports, on the plan of the model" loading="lazy"></a><span class="photo-cap">The 3D roads on their supports, on the plan of the model · Click to enlarge</span></details>
+              </li>
+              <li><strong>Website themes:</strong> added a menu to change how the site looks: 7 themes to choose from: automatic, light, dark, and colour themes (Eclipse, Purple, Green and Orange).</li>
+              <li><strong>6 secret themes:</strong> 4 themes inspired by my interests (Bloodborne, Astro’s Playroom, God of War Ragnarök, Chess), unlocked by solving riddles, and 2 seasonal themes in the menu (Halloween, and Christmas with animated snow), unlocked by finding objects hidden in the other themes.</li>
+              <li><strong>Phone version:</strong> on a phone, the parts of the CV are shown in a carousel you can swipe, and the navigation bar scrolls.</li>
+              <li><strong>Picture:</strong> added a photo of my workstation in the desktop customization section.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Friday, November 27</h3></summary>
+            <ul>
+              <li><strong>Testing a charger outdoors:</strong> we did the car charging test again, like on Tuesday, but this time I set up the cables outside myself and we put covers over them so that nobody walks on them.
+                <details class="photo photo-carousel"><summary>📷 See photos of the test (8)</summary><div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos of the charger test"><div class="carousel-track"><figure class="carousel-slide"><a href="images/borne-27-disjoncteur.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-disjoncteur.jpg" alt="The 63 A circuit breaker (PC 2) that powers the charger" loading="lazy"></a><figcaption>The 63 A circuit breaker (PC 2) that powers the charger</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-prises.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-prises.jpg" alt="The PC 2 63 A industrial socket the charger is plugged into" loading="lazy"></a><figcaption>The PC 2 63 A industrial socket the charger is plugged into</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-protections.jpg" alt="Laying covers over the cables along the path" loading="lazy"></a><figcaption>Laying covers over the cables along the path</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections-2.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-protections-2.jpg" alt="I put the covers on so that nobody walks on the cables" loading="lazy"></a><figcaption>I put the covers on so that nobody walks on the cables</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-branchement.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-branchement.jpg" alt="The CCS2 connector plugged into the car" loading="lazy"></a><figcaption>The CCS2 connector plugged into the car</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-borne.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-ecran-borne.jpg" alt="The charger’s screen: CCS Combo 2 charging in progress" loading="lazy"></a><figcaption>The charger’s screen: CCS Combo 2 charging in progress</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-voiture.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-ecran-voiture.jpg" alt="Inside the car: charging is detected" loading="lazy"></a><figcaption>Inside the car: charging is detected</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-equipe.jpg" target="_blank" rel="noopener" title="Click to enlarge"><img src="images/borne-27-equipe.jpg" alt="In front of the workshop, after the test" loading="lazy"></a><figcaption>In front of the workshop, after the test</figcaption></figure></div><button type="button" class="carousel-btn carousel-prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-btn carousel-next" aria-label="Next photo">›</button><div class="carousel-dots"></div></div></details>
+              </li>
+              <li><strong>Claude Code:</strong> I installed Claude Code, Anthropic’s coding assistant, directly in the terminal with a single command: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Then I type <code>claude</code> in the website’s folder and explain in French what I want to change.</li>
+              <li><strong>Charging simulator:</strong> a new interactive part of the CV that follows the steps of the charger test: swipe the badge, plug in (Type 2 or Combo CCS2), start charging, follow it live and release the charger. You can choose the charger’s power (3.7 to 22 kW with Type 2, 50 to 350 kW with CCS2), the price is €0.56/kWh, and a comparison shows how much the same trip would have cost with diesel, at the charger and at home, with the savings per month and per year and the CO₂ avoided.</li>
+              <li><strong>Test photos:</strong> added a carousel of 8 photos of the charger test, with faces and number plates blurred.</li>
+              <li><strong>New themes:</strong>
+                <ul>
+                  <li><strong>Premium Chess</strong> (gold and silver): gold dust, sparks, sounds, and a mini chessboard that replays three famous games: Morphy’s Opera Game (1858), Anderssen’s Immortal Game (1851) and Légal’s Mate (1750);</li>
+                  <li>2 legendary themes that are even more secret: <strong>Paleblood</strong> and <strong>God of War III</strong>, plus a new secret theme, <strong>Slime Rancher</strong>, with its own riddle;</li>
+                  <li>a hidden lab with 15 test themes (Duolingo, Chess, Neon, Retro, Ocean, Notebook, Space, Sakura, Terminal, Volcano, Candy, Manga, VEV, Lego and The Wall);</li>
+                  <li>a 🔓 button next to the flags to unlock or lock all the themes at once.</li>
+                </ul>
+              </li>
+              <li><strong>Fixes:</strong> a locked theme no longer comes back when the page is reloaded, and reloading the page no longer jumps to the journal.</li>
+              <li><strong>What I learned:</strong> before publishing photos online, you have to blur people’s faces (image rights) and remove the information hidden in the photos, such as the GPS location.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Week 2 <span class="week-dates">November 30 – December 4</span></h3>
+          <details class="day">
+            <summary><h3>Monday, November 30</h3></summary>
+            <ul>
+              <li><strong>Model:</strong> I cut artificial grass to the right shape to add it to the model, around the roads.</li>
+              <li><strong>Improved charging simulator:</strong>
+                <ul>
+                  <li>choice of car: Tesla (Model 3, Model Y, Model S) or other brands (Zoé, Mégane E-Tech, e-208, ID.3, MG4, Ioniq 5, EV6, 500e, Spring), and the car limits the charger’s power;</li>
+                  <li>you can set the starting battery level, the charging target (charging stops on its own) and the prices;</li>
+                  <li>comparison with diesel and petrol side by side: cost per 100 km, savings per month, per year and over 5 years, CO₂ avoided, charging time for each charger power and the price of trips (school, Marseille, Lyon, Paris);</li>
+                  <li>everything is organised in tabs to make it clearer.</li>
+                </ul>
+              </li>
+              <li><strong>Chess:</strong> “Mate in 1” and “Mate in 2” puzzles to solve, and a bot you can play against, with 3 levels (easy, medium, hard). On the Interests page, I added my favourite opening (1. e4) and a puzzle that everyone can try.</li>
+              <li><strong>Interests:</strong> the genre of each game and anime (with a link to Wikipedia), and what each of my interests brings me.</li>
+              <li><strong>Secret themes:</strong>
+                <ul>
+                  <li>a mini-game in each legendary theme: the hunt (Paleblood), the fight against the gods (God of War III), the ranch (Slime Rancher) and the bot rescue (Astro Bot), with a currency to earn and a shop;</li>
+                  <li>a new secret theme, <strong>Astro Bot</strong>, unlocked by finding 3 lost bots hidden in the page;</li>
+                  <li>quotes in the header of each secret theme, and the Cleric Beast behind the rooftops in the Bloodborne theme;</li>
+                  <li>a button to reset all my progress.</li>
+                </ul>
+              </li>
+              <li><strong>Phone version:</strong> the phone vibrates when you play a good move or unlock a theme, and when you shake it, the quote changes and the theme reacts.</li>
+              <li><strong>What I learned:</strong> Firefox keeps what was in a page’s fields when you reload it. So the simulator’s “Car” menu stayed greyed out after a reload. We fixed it by adding <code>autocomplete="off"</code> to the fields.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Tuesday, December 1</h3></summary>
+            <ul>
+              <li><strong>Slack:</strong> I installed Slack, the company’s messaging app. My internship supervisor created a channel just for me.</li>
+              <li><strong>Information for my simulator:</strong> I asked all VEV employees for information about their cars (name, engine, power, consumption, fuel type) to compare combustion and electric cars in my simulator.</li>
+              <li><strong>Lab:</strong> three new test themes: Water, Lava, and Water &amp; Lava. The Ocean theme becomes Seabed.</li>
+              <li><strong>God of War III:</strong> the Olympus scenery in the header (mountain, golden temple, clouds and lightning) and real Greek columns on the sides of the page.</li>
+              <li><strong>Dark Souls III:</strong> a new secret theme, at the same level as Paleblood and God of War III, with its mini-game: you have to dodge the boss’s attacks at the right moment to strike back.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Wednesday, December 2</h3></summary>
+            <ul>
+              <li><strong>Model:</strong> we stripped small electric wires, which means removing the plastic sheath at the end of each wire, so they could be connected and installed in the model.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Thursday, December 3</h3></summary>
+            <ul>
+              <li><strong>New themes:</strong> Ninjago in the lab, and two new secret themes: <strong>Ghost of Tsushima</strong> (golden field, torii and sunset) and <strong>Lies of P</strong> (the city of Krat at night, in the fog).</li>
+              <li><strong>Premium Chess:</strong> two players can now play on the same screen, as well as against the bot.</li>
+              <li><strong>Ghost of Tsushima:</strong> scenery on the sides of the page: a temple, a big mountain and bamboo.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Friday, December 4</h3></summary>
+            <ul>
+              <li><strong>Riviera Tycoon:</strong> a new lab theme with a playable board game:
+                <ul>
+                  <li>play against bots, or with several players on the same screen;</li>
+                  <li>a 32-square board, with a jackpot, taxes, charging stations and cards;</li>
+                  <li>choose how long the game lasts: 30 turns, 60 turns or no limit.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Week 3 <span class="week-dates">December 7 – 11</span></h3>
+          <details class="day">
+            <summary><h3>Monday, December 7</h3></summary>
+            <ul>
+              <li><strong>Charging simulator:</strong> it now has its own website (electro-comparateur). In my CV, it is replaced by a card with a link to that site.</li>
+              <li><strong>Site icon:</strong> a Type 2 charging plug with a lightning bolt. It shows in the browser tab and on the phone’s home screen when the site is added as a shortcut.</li>
+              <li><strong>Phone version:</strong> a more compact header, buttons that are easier to tap, and a bar at the bottom of the screen to go to the previous or next part of the CV.</li>
+              <li><strong>Secret themes:</strong>
+                <ul>
+                  <li>Ghost of Tsushima: a samurai far away in the field, mist, birds, and the game’s guiding wind blowing when you scroll the page;</li>
+                  <li>Lies of P: the grand Hotel Krat in the header, blue Ergo floating, and a street of Krat on the sides that you walk down like a level of the game.</li>
+                </ul>
+              </li>
+              <li><strong>Fixes:</strong> the chosen theme stays when the page is reloaded, and unlocked themes stay when going from one page of the site to the other.</li>
+              <li><strong>What I learned:</strong> when the site is opened from the computer’s files, Firefox gives each page its own memory (<code>localStorage</code>). What is saved on one page is not known by the other, whereas online both pages share the same memory.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Tuesday, December 8</h3></summary>
+            <ul>
+              <li><strong>Journal:</strong> only the days are shown, and you click a day to see what I did.</li>
+              <li><strong>Secret themes:</strong> <strong>Spider-Man</strong> becomes the 8th secret theme (New York in broad daylight, with its riddle), and portraits of Father Gascoigne and Ludwig join the hunt.</li>
+              <li><strong>Lab:</strong> three new themes (Demon’s Souls, Inazuma Eleven and others) and five “evolutions” to test: The City of Rings, Ghost of Yōtei, Lies of P: Overture, Symbiote and Miles Morales.</li>
+              <li><strong>Demon’s Souls:</strong> the inside of the Nexus based on a reference image, with the hanging statue, the golden circles and the five archstones around the circle.</li>
+              <li><strong>Lies of P:</strong> colours and grain matched to the game’s images.</li>
+              <li><strong>Simulator:</strong> it now uses the CV’s themes, with a menu to choose them.</li>
+              <li><strong>What I learned:</strong> for an image to look like it belongs in its scenery, you have to match its colours and texture, not just place it on top.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Wednesday, December 9</h3></summary>
+            <ul>
+              <li><strong>Simulator:</strong> the comparator and the simulator are split into two sections (the city, the car and the savings on one side; charging, its cost and its time on the other), and the simulator moves to the top of the page with its own “Car to charge” menu.</li>
+              <li><strong>Comparator:</strong> each electric car is compared with its petrol or diesel twin (for example the e-208 and the Peugeot 208), whose consumption is used.</li>
+              <li><strong>Lies of P:</strong> the clown is removed from the theme.</li>
+              <li><strong>What I learned:</strong> comparing two cars only makes sense if they are really similar.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Thursday, December 10</h3></summary>
+            <ul>
+              <li><strong>Simulator:</strong> with my tutor, we simplified and reorganised it: the title is clearer, the “Your car and where you charge” section is gone and the custom-car fields moved into the simulator.</li>
+              <li><strong>Settings:</strong> the charging target defaults to 80%, the “Plug in” step shows a single connector (the one for the chosen place) and a “Reset” button puts everything back to zero while keeping the language and theme.</li>
+              <li><strong>Texts and footer:</strong> some unsourced statements are removed, and the footer is now in three blocks (the author, the internship at VEV, VEV-IQ).</li>
+              <li><strong>What I learned:</strong> simplifying means removing what does not help the user and grouping what belongs together.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Week 4 <span class="week-dates">December 14 – 18</span></h3>
+          <details class="day">
+            <summary><h3>Wednesday, December 16</h3></summary>
+            <ul>
+              <li><strong>Lab:</strong> my test themes are no longer on the online site. The 🧪 flask and the lab only appear on my computer (file opened locally or localhost).</li>
+              <li><strong>Simulator:</strong> the settings show the chosen car’s details (battery, consumption, range, maximum AC and DC charging power), and two BYD cars are added: the Dolphin and the Seal.</li>
+              <li><strong>Connectors:</strong> the Combo CCS2 connector is always visible. If you plug in a connector that does not match the charging location, the simulator switches to the right location by itself (city DC or public AC charger).</li>
+              <li><strong>Sources:</strong> a “See the sources” link under the banner leads to the sources note, which is highlighted when you get there.</li>
+              <li><strong>Presentation:</strong> planning a presentation of the simulator to VEV employees, scheduled for next week.</li>
+              <li><strong>What I learned:</strong> what is still being tested should stay with me, and only what is finished should be published.</li>
+            </ul>
+          </details>
+        </div>
       </div>
 
       <!-- ===== Versión en español ===== -->
       <div data-lang="es">
-        <details class="day">
-          <summary><h3>Lunes 23 de noviembre</h3></summary>
-          <ul>
-            <li><strong>Creación de cuentas:</strong> creé mi dirección de correo de VEV y mi cuenta de GitHub.</li>
-            <li><strong>Instalación del puesto de trabajo:</strong> instalé Linux Fedora 44 en el ordenador que me prestaron. Arranqué desde una memoria USB pasando por la BIOS.</li>
-            <li><strong>Navegador:</strong> instalé Google Chrome desde el centro de software de Fedora (la aplicación «&nbsp;Software&nbsp;»), que permite instalar programas sin usar el terminal.</li>
-            <li><strong>Descubrimiento de la empresa:</strong> VEV desarrolla software de gestión para la recarga de vehículos eléctricos. Permite, entre otras cosas:
-              <ul>
-                <li>localizar los puntos de recarga;</li>
-                <li>saber quién los usa y quién tiene derecho a usarlos;</li>
-                <li>seguir la posición de los vehículos;</li>
-                <li>seguir la energía consumida por las baterías.</li>
-              </ul>
-              <details class="photo"><summary>🖼️ Ver la oferta de VEV en imagen</summary><a href="images/vev-offre-es.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/vev-offre-es.jpg" alt="La oferta de electrificación integral de VEV" loading="lazy"></a><span class="photo-cap">La oferta de electrificación integral de VEV · Haz clic para ampliar</span></details>
-            </li>
-            <li><strong>Tipos de cargadores:</strong> descubrí dos tipos de conectores (haz clic en uno para ver una foto):
-              <ul>
-                <li>el <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Tipo 2</button><span class="chip-pop plug-pop" role="status"><img src="images/type2.webp" alt="Conector Tipo 2" loading="lazy"><span class="plug-cap">Conector Tipo 2</span></span></span>, de corriente alterna (AC);</li>
-                <li>el <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Combo CCS2</button><span class="chip-pop plug-pop" role="status"><img src="images/ccs2.jpg" alt="Conector Combo CCS2" loading="lazy"><span class="plug-cap">Conector Combo CCS2</span></span></span>, de corriente continua (DC), más potente.</li>
-              </ul>
-            </li>
-            <li><strong>Taller de maqueta:</strong> recorté hojas que sirvieron de base para una maqueta y luego las pegamos con cinta sobre una tabla. Después corté tiras LED a la longitud adecuada y me explicaron la función de los distintos componentes.
-              <details class="photo"><summary>📷 Ver la foto de la maqueta</summary><a href="images/maquette.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/maquette.jpg" alt="Plano de la maqueta, impreso y pegado sobre la tabla" loading="lazy"></a><span class="photo-cap">Plano de la maqueta, impreso y pegado sobre la tabla · Haz clic para ampliar</span></details>
-            </li>
-            <li><strong>Personalización del entorno:</strong> instalé la extensión de GNOME Dash to Panel. Añade en la parte inferior de la pantalla una barra de tareas como en Windows, con las aplicaciones ancladas, las ventanas abiertas, el reloj y los iconos del sistema.
-              <details class="photo"><summary>📷 Ver mi puesto de trabajo</summary><a href="images/poste.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/poste.jpg" alt="Mi puesto de trabajo: la pantalla con la barra de tareas Dash to Panel abajo y el portátil con Fedora" loading="lazy"></a><span class="photo-cap">Mi puesto de trabajo: la pantalla con la barra de tareas Dash to Panel abajo y el portátil con Fedora · Haz clic para ampliar</span></details>
-            </li>
-          </ul>
-        </details>
-
-        <details class="day">
-          <summary><h3>Martes 24 de noviembre</h3></summary>
-          <ul>
-            <li><strong>Cuentas:</strong> terminé de configurar GitHub y creé una cuenta en la plataforma de VEV, que me permite ver el estado de todos los vehículos.</li>
-            <li><strong>Herramientas de desarrollo:</strong> instalé VS Code desde el terminal y después Claude.</li>
-            <li><strong>Proyecto personal:</strong> con Claude, creé un sitio web con mi CV. Iré añadiendo todo lo que haga durante las prácticas.</li>
-            <li><strong>Proyecto GitHub:</strong> creé el repositorio «&nbsp;stage-at-vev&nbsp;» en GitHub, donde guardo todo mi trabajo de las prácticas. Con Claude en VS Code, inicializamos Git (<code>git init</code>), añadimos los archivos (<code>git add</code>), hicimos los commits (<code>git commit</code>), conectamos la carpeta al repositorio (<code>git remote add origin</code>) y subimos el código (<code>git push</code>). Con cada cambio, hago un nuevo commit y un push.</li>
-            <li><strong>Invitar a una persona:</strong> añadí a una persona a mi proyecto para que pueda verlo y participar: <em>Settings &gt; Collaborators &gt; Add people</em>, y luego su nombre de usuario de GitHub. La persona recibe una invitación que tiene que aceptar.</li>
-            <li><strong>Prueba de un cargador:</strong> me enseñaron cómo comprobar que un punto de recarga funciona bien, cargando un coche:
-              <ul>
-                <li>se pasa una tarjeta (o se usa la aplicación) para autorizar la carga;</li>
-                <li>se conecta el coche y se comprueba que la carga empieza;</li>
-                <li>se sigue la carga en directo en la plataforma de VEV (estado del cargador, potencia, energía);</li>
-                <li>se detiene la carga y se comprueba que el cargador se libera correctamente.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Miércoles 25 de noviembre</h3></summary>
-          <ul>
-            <li><strong>Publicación del sitio:</strong> activé GitHub Pages en mi repositorio. Mi sitio ahora es público y cualquiera puede verlo en Internet en <a href="https://barouf-elarif.github.io/stage-at-vev/" target="_blank" rel="noopener">barouf-elarif.github.io/stage-at-vev</a>.</li>
-            <li><strong>Un sitio en tres idiomas:</strong> añadí el español además del francés y el inglés, con banderas en la parte superior de la página para cambiar de idioma.</li>
-            <li><strong>Imágenes:</strong> añadí fotos de los conectores Tipo 2 y Combo CCS2 (aparecen al hacer clic en el nombre), el plano de la maqueta y una imagen que presenta la oferta de VEV, que hice traducir al inglés y al español.</li>
-            <li><strong>Enlaces:</strong> mi perfil de Duolingo, páginas de Wikipedia de mis juegos y animes favoritos, y mi correo de VEV en la sección Contacto.</li>
-            <li><strong>Lo que aprendí por primera vez:</strong>
-              <ul>
-                <li><strong>GitHub Pages:</strong> aloja mi sitio gratis, y cada <code>git push</code> lo actualiza.</li>
-                <li><strong>Commit y push:</strong> mi sitio no se actualizaba porque había hecho el commit sin el push: el commit guarda en mi ordenador, el push envía a GitHub.</li>
-                <li><strong>La caché:</strong> después de un push, recargo con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para ver la nueva versión.</li>
-                <li><strong>El peso de las imágenes:</strong> reduje la foto de la maqueta de 3,4 MB a 220 KB para que el sitio cargue más rápido.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Jueves 26 de noviembre</h3></summary>
-          <ul>
-            <li><strong>Maqueta:</strong> seguí con la maqueta añadiendo carreteras en 3D. Colocamos las carreteras sobre soportes en 3D hechos especialmente para la maqueta y luego los pegamos a la maqueta con velcro.
-              <details class="photo"><summary>📷 Ver la foto de las carreteras 3D</summary><a href="images/maquette-routes.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/maquette-routes.jpg" alt="Las carreteras 3D sobre sus soportes, en el plano de la maqueta" loading="lazy"></a><span class="photo-cap">Las carreteras 3D sobre sus soportes, en el plano de la maqueta · Haz clic para ampliar</span></details>
-            </li>
-            <li><strong>Temas del sitio:</strong> añadí un menú para cambiar el aspecto del sitio: 7 temas a elegir: automático, claro, oscuro y temas de color (Eclipse, Violeta, Verde y Naranja).</li>
-            <li><strong>6 temas secretos:</strong> 4 temas inspirados en mis intereses (Bloodborne, Astro’s Playroom, God of War Ragnarök, Ajedrez), que se desbloquean resolviendo enigmas, y 2 temas de temporada en el menú (Halloween, y Navidad con nieve animada), que se desbloquean encontrando objetos escondidos en los otros temas.</li>
-            <li><strong>Versión para móvil:</strong> en el móvil, las partes del CV se muestran en un carrusel que se desliza, y la barra de navegación se desplaza.</li>
-            <li><strong>Foto:</strong> añadí una foto de mi puesto de trabajo en la personalización del entorno.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Viernes 27 de noviembre</h3></summary>
-          <ul>
-            <li><strong>Prueba de un cargador en el exterior:</strong> volvimos a hacer la prueba de carga de un coche, igual que el martes, pero esta vez instalé yo mismo los cables fuera y pusimos protecciones encima para que nadie los pise.
-              <details class="photo photo-carousel"><summary>📷 Ver las fotos de la prueba (8)</summary><div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Fotos de la prueba del cargador"><div class="carousel-track"><figure class="carousel-slide"><a href="images/borne-27-disjoncteur.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-disjoncteur.jpg" alt="El disyuntor de 63 A (PC 2) que alimenta el cargador" loading="lazy"></a><figcaption>El disyuntor de 63 A (PC 2) que alimenta el cargador</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-prises.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-prises.jpg" alt="La toma industrial PC 2 de 63 A donde se conecta el cargador" loading="lazy"></a><figcaption>La toma industrial PC 2 de 63 A donde se conecta el cargador</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-protections.jpg" alt="Colocando protecciones sobre los cables a lo largo de la acera" loading="lazy"></a><figcaption>Colocando protecciones sobre los cables a lo largo de la acera</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections-2.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-protections-2.jpg" alt="Pongo las protecciones para que nadie pise los cables" loading="lazy"></a><figcaption>Pongo las protecciones para que nadie pise los cables</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-branchement.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-branchement.jpg" alt="El conector CCS2 conectado al coche" loading="lazy"></a><figcaption>El conector CCS2 conectado al coche</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-borne.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-ecran-borne.jpg" alt="La pantalla del cargador: carga en curso en CCS Combo 2" loading="lazy"></a><figcaption>La pantalla del cargador: carga en curso en CCS Combo 2</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-voiture.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-ecran-voiture.jpg" alt="Dentro del coche: la carga se detecta bien" loading="lazy"></a><figcaption>Dentro del coche: la carga se detecta bien</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-equipe.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-equipe.jpg" alt="Frente al taller, después de la prueba" loading="lazy"></a><figcaption>Frente al taller, después de la prueba</figcaption></figure></div><button type="button" class="carousel-btn carousel-prev" aria-label="Foto anterior">‹</button><button type="button" class="carousel-btn carousel-next" aria-label="Foto siguiente">›</button><div class="carousel-dots"></div></div></details>
-            </li>
-            <li><strong>Claude Code:</strong> instalé Claude Code, el asistente de programación de Anthropic, directamente en el terminal con un solo comando: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Después escribo <code>claude</code> en la carpeta del sitio y le explico en francés lo que quiero cambiar.</li>
-            <li><strong>Simulador de recarga:</strong> nueva parte interactiva del CV que sigue los pasos de la prueba del cargador: pasar la tarjeta, conectar (Tipo 2 o Combo CCS2), iniciar la carga, seguirla en directo y liberar el cargador. Se puede elegir la potencia del cargador (de 3,7 a 22 kW en Tipo 2, de 50 a 350 kW en CCS2), el precio es de 0,56 €/kWh, y una comparativa muestra cuánto habría costado el mismo trayecto en diésel, en el cargador y en casa, con el ahorro al mes y al año y el CO₂ evitado.</li>
-            <li><strong>Fotos de la prueba:</strong> añadí un carrusel de 8 fotos de la prueba del cargador, con las caras y las matrículas difuminadas.</li>
-            <li><strong>Nuevos temas:</strong>
-              <ul>
-                <li><strong>Ajedrez Premium</strong> (oro y plata): polvo de oro, chispas, sonidos y un mini tablero que reproduce tres partidas famosas: la partida de la Ópera de Morphy (1858), la Inmortal de Anderssen (1851) y el mate de Légal (1750);</li>
-                <li>2 temas legendarios aún más secretos: <strong>Sangre pálida</strong> y <strong>God of War III</strong>, y un nuevo tema secreto, <strong>Slime Rancher</strong>, con su enigma;</li>
-                <li>un laboratorio oculto con 15 temas en prueba (Duolingo, Chess, Neón, Retro, Océano, Cuaderno, Espacio, Sakura, Terminal, Volcán, Caramelo, Manga, VEV, Lego y El Muro);</li>
-                <li>un botón 🔓 junto a las banderas para desbloquear o volver a bloquear todos los temas a la vez.</li>
-              </ul>
-            </li>
-            <li><strong>Correcciones:</strong> un tema bloqueado ya no vuelve a aparecer al recargar la página, y recargar la página ya no lleva al diario.</li>
-            <li><strong>Lo que aprendí:</strong> antes de publicar fotos en Internet, hay que difuminar las caras de las personas (derecho a la propia imagen) y quitar la información oculta en las fotos, como la ubicación GPS.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Lunes 30 de noviembre</h3></summary>
-          <ul>
-            <li><strong>Maqueta:</strong> recorté césped artificial con la forma correcta para añadirlo a la maqueta, alrededor de las carreteras.</li>
-            <li><strong>Simulador de recarga mejorado:</strong>
-              <ul>
-                <li>elección del coche: Tesla (Model 3, Model Y, Model S) u otras marcas (Zoé, Mégane E-Tech, e-208, ID.3, MG4, Ioniq 5, EV6, 500e, Spring), y el coche limita la potencia del cargador;</li>
-                <li>se pueden ajustar la batería al inicio, el objetivo de carga (la carga se detiene sola) y los precios;</li>
-                <li>comparativa con el diésel y la gasolina lado a lado: coste por cada 100 km, ahorro al mes, al año y en 5 años, CO₂ evitado, tiempo de carga para cada potencia de cargador y precio de trayectos (instituto, Marsella, Lyon, París);</li>
-                <li>todo está ordenado en pestañas para que sea más claro.</li>
-              </ul>
-            </li>
-            <li><strong>Ajedrez:</strong> problemas de «Mate en 1» y «Mate en 2» para resolver, y un bot contra el que se puede jugar, con 3 niveles (fácil, medio, difícil). En la página de Intereses, añadí mi apertura favorita (1. e4) y un problema que todo el mundo puede hacer.</li>
-            <li><strong>Intereses:</strong> el género de cada juego y de cada anime (con un enlace a Wikipedia), y lo que me aporta cada uno de mis intereses.</li>
-            <li><strong>Temas secretos:</strong>
-              <ul>
-                <li>un minijuego en cada tema legendario: la cacería (Sangre pálida), el combate contra los dioses (God of War III), el rancho (Slime Rancher) y el rescate de los bots (Astro Bot), con una moneda para ganar y una tienda;</li>
-                <li>un nuevo tema secreto, <strong>Astro Bot</strong>, que se desbloquea encontrando 3 bots perdidos escondidos en la página;</li>
-                <li>citas en la cabecera de cada tema secreto, y la Bestia clerical detrás de los tejados en el tema Bloodborne;</li>
-                <li>un botón para reiniciar todo mi progreso.</li>
-              </ul>
-            </li>
-            <li><strong>Versión móvil:</strong> el móvil vibra cuando se hace una buena jugada o se desbloquea un tema, y al agitarlo, la cita cambia y el tema reacciona.</li>
-            <li><strong>Lo que aprendí:</strong> Firefox guarda lo que había en los campos de una página cuando se recarga. Por eso el menú «Coche» del simulador seguía en gris después de recargar. Lo arreglamos añadiendo <code>autocomplete="off"</code> a los campos.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Martes 1 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Slack:</strong> instalé Slack, la mensajería de la empresa. Mi tutor de prácticas creó un canal solo para mí.</li>
-            <li><strong>Información para mi simulador:</strong> pedí a todos los empleados de VEV información sobre sus coches (nombre, motor, potencia, consumo, tipo de combustible) para comparar coches de combustión y eléctricos en mi simulador.</li>
-            <li><strong>Laboratorio:</strong> tres nuevos temas de prueba: Agua, Lava, y Agua y Lava. El tema Océano pasa a ser Fondo marino.</li>
-            <li><strong>God of War III:</strong> el paisaje del Olimpo en la cabecera (montaña, templo dorado, nubes y rayos) y auténticas columnas griegas a los lados de la página.</li>
-            <li><strong>Dark Souls III:</strong> un nuevo tema secreto, al mismo nivel que Sangre pálida y God of War III, con su minijuego: hay que esquivar los golpes del jefe en el momento justo para contraatacar.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Miércoles 2 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Maqueta:</strong> pelamos pequeños cables eléctricos, es decir, quitamos la funda de plástico del extremo de cada cable, para poder conectarlos e instalarlos en la maqueta.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Jueves 3 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Nuevos temas:</strong> Ninjago en el laboratorio, y dos nuevos temas secretos: <strong>Ghost of Tsushima</strong> (campo dorado, torii y puesta de sol) y <strong>Lies of P</strong> (la ciudad de Krat de noche, entre la niebla).</li>
-            <li><strong>Ajedrez Premium:</strong> ahora se puede jugar entre dos en la misma pantalla, además de contra el bot.</li>
-            <li><strong>Ghost of Tsushima:</strong> decorados a los lados de la página: un templo, una gran montaña y bambúes.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Viernes 4 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Magnate de la Riviera:</strong> nuevo tema del laboratorio con un juego de mesa jugable:
-              <ul>
-                <li>se juega contra bots, o entre varios en la misma pantalla;</li>
-                <li>un tablero de 32 casillas, con un bote, impuestos, puntos de carga y cartas;</li>
-                <li>se elige la duración de la partida: 30 turnos, 60 turnos o sin límite.</li>
-              </ul>
-            </li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Lunes 7 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Simulador de carga:</strong> ahora tiene su propia web (electro-comparateur). En mi CV, se sustituye por una tarjeta con un enlace a esa web.</li>
-            <li><strong>Icono del sitio:</strong> un enchufe de carga Tipo 2 con un rayo. Aparece en la pestaña del navegador y en la pantalla del móvil cuando se añade el sitio como acceso directo.</li>
-            <li><strong>Versión móvil:</strong> cabecera más compacta, botones más fáciles de pulsar y una barra abajo de la pantalla para pasar a la parte anterior o siguiente del CV.</li>
-            <li><strong>Temas secretos:</strong>
-              <ul>
-                <li>Ghost of Tsushima: un samurái a lo lejos en el campo, bruma, pájaros y el viento guía del juego que sopla al desplazar la página;</li>
-                <li>Lies of P: el gran Hotel Krat en la cabecera, el Ergo azul flotando y una calle de Krat a los lados, que se recorre como un nivel del juego.</li>
-              </ul>
-            </li>
-            <li><strong>Correcciones:</strong> el tema elegido se mantiene al recargar la página, y los temas desbloqueados se mantienen al pasar de una página del sitio a la otra.</li>
-            <li><strong>Lo que aprendí:</strong> cuando se abre el sitio desde los archivos del ordenador, Firefox da a cada página su propia memoria (el <code>localStorage</code>). Lo que se guarda en una página no lo conoce la otra, mientras que en línea las dos páginas comparten la misma memoria.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Martes 8 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Diario:</strong> solo se muestran los días, y se hace clic en un día para ver lo que hice.</li>
-            <li><strong>Temas secretos:</strong> <strong>Spider-Man</strong> pasa a ser el 8.º tema secreto (Nueva York a plena luz del día, con su enigma), y los retratos del Padre Gascoigne y de Ludwig llegan a la cacería.</li>
-            <li><strong>Laboratorio:</strong> tres temas nuevos (Demon’s Souls, Inazuma Eleven y otros) y cinco «evoluciones» para probar: La Ciudad de los Anillos, Ghost of Yōtei, Lies of P: Overture, Symbiote y Miles Morales.</li>
-            <li><strong>Demon’s Souls:</strong> el interior del Nexus a partir de una imagen de referencia, con la estatua colgante, los círculos dorados y las cinco piedras de arco alrededor del círculo.</li>
-            <li><strong>Lies of P:</strong> colores y grano acordes con las imágenes del juego.</li>
-            <li><strong>Simulador:</strong> ahora usa los temas del CV, con un menú para elegirlos.</li>
-            <li><strong>Lo que aprendí:</strong> para que una imagen encaje en su escenario, hay que ajustar sus colores y su textura, no solo ponerla encima.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Miércoles 9 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Simulador:</strong> el comparador y el simulador se separan en dos secciones (la ciudad, el coche y los ahorros por un lado; la recarga, su coste y su tiempo por otro), y el simulador pasa a la parte superior de la página con su propio menú «Coche a recargar».</li>
-            <li><strong>Comparador:</strong> cada coche eléctrico se compara con su gemelo de gasolina o diésel (por ejemplo el e-208 y el Peugeot 208), cuyo consumo se utiliza.</li>
-            <li><strong>Lies of P:</strong> el payaso se quita del tema.</li>
-            <li><strong>Lo que aprendí:</strong> comparar dos coches solo tiene sentido si de verdad se parecen.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Jueves 10 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Simulador:</strong> con mi tutor lo simplificamos y reorganizamos: el título es más claro, la sección «Tu coche y dónde cargas» desaparece y los campos de coche personalizado pasan al simulador.</li>
-            <li><strong>Ajustes:</strong> el objetivo de carga es del 80 % por defecto, el paso «Conectar» muestra un solo conector (el del lugar elegido) y un botón «Restablecer» lo pone todo a cero conservando el idioma y el tema.</li>
-            <li><strong>Textos y pie de página:</strong> se eliminan algunas menciones sin fuente, y el pie de página pasa a tres bloques (el autor, las prácticas en VEV, VEV-IQ).</li>
-            <li><strong>Lo que aprendí:</strong> simplificar es quitar lo que no ayuda al usuario y agrupar lo que va junto.</li>
-          </ul>
-        </details>
-        <details class="day">
-          <summary><h3>Miércoles 16 de diciembre</h3></summary>
-          <ul>
-            <li><strong>Laboratorio:</strong> mis temas de prueba ya no están en el sitio en línea. El frasco 🧪 y el laboratorio solo aparecen en mi ordenador (archivo abierto en local o localhost).</li>
-            <li><strong>Simulador:</strong> los ajustes muestran la ficha del coche elegido (batería, consumo, autonomía, potencia de carga máxima en AC y en DC), y llegan dos coches BYD: el Dolphin y el Seal.</li>
-            <li><strong>Conectores:</strong> el conector Combo CCS2 siempre está visible. Si se conecta un conector que no corresponde al lugar de carga, el simulador cambia solo al lugar correcto (DC en ciudad o cargador público AC).</li>
-            <li><strong>Fuentes:</strong> un enlace «Ver las fuentes» bajo el banner lleva a la nota de fuentes, que se resalta al llegar.</li>
-            <li><strong>Presentación:</strong> preparación del plan de una presentación del simulador a los empleados de VEV, prevista para la semana que viene.</li>
-            <li><strong>Lo que aprendí:</strong> lo que aún está en pruebas debe quedarse conmigo, y solo se publica lo que está terminado.</li>
-          </ul>
-        </details>
+        <div class="week">
+          <h3 class="week-title">Semana 1 <span class="week-dates">23 – 27 de noviembre</span></h3>
+          <details class="day">
+            <summary><h3>Lunes 23 de noviembre</h3></summary>
+            <ul>
+              <li><strong>Creación de cuentas:</strong> creé mi dirección de correo de VEV y mi cuenta de GitHub.</li>
+              <li><strong>Instalación del puesto de trabajo:</strong> instalé Linux Fedora 44 en el ordenador que me prestaron. Arranqué desde una memoria USB pasando por la BIOS.</li>
+              <li><strong>Navegador:</strong> instalé Google Chrome desde el centro de software de Fedora (la aplicación «&nbsp;Software&nbsp;»), que permite instalar programas sin usar el terminal.</li>
+              <li><strong>Descubrimiento de la empresa:</strong> VEV desarrolla software de gestión para la recarga de vehículos eléctricos. Permite, entre otras cosas:
+                <ul>
+                  <li>localizar los puntos de recarga;</li>
+                  <li>saber quién los usa y quién tiene derecho a usarlos;</li>
+                  <li>seguir la posición de los vehículos;</li>
+                  <li>seguir la energía consumida por las baterías.</li>
+                </ul>
+                <details class="photo"><summary>🖼️ Ver la oferta de VEV en imagen</summary><a href="images/vev-offre-es.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/vev-offre-es.jpg" alt="La oferta de electrificación integral de VEV" loading="lazy"></a><span class="photo-cap">La oferta de electrificación integral de VEV · Haz clic para ampliar</span></details>
+              </li>
+              <li><strong>Tipos de cargadores:</strong> descubrí dos tipos de conectores (haz clic en uno para ver una foto):
+                <ul>
+                  <li>el <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Tipo 2</button><span class="chip-pop plug-pop" role="status"><img src="images/type2.webp" alt="Conector Tipo 2" loading="lazy"><span class="plug-cap">Conector Tipo 2</span></span></span>, de corriente alterna (AC);</li>
+                  <li>el <span class="chip-info plug-info"><button type="button" class="chip-btn plug-btn" aria-expanded="false">Combo CCS2</button><span class="chip-pop plug-pop" role="status"><img src="images/ccs2.jpg" alt="Conector Combo CCS2" loading="lazy"><span class="plug-cap">Conector Combo CCS2</span></span></span>, de corriente continua (DC), más potente.</li>
+                </ul>
+              </li>
+              <li><strong>Taller de maqueta:</strong> recorté hojas que sirvieron de base para una maqueta y luego las pegamos con cinta sobre una tabla. Después corté tiras LED a la longitud adecuada y me explicaron la función de los distintos componentes.
+                <details class="photo"><summary>📷 Ver la foto de la maqueta</summary><a href="images/maquette.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/maquette.jpg" alt="Plano de la maqueta, impreso y pegado sobre la tabla" loading="lazy"></a><span class="photo-cap">Plano de la maqueta, impreso y pegado sobre la tabla · Haz clic para ampliar</span></details>
+              </li>
+              <li><strong>Personalización del entorno:</strong> instalé la extensión de GNOME Dash to Panel. Añade en la parte inferior de la pantalla una barra de tareas como en Windows, con las aplicaciones ancladas, las ventanas abiertas, el reloj y los iconos del sistema.
+                <details class="photo"><summary>📷 Ver mi puesto de trabajo</summary><a href="images/poste.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/poste.jpg" alt="Mi puesto de trabajo: la pantalla con la barra de tareas Dash to Panel abajo y el portátil con Fedora" loading="lazy"></a><span class="photo-cap">Mi puesto de trabajo: la pantalla con la barra de tareas Dash to Panel abajo y el portátil con Fedora · Haz clic para ampliar</span></details>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Martes 24 de noviembre</h3></summary>
+            <ul>
+              <li><strong>Cuentas:</strong> terminé de configurar GitHub y creé una cuenta en la plataforma de VEV, que me permite ver el estado de todos los vehículos.</li>
+              <li><strong>Herramientas de desarrollo:</strong> instalé VS Code desde el terminal y después Claude.</li>
+              <li><strong>Proyecto personal:</strong> con Claude, creé un sitio web con mi CV. Iré añadiendo todo lo que haga durante las prácticas.</li>
+              <li><strong>Proyecto GitHub:</strong> creé el repositorio «&nbsp;stage-at-vev&nbsp;» en GitHub, donde guardo todo mi trabajo de las prácticas. Con Claude en VS Code, inicializamos Git (<code>git init</code>), añadimos los archivos (<code>git add</code>), hicimos los commits (<code>git commit</code>), conectamos la carpeta al repositorio (<code>git remote add origin</code>) y subimos el código (<code>git push</code>). Con cada cambio, hago un nuevo commit y un push.</li>
+              <li><strong>Invitar a una persona:</strong> añadí a una persona a mi proyecto para que pueda verlo y participar: <em>Settings &gt; Collaborators &gt; Add people</em>, y luego su nombre de usuario de GitHub. La persona recibe una invitación que tiene que aceptar.</li>
+              <li><strong>Prueba de un cargador:</strong> me enseñaron cómo comprobar que un punto de recarga funciona bien, cargando un coche:
+                <ul>
+                  <li>se pasa una tarjeta (o se usa la aplicación) para autorizar la carga;</li>
+                  <li>se conecta el coche y se comprueba que la carga empieza;</li>
+                  <li>se sigue la carga en directo en la plataforma de VEV (estado del cargador, potencia, energía);</li>
+                  <li>se detiene la carga y se comprueba que el cargador se libera correctamente.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Miércoles 25 de noviembre</h3></summary>
+            <ul>
+              <li><strong>Publicación del sitio:</strong> activé GitHub Pages en mi repositorio. Mi sitio ahora es público y cualquiera puede verlo en Internet en <a href="https://barouf-elarif.github.io/stage-at-vev/" target="_blank" rel="noopener">barouf-elarif.github.io/stage-at-vev</a>.</li>
+              <li><strong>Un sitio en tres idiomas:</strong> añadí el español además del francés y el inglés, con banderas en la parte superior de la página para cambiar de idioma.</li>
+              <li><strong>Imágenes:</strong> añadí fotos de los conectores Tipo 2 y Combo CCS2 (aparecen al hacer clic en el nombre), el plano de la maqueta y una imagen que presenta la oferta de VEV, que hice traducir al inglés y al español.</li>
+              <li><strong>Enlaces:</strong> mi perfil de Duolingo, páginas de Wikipedia de mis juegos y animes favoritos, y mi correo de VEV en la sección Contacto.</li>
+              <li><strong>Lo que aprendí por primera vez:</strong>
+                <ul>
+                  <li><strong>GitHub Pages:</strong> aloja mi sitio gratis, y cada <code>git push</code> lo actualiza.</li>
+                  <li><strong>Commit y push:</strong> mi sitio no se actualizaba porque había hecho el commit sin el push: el commit guarda en mi ordenador, el push envía a GitHub.</li>
+                  <li><strong>La caché:</strong> después de un push, recargo con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para ver la nueva versión.</li>
+                  <li><strong>El peso de las imágenes:</strong> reduje la foto de la maqueta de 3,4 MB a 220 KB para que el sitio cargue más rápido.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Jueves 26 de noviembre</h3></summary>
+            <ul>
+              <li><strong>Maqueta:</strong> seguí con la maqueta añadiendo carreteras en 3D. Colocamos las carreteras sobre soportes en 3D hechos especialmente para la maqueta y luego los pegamos a la maqueta con velcro.
+                <details class="photo"><summary>📷 Ver la foto de las carreteras 3D</summary><a href="images/maquette-routes.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/maquette-routes.jpg" alt="Las carreteras 3D sobre sus soportes, en el plano de la maqueta" loading="lazy"></a><span class="photo-cap">Las carreteras 3D sobre sus soportes, en el plano de la maqueta · Haz clic para ampliar</span></details>
+              </li>
+              <li><strong>Temas del sitio:</strong> añadí un menú para cambiar el aspecto del sitio: 7 temas a elegir: automático, claro, oscuro y temas de color (Eclipse, Violeta, Verde y Naranja).</li>
+              <li><strong>6 temas secretos:</strong> 4 temas inspirados en mis intereses (Bloodborne, Astro’s Playroom, God of War Ragnarök, Ajedrez), que se desbloquean resolviendo enigmas, y 2 temas de temporada en el menú (Halloween, y Navidad con nieve animada), que se desbloquean encontrando objetos escondidos en los otros temas.</li>
+              <li><strong>Versión para móvil:</strong> en el móvil, las partes del CV se muestran en un carrusel que se desliza, y la barra de navegación se desplaza.</li>
+              <li><strong>Foto:</strong> añadí una foto de mi puesto de trabajo en la personalización del entorno.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Viernes 27 de noviembre</h3></summary>
+            <ul>
+              <li><strong>Prueba de un cargador en el exterior:</strong> volvimos a hacer la prueba de carga de un coche, igual que el martes, pero esta vez instalé yo mismo los cables fuera y pusimos protecciones encima para que nadie los pise.
+                <details class="photo photo-carousel"><summary>📷 Ver las fotos de la prueba (8)</summary><div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Fotos de la prueba del cargador"><div class="carousel-track"><figure class="carousel-slide"><a href="images/borne-27-disjoncteur.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-disjoncteur.jpg" alt="El disyuntor de 63 A (PC 2) que alimenta el cargador" loading="lazy"></a><figcaption>El disyuntor de 63 A (PC 2) que alimenta el cargador</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-prises.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-prises.jpg" alt="La toma industrial PC 2 de 63 A donde se conecta el cargador" loading="lazy"></a><figcaption>La toma industrial PC 2 de 63 A donde se conecta el cargador</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-protections.jpg" alt="Colocando protecciones sobre los cables a lo largo de la acera" loading="lazy"></a><figcaption>Colocando protecciones sobre los cables a lo largo de la acera</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-protections-2.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-protections-2.jpg" alt="Pongo las protecciones para que nadie pise los cables" loading="lazy"></a><figcaption>Pongo las protecciones para que nadie pise los cables</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-branchement.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-branchement.jpg" alt="El conector CCS2 conectado al coche" loading="lazy"></a><figcaption>El conector CCS2 conectado al coche</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-borne.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-ecran-borne.jpg" alt="La pantalla del cargador: carga en curso en CCS Combo 2" loading="lazy"></a><figcaption>La pantalla del cargador: carga en curso en CCS Combo 2</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-ecran-voiture.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-ecran-voiture.jpg" alt="Dentro del coche: la carga se detecta bien" loading="lazy"></a><figcaption>Dentro del coche: la carga se detecta bien</figcaption></figure><figure class="carousel-slide"><a href="images/borne-27-equipe.jpg" target="_blank" rel="noopener" title="Haz clic para ampliar"><img src="images/borne-27-equipe.jpg" alt="Frente al taller, después de la prueba" loading="lazy"></a><figcaption>Frente al taller, después de la prueba</figcaption></figure></div><button type="button" class="carousel-btn carousel-prev" aria-label="Foto anterior">‹</button><button type="button" class="carousel-btn carousel-next" aria-label="Foto siguiente">›</button><div class="carousel-dots"></div></div></details>
+              </li>
+              <li><strong>Claude Code:</strong> instalé Claude Code, el asistente de programación de Anthropic, directamente en el terminal con un solo comando: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Después escribo <code>claude</code> en la carpeta del sitio y le explico en francés lo que quiero cambiar.</li>
+              <li><strong>Simulador de recarga:</strong> nueva parte interactiva del CV que sigue los pasos de la prueba del cargador: pasar la tarjeta, conectar (Tipo 2 o Combo CCS2), iniciar la carga, seguirla en directo y liberar el cargador. Se puede elegir la potencia del cargador (de 3,7 a 22 kW en Tipo 2, de 50 a 350 kW en CCS2), el precio es de 0,56 €/kWh, y una comparativa muestra cuánto habría costado el mismo trayecto en diésel, en el cargador y en casa, con el ahorro al mes y al año y el CO₂ evitado.</li>
+              <li><strong>Fotos de la prueba:</strong> añadí un carrusel de 8 fotos de la prueba del cargador, con las caras y las matrículas difuminadas.</li>
+              <li><strong>Nuevos temas:</strong>
+                <ul>
+                  <li><strong>Ajedrez Premium</strong> (oro y plata): polvo de oro, chispas, sonidos y un mini tablero que reproduce tres partidas famosas: la partida de la Ópera de Morphy (1858), la Inmortal de Anderssen (1851) y el mate de Légal (1750);</li>
+                  <li>2 temas legendarios aún más secretos: <strong>Sangre pálida</strong> y <strong>God of War III</strong>, y un nuevo tema secreto, <strong>Slime Rancher</strong>, con su enigma;</li>
+                  <li>un laboratorio oculto con 15 temas en prueba (Duolingo, Chess, Neón, Retro, Océano, Cuaderno, Espacio, Sakura, Terminal, Volcán, Caramelo, Manga, VEV, Lego y El Muro);</li>
+                  <li>un botón 🔓 junto a las banderas para desbloquear o volver a bloquear todos los temas a la vez.</li>
+                </ul>
+              </li>
+              <li><strong>Correcciones:</strong> un tema bloqueado ya no vuelve a aparecer al recargar la página, y recargar la página ya no lleva al diario.</li>
+              <li><strong>Lo que aprendí:</strong> antes de publicar fotos en Internet, hay que difuminar las caras de las personas (derecho a la propia imagen) y quitar la información oculta en las fotos, como la ubicación GPS.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Semana 2 <span class="week-dates">30 de noviembre – 4 de diciembre</span></h3>
+          <details class="day">
+            <summary><h3>Lunes 30 de noviembre</h3></summary>
+            <ul>
+              <li><strong>Maqueta:</strong> recorté césped artificial con la forma correcta para añadirlo a la maqueta, alrededor de las carreteras.</li>
+              <li><strong>Simulador de recarga mejorado:</strong>
+                <ul>
+                  <li>elección del coche: Tesla (Model 3, Model Y, Model S) u otras marcas (Zoé, Mégane E-Tech, e-208, ID.3, MG4, Ioniq 5, EV6, 500e, Spring), y el coche limita la potencia del cargador;</li>
+                  <li>se pueden ajustar la batería al inicio, el objetivo de carga (la carga se detiene sola) y los precios;</li>
+                  <li>comparativa con el diésel y la gasolina lado a lado: coste por cada 100 km, ahorro al mes, al año y en 5 años, CO₂ evitado, tiempo de carga para cada potencia de cargador y precio de trayectos (instituto, Marsella, Lyon, París);</li>
+                  <li>todo está ordenado en pestañas para que sea más claro.</li>
+                </ul>
+              </li>
+              <li><strong>Ajedrez:</strong> problemas de «Mate en 1» y «Mate en 2» para resolver, y un bot contra el que se puede jugar, con 3 niveles (fácil, medio, difícil). En la página de Intereses, añadí mi apertura favorita (1. e4) y un problema que todo el mundo puede hacer.</li>
+              <li><strong>Intereses:</strong> el género de cada juego y de cada anime (con un enlace a Wikipedia), y lo que me aporta cada uno de mis intereses.</li>
+              <li><strong>Temas secretos:</strong>
+                <ul>
+                  <li>un minijuego en cada tema legendario: la cacería (Sangre pálida), el combate contra los dioses (God of War III), el rancho (Slime Rancher) y el rescate de los bots (Astro Bot), con una moneda para ganar y una tienda;</li>
+                  <li>un nuevo tema secreto, <strong>Astro Bot</strong>, que se desbloquea encontrando 3 bots perdidos escondidos en la página;</li>
+                  <li>citas en la cabecera de cada tema secreto, y la Bestia clerical detrás de los tejados en el tema Bloodborne;</li>
+                  <li>un botón para reiniciar todo mi progreso.</li>
+                </ul>
+              </li>
+              <li><strong>Versión móvil:</strong> el móvil vibra cuando se hace una buena jugada o se desbloquea un tema, y al agitarlo, la cita cambia y el tema reacciona.</li>
+              <li><strong>Lo que aprendí:</strong> Firefox guarda lo que había en los campos de una página cuando se recarga. Por eso el menú «Coche» del simulador seguía en gris después de recargar. Lo arreglamos añadiendo <code>autocomplete="off"</code> a los campos.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Martes 1 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Slack:</strong> instalé Slack, la mensajería de la empresa. Mi tutor de prácticas creó un canal solo para mí.</li>
+              <li><strong>Información para mi simulador:</strong> pedí a todos los empleados de VEV información sobre sus coches (nombre, motor, potencia, consumo, tipo de combustible) para comparar coches de combustión y eléctricos en mi simulador.</li>
+              <li><strong>Laboratorio:</strong> tres nuevos temas de prueba: Agua, Lava, y Agua y Lava. El tema Océano pasa a ser Fondo marino.</li>
+              <li><strong>God of War III:</strong> el paisaje del Olimpo en la cabecera (montaña, templo dorado, nubes y rayos) y auténticas columnas griegas a los lados de la página.</li>
+              <li><strong>Dark Souls III:</strong> un nuevo tema secreto, al mismo nivel que Sangre pálida y God of War III, con su minijuego: hay que esquivar los golpes del jefe en el momento justo para contraatacar.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Miércoles 2 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Maqueta:</strong> pelamos pequeños cables eléctricos, es decir, quitamos la funda de plástico del extremo de cada cable, para poder conectarlos e instalarlos en la maqueta.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Jueves 3 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Nuevos temas:</strong> Ninjago en el laboratorio, y dos nuevos temas secretos: <strong>Ghost of Tsushima</strong> (campo dorado, torii y puesta de sol) y <strong>Lies of P</strong> (la ciudad de Krat de noche, entre la niebla).</li>
+              <li><strong>Ajedrez Premium:</strong> ahora se puede jugar entre dos en la misma pantalla, además de contra el bot.</li>
+              <li><strong>Ghost of Tsushima:</strong> decorados a los lados de la página: un templo, una gran montaña y bambúes.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Viernes 4 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Magnate de la Riviera:</strong> nuevo tema del laboratorio con un juego de mesa jugable:
+                <ul>
+                  <li>se juega contra bots, o entre varios en la misma pantalla;</li>
+                  <li>un tablero de 32 casillas, con un bote, impuestos, puntos de carga y cartas;</li>
+                  <li>se elige la duración de la partida: 30 turnos, 60 turnos o sin límite.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Semana 3 <span class="week-dates">7 – 11 de diciembre</span></h3>
+          <details class="day">
+            <summary><h3>Lunes 7 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Simulador de carga:</strong> ahora tiene su propia web (electro-comparateur). En mi CV, se sustituye por una tarjeta con un enlace a esa web.</li>
+              <li><strong>Icono del sitio:</strong> un enchufe de carga Tipo 2 con un rayo. Aparece en la pestaña del navegador y en la pantalla del móvil cuando se añade el sitio como acceso directo.</li>
+              <li><strong>Versión móvil:</strong> cabecera más compacta, botones más fáciles de pulsar y una barra abajo de la pantalla para pasar a la parte anterior o siguiente del CV.</li>
+              <li><strong>Temas secretos:</strong>
+                <ul>
+                  <li>Ghost of Tsushima: un samurái a lo lejos en el campo, bruma, pájaros y el viento guía del juego que sopla al desplazar la página;</li>
+                  <li>Lies of P: el gran Hotel Krat en la cabecera, el Ergo azul flotando y una calle de Krat a los lados, que se recorre como un nivel del juego.</li>
+                </ul>
+              </li>
+              <li><strong>Correcciones:</strong> el tema elegido se mantiene al recargar la página, y los temas desbloqueados se mantienen al pasar de una página del sitio a la otra.</li>
+              <li><strong>Lo que aprendí:</strong> cuando se abre el sitio desde los archivos del ordenador, Firefox da a cada página su propia memoria (el <code>localStorage</code>). Lo que se guarda en una página no lo conoce la otra, mientras que en línea las dos páginas comparten la misma memoria.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Martes 8 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Diario:</strong> solo se muestran los días, y se hace clic en un día para ver lo que hice.</li>
+              <li><strong>Temas secretos:</strong> <strong>Spider-Man</strong> pasa a ser el 8.º tema secreto (Nueva York a plena luz del día, con su enigma), y los retratos del Padre Gascoigne y de Ludwig llegan a la cacería.</li>
+              <li><strong>Laboratorio:</strong> tres temas nuevos (Demon’s Souls, Inazuma Eleven y otros) y cinco «evoluciones» para probar: La Ciudad de los Anillos, Ghost of Yōtei, Lies of P: Overture, Symbiote y Miles Morales.</li>
+              <li><strong>Demon’s Souls:</strong> el interior del Nexus a partir de una imagen de referencia, con la estatua colgante, los círculos dorados y las cinco piedras de arco alrededor del círculo.</li>
+              <li><strong>Lies of P:</strong> colores y grano acordes con las imágenes del juego.</li>
+              <li><strong>Simulador:</strong> ahora usa los temas del CV, con un menú para elegirlos.</li>
+              <li><strong>Lo que aprendí:</strong> para que una imagen encaje en su escenario, hay que ajustar sus colores y su textura, no solo ponerla encima.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Miércoles 9 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Simulador:</strong> el comparador y el simulador se separan en dos secciones (la ciudad, el coche y los ahorros por un lado; la recarga, su coste y su tiempo por otro), y el simulador pasa a la parte superior de la página con su propio menú «Coche a recargar».</li>
+              <li><strong>Comparador:</strong> cada coche eléctrico se compara con su gemelo de gasolina o diésel (por ejemplo el e-208 y el Peugeot 208), cuyo consumo se utiliza.</li>
+              <li><strong>Lies of P:</strong> el payaso se quita del tema.</li>
+              <li><strong>Lo que aprendí:</strong> comparar dos coches solo tiene sentido si de verdad se parecen.</li>
+            </ul>
+          </details>
+          <details class="day">
+            <summary><h3>Jueves 10 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Simulador:</strong> con mi tutor lo simplificamos y reorganizamos: el título es más claro, la sección «Tu coche y dónde cargas» desaparece y los campos de coche personalizado pasan al simulador.</li>
+              <li><strong>Ajustes:</strong> el objetivo de carga es del 80 % por defecto, el paso «Conectar» muestra un solo conector (el del lugar elegido) y un botón «Restablecer» lo pone todo a cero conservando el idioma y el tema.</li>
+              <li><strong>Textos y pie de página:</strong> se eliminan algunas menciones sin fuente, y el pie de página pasa a tres bloques (el autor, las prácticas en VEV, VEV-IQ).</li>
+              <li><strong>Lo que aprendí:</strong> simplificar es quitar lo que no ayuda al usuario y agrupar lo que va junto.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="week">
+          <h3 class="week-title">Semana 4 <span class="week-dates">14 – 18 de diciembre</span></h3>
+          <details class="day">
+            <summary><h3>Miércoles 16 de diciembre</h3></summary>
+            <ul>
+              <li><strong>Laboratorio:</strong> mis temas de prueba ya no están en el sitio en línea. El frasco 🧪 y el laboratorio solo aparecen en mi ordenador (archivo abierto en local o localhost).</li>
+              <li><strong>Simulador:</strong> los ajustes muestran la ficha del coche elegido (batería, consumo, autonomía, potencia de carga máxima en AC y en DC), y llegan dos coches BYD: el Dolphin y el Seal.</li>
+              <li><strong>Conectores:</strong> el conector Combo CCS2 siempre está visible. Si se conecta un conector que no corresponde al lugar de carga, el simulador cambia solo al lugar correcto (DC en ciudad o cargador público AC).</li>
+              <li><strong>Fuentes:</strong> un enlace «Ver las fuentes» bajo el banner lleva a la nota de fuentes, que se resalta al llegar.</li>
+              <li><strong>Presentación:</strong> preparación del plan de una presentación del simulador a los empleados de VEV, prevista para la semana que viene.</li>
+              <li><strong>Lo que aprendí:</strong> lo que aún está en pruebas debe quedarse conmigo, y solo se publica lo que está terminado.</li>
+            </ul>
+          </details>
+        </div>
       </div>
     </section>
 
