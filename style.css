@@ -1142,6 +1142,11 @@ html:not([lang="es"]) [data-lang="es"] { display: none !important; }
 .sim-ext { margin: -6px 0 14px; }
 .sim-ext a { display: inline-block; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: .9rem; }
 .sim-ext a:hover { background: var(--accent); color: #fff; }
+/* QR code vers le simulateur : toujours noir sur blanc pour rester lisible, quel que soit le thème */
+.sim-qr { display: flex; align-items: center; gap: 14px; margin: 0; }
+.sim-qr img { display: block; width: 120px; height: 120px; padding: 6px; background: #fff; border-radius: 8px; image-rendering: pixelated; }
+.sim-qr figcaption { font-size: .85rem; color: var(--muted, inherit); max-width: 18em; }
+@media print { .sim-qr img { width: 90px; height: 90px; } }
 .sim { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 760px) { .sim { grid-template-columns: 1fr; } }
 .sim-scene { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
