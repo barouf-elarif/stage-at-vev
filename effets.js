@@ -631,10 +631,10 @@
     { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .7, zone: .24, img: "images/pere-gascoigne.webp" },
     { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: .9, zone: .21, img: "images/ludwig.webp" },
     { n: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, speed: 1.1, zone: .18, img: "images/lady-maria.webp" },
-    { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.3, zone: .16 },
+    { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.3, zone: .16, img: "images/gehrman.webp" },
     { n: { fr: "La Présence de la Lune", en: "Moon Presence", es: "La Presencia Lunar" }, speed: 1.55, zone: .14 }
   ];
-  var KOS = { hidden: true, n: { fr: "L’Orphelin de Kos", en: "The Orphan of Kos", es: "El Huérfano de Kos" }, speed: 1.8, zone: .12 };
+  var KOS = { hidden: true, n: { fr: "L’Orphelin de Kos", en: "The Orphan of Kos", es: "El Huérfano de Kos" }, speed: 1.8, zone: .12, img: "images/orphelin-kos.webp" };
   var HT = {
     title: { fr: "La chasse", en: "The hunt", es: "La caza" },
     help: { fr: "Frappe quand la lame est dans la zone rouge (clic, ou barre d’espace) : attaque viscérale !", en: "Strike when the blade is in the red zone (click, or space bar): visceral attack!", es: "Golpea cuando la hoja esté en la zona roja (clic o barra espaciadora): ¡ataque visceral!" },
