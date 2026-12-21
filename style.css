@@ -4314,3 +4314,9 @@ html[data-theme="miles"] .hero::before { content: ""; position: absolute; right:
 @media (max-width: 700px) { html[data-theme="miles"] .hero::before { width: 160px; height: 110px; } }
 @media (prefers-reduced-motion: reduce) { html[data-theme="cite"] .hero::after, html[data-theme="yotei"] .hero::after, html[data-theme="overture"] .hero::after, html[data-theme="symbiote"] .hero::after, html[data-theme="symbiote"] .hero::before, html[data-theme="miles"] .hero::after, html[data-theme="miles"] .hero::before { animation: none; } }
 @media print { html[data-theme="cite"] .hero::after, html[data-theme="yotei"] .hero::after, html[data-theme="overture"] .hero::after, html[data-theme="symbiote"] .hero::after, html[data-theme="symbiote"] .hero::before, html[data-theme="miles"] .hero::after, html[data-theme="miles"] .hero::before { display: none; } }
+
+/* Bouton de don (PayPal), dans l'en-tête du CV et des centres d'intérêt */
+.don-bloc { margin-top: 22px; max-width: 62ch; }
+.don-bloc p { margin: 0 0 4px; font-size: .95rem; opacity: .9; }
+.hero .don-bloc .btn-don { margin-top: 8px; }
+@media print { .don-bloc { display: none; } }
