@@ -1019,7 +1019,7 @@
   ];
   var DT = {
     title: { fr: "Les Seigneurs des cendres", en: "Lords of Cinder", es: "Señores de la Ceniza" },
-    help: { fr: "Fais une roulade (bouton ou barre d’espace) quand l’anneau touche le cercle : esquive parfaite, puis riposte !", en: "Roll (button or space bar) when the ring touches the circle: perfect dodge, then riposte!", es: "Rueda (botón o barra espaciadora) cuando el anillo toque el círculo: ¡esquiva perfecta y contraataque!" },
+    help: { fr: "Fais une roulade (bouton ou barre d’espace) quand le cercle s’allume !", en: "Roll (button or space bar) when the circle lights up!", es: "¡Rueda (botón o barra espaciadora) cuando el círculo se ilumine!" },
     start: { fr: "⚔ Affronter", en: "⚔ Face", es: "⚔ Enfrentar" },
     roll: { fr: "Roulade", en: "Roll", es: "Rodar" },
     hit: { fr: "Esquive parfaite ! Riposte !", en: "Perfect dodge! Riposte!", es: "¡Esquiva perfecta! ¡Contraataque!" },
@@ -1046,7 +1046,7 @@
   ];
   var LT = {
     title: { fr: "Les marionnettes de Krat", en: "The puppets of Krat", es: "Las marionetas de Krat" },
-    help: { fr: "Garde parfaite (bouton ou barre d’espace) quand l’anneau touche le cercle : le coup se brise, puis riposte !", en: "Perfect guard (button or space bar) when the ring touches the circle: the blow breaks, then strike back!", es: "Guardia perfecta (botón o barra espaciadora) cuando el anillo toque el círculo: ¡el golpe se rompe y contraatacas!" },
+    help: { fr: "Garde parfaite (bouton ou barre d’espace) quand le cercle s’allume !", en: "Perfect guard (button or space bar) when the circle lights up!", es: "¡Guardia perfecta (botón o barra espaciadora) cuando el círculo se ilumine!" },
     start: { fr: "⚔ Affronter", en: "⚔ Face", es: "⚔ Enfrentar" },
     roll: { fr: "Garde parfaite", en: "Perfect guard", es: "Guardia perfecta" },
     hit: { fr: "Garde parfaite ! Riposte !", en: "Perfect guard! Riposte!", es: "¡Guardia perfecta! ¡Contraataque!" },
@@ -1068,7 +1068,7 @@
   ];
   var MT = {
     title: { fr: "Les super-vilains de New York", en: "New York’s super villains", es: "Los supervillanos de Nueva York" },
-    help: { fr: "Ton sens d’araignée picote : esquive (bouton ou barre d’espace) quand l’anneau touche le cercle, puis contre-attaque !", en: "Your Spider-Sense is tingling: dodge (button or space bar) when the ring touches the circle, then strike back!", es: "Tu sentido arácnido te avisa: esquiva (botón o barra espaciadora) cuando el anillo toque el círculo, ¡y contraataca!" },
+    help: { fr: "Sens d’araignée : esquive (bouton ou barre d’espace) quand le cercle s’allume !", en: "Spider-Sense: dodge (button or space bar) when the circle lights up!", es: "Sentido arácnido: ¡esquiva (botón o barra espaciadora) cuando el círculo se ilumine!" },
     start: { fr: "🕸 Y aller", en: "🕸 Go", es: "🕸 Vamos" },
     roll: { fr: "Esquiver", en: "Dodge", es: "Esquivar" },
     hit: { fr: "Esquive parfaite ! Toile dans la figure !", en: "Perfect dodge! Web to the face!", es: "¡Esquiva perfecta! ¡Telaraña en la cara!" },
@@ -1091,7 +1091,8 @@
     var won = load(D.key, 0);
     if (i === undefined) i = Math.min(won, LORDS.length - 1);
     var B = LORDS[i], flasks = has("estus") ? 4 : 3;
-    ds = { D: D, i: i, hp: B.hp, es: flasks, maxEs: flasks, dmg: has("cendre") ? 2 : 1, win: has("anneau") ? .16 : .1, time: B.time, phase2: false, s: 3, raf: 0, on: false, over: false, started: false };
+    var hp = Math.max(3, Math.round(B.hp * .6));   // moins de coups à donner qu'avant
+    ds = { D: D, i: i, hp: hp, maxHp: hp, es: flasks, maxEs: flasks, dmg: has("cendre") ? 2 : 1, win: has("anneau") ? .3 : .22, time: B.time * 1.5, s: 3, raf: 0, on: false, over: false, started: false };
     panel.className = "fx-panel fx-ui fx-ds3" + (D.cls ? " " + D.cls : "");
     panel.innerHTML = closeBtn() +
       '<p class="fx-title">' + D.icon + " " + L(DT.title) + "</p>" +
@@ -1111,38 +1112,33 @@
   }
   function dsPaint() {
     if (!panel || !ds) return;
-    panel.querySelector(".ds-hp span").style.width = (Math.max(0, ds.hp) / ds.D.bosses[ds.i].hp * 100) + "%";
+    panel.querySelector(".ds-hp span").style.width = (Math.max(0, ds.hp) / ds.maxHp * 100) + "%";
     var h = ds.D.heal;
     panel.querySelector(".fx-me").innerHTML = L(h.n) + " " + pips(ds.es, ds.maxEs, h.g, '<span class="off">' + h.g + "</span>");
   }
-  // Chaque attaque a sa propre vitesse ; à partir du 2e boss, certaines sont retardées
-  // (l'anneau s'arrête un instant puis repart plus vite), comme les coups piégeux des boss
+  // Version simple : l'anneau se resserre toujours à la même vitesse (un peu plus vite à chaque boss),
+  // sans coups piégeux ; le cercle s'allume quand c'est le bon moment
   function dsAttack() {
     if (!ds || ds.over || !panel) return;
-    var dur = ds.time * rnd(.75, 1.15) * (ds.phase2 ? .8 : 1) * 1000;
-    var feint = ds.i >= 1 && Math.random() < .25 + ds.i * .07;
-    var feintAt = rnd(1.5, 2.3), pause = rnd(250, 600), paused = 0, done = false;
+    var dur = ds.time * 1000;
     ds.on = true; ds.s = 3;
-    var ring = panel.querySelector(".ds-ring"), last = performance.now(), prog = 0;
+    var ring = panel.querySelector(".ds-ring"), target = panel.querySelector(".ds-target"), start = performance.now();
     cancelAnimationFrame(ds.raf);
     (function tick(now) {
-      if (!ds || ds.over || !panel || !ds.on) return;
-      var dt = (now || performance.now()) - last; last = now || performance.now();
-      if (feint && !done && ds.s <= feintAt) {
-        paused += dt;
-        if (paused >= pause) { done = true; dur *= .7; }
-      } else prog += dt / dur;
-      ds.s = 3 - 2.4 * Math.min(1, prog);
+      if (!ds || ds.over || !panel || !ds.on) { target.classList.remove("ready"); return; }
+      ds.s = 3 - 2.4 * Math.min(1, ((now || performance.now()) - start) / dur);
       ring.style.transform = "translate(-50%, -50%) scale(" + ds.s.toFixed(3) + ")";
-      if (ds.s <= 1 - ds.win - .02) { dsHurt(ds.D.t.late); return; }
+      target.classList.toggle("ready", Math.abs(ds.s - 1) <= ds.win);
+      if (ds.s <= 1 - ds.win - .02) { target.classList.remove("ready"); dsHurt(ds.D.t.late); return; }
       ds.raf = requestAnimationFrame(tick);
-    })(last);
+    })(start);
   }
   function dsRoll() {
     if (!ds || !ds.started || ds.over || !ds.on) return;
     var DT = ds.D.t, LORDS = ds.D.bosses;
     var s = ds.s;
     ds.on = false; cancelAnimationFrame(ds.raf);
+    panel.querySelector(".ds-target").classList.remove("ready");
     var msg = panel.querySelector(".fx-msg");
     if (Math.abs(s - 1) <= ds.win) {
       ds.hp -= ds.dmg; snd("hit");
@@ -1163,15 +1159,7 @@
         dsNext(last ? L(DT.retry) : L(DT.next), last ? ds.i : ds.i + 1);
         return;
       }
-      // seconde phase à mi-vie (à partir du 4e boss) : il frappe plus vite
-      if (ds.i >= 3 && !ds.phase2 && ds.hp <= LORDS[ds.i].hp / 2) {
-        ds.phase2 = true; shake();
-        msg.textContent = L(DT.phase); msg.className = "fx-msg bad";
-        setTimeout(dsAttack, 900);
-        return;
-      }
-      // à partir du 3e boss, des enchaînements presque sans pause
-      setTimeout(dsAttack, ds.i >= 2 && Math.random() < .45 ? 200 : rnd(400, 700));
+      setTimeout(dsAttack, 900);
     } else dsHurt(s > 1 ? DT.early : DT.late);
   }
   function dsHurt(text) {
@@ -1187,7 +1175,7 @@
       dsNext(L(ds.D.t.retry), ds.i);
       return;
     }
-    setTimeout(dsAttack, 800);
+    setTimeout(dsAttack, 1100);
   }
   function dsNext(label, i) {
     var b = panel.querySelector(".fx-next");
