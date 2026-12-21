@@ -684,94 +684,94 @@
   // =====================================================================
   // Palesang : les boss qui arrivent après Rom, puis ceux du DLC The Old Hunters (l'Orphelin de Kos reste caché)
   var BOSSES = [
-    { n: { fr: "Le Ressuscité", en: "The One Reborn", es: "El Renacido" }, speed: .7, zone: .24 },
-    { n: { fr: "Micolash, l’Hôte du Cauchemar", en: "Micolash, Host of the Nightmare", es: "Micolash, Anfitrión de la Pesadilla" }, speed: .78, zone: .23 },
-    { n: { fr: "Le Martyr Logarius", en: "Martyr Logarius", es: "El Mártir Logarius" }, speed: .86, zone: .22 },
-    { n: { fr: "Ebrietas, Fille du Cosmos", en: "Ebrietas, Daughter of the Cosmos", es: "Ebrietas, Hija del Cosmos" }, speed: .94, zone: .21 },
-    { n: { fr: "La Nourrice de Mergo", en: "Mergo’s Wet Nurse", es: "La Nodriza de Mergo" }, speed: 1.02, zone: .2 },
+    { n: { fr: "Le Ressuscité", en: "The One Reborn", es: "El Renacido" }, speed: .7, zone: .24, img: "images/bosses/ressuscite.webp" },
+    { n: { fr: "Micolash, l’Hôte du Cauchemar", en: "Micolash, Host of the Nightmare", es: "Micolash, Anfitrión de la Pesadilla" }, speed: .78, zone: .23, img: "images/bosses/micolash.webp" },
+    { n: { fr: "Le Martyr Logarius", en: "Martyr Logarius", es: "El Mártir Logarius" }, speed: .86, zone: .22, img: "images/bosses/logarius.webp" },
+    { n: { fr: "Ebrietas, Fille du Cosmos", en: "Ebrietas, Daughter of the Cosmos", es: "Ebrietas, Hija del Cosmos" }, speed: .94, zone: .21, img: "images/bosses/ebrietas.webp" },
+    { n: { fr: "La Nourrice de Mergo", en: "Mergo’s Wet Nurse", es: "La Nodriza de Mergo" }, speed: 1.02, zone: .2, img: "images/bosses/nourrice-mergo.webp" },
     { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: 1.1, zone: .19, img: "images/ludwig.webp" },
-    { n: { fr: "Les Ratés vivants", en: "Living Failures", es: "Los Fracasos Vivientes" }, speed: 1.18, zone: .18 },
+    { n: { fr: "Les Ratés vivants", en: "Living Failures", es: "Los Fracasos Vivientes" }, speed: 1.18, zone: .18, img: "images/bosses/rates-vivants.webp" },
     { n: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, speed: 1.26, zone: .17, img: "images/lady-maria.webp" },
-    { n: { fr: "Laurence, le premier vicaire", en: "Laurence, the First Vicar", es: "Laurence, el Primer Vicario" }, speed: 1.34, zone: .16 },
+    { n: { fr: "Laurence, le premier vicaire", en: "Laurence, the First Vicar", es: "Laurence, el Primer Vicario" }, speed: 1.34, zone: .16, img: "images/bosses/laurence.webp" },
     { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.44, zone: .15, img: "images/gehrman.webp" },
-    { n: { fr: "La Présence de la Lune", en: "Moon Presence", es: "La Presencia Lunar" }, speed: 1.55, zone: .14 }
+    { n: { fr: "La Présence de la Lune", en: "Moon Presence", es: "La Presencia Lunar" }, speed: 1.55, zone: .14, img: "images/bosses/presence-lune.webp" }
   ];
   // Bloodborne : les premiers boss, jusqu'à Rom
   var BB_BOSSES = [
     { n: { fr: "Le Monstre clérical", en: "Cleric Beast", es: "Bestia clerical" }, speed: .55, zone: .28, img: "images/monstre-clerical.webp" },
     { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .62, zone: .26, img: "images/pere-gascoigne.webp" },
-    { n: { fr: "La Bête assoiffée de sang", en: "Blood-starved Beast", es: "La Bestia hambrienta de sangre" }, speed: .7, zone: .24 },
-    { n: { fr: "La Vicaire Amelia", en: "Vicar Amelia", es: "La Vicaria Amelia" }, speed: .8, zone: .22 },
-    { n: { fr: "La Sorcière de Hemwick", en: "Witch of Hemwick", es: "La Bruja de Hemwick" }, speed: .9, zone: .21 },
-    { n: { fr: "Les Ombres de Yharnam", en: "Shadow of Yharnam", es: "Las Sombras de Yharnam" }, speed: 1, zone: .19 },
-    { n: { fr: "Rom, l’Araignée vacuitée", en: "Rom, the Vacuous Spider", es: "Rom, la Araña Vacua" }, speed: 1.12, zone: .17 }
+    { n: { fr: "La Bête assoiffée de sang", en: "Blood-starved Beast", es: "La Bestia hambrienta de sangre" }, speed: .7, zone: .24, img: "images/bosses/blood-starved-beast.webp" },
+    { n: { fr: "La Vicaire Amelia", en: "Vicar Amelia", es: "La Vicaria Amelia" }, speed: .8, zone: .22, img: "images/bosses/vicaire-amelia.webp" },
+    { n: { fr: "La Sorcière de Hemwick", en: "Witch of Hemwick", es: "La Bruja de Hemwick" }, speed: .9, zone: .21, img: "images/bosses/sorciere-hemwick.webp" },
+    { n: { fr: "Les Ombres de Yharnam", en: "Shadow of Yharnam", es: "Las Sombras de Yharnam" }, speed: 1, zone: .19, img: "images/bosses/ombres-yharnam.webp" },
+    { n: { fr: "Rom, l’Araignée vacuitée", en: "Rom, the Vacuous Spider", es: "Rom, la Araña Vacua" }, speed: 1.12, zone: .17, img: "images/bosses/rom.webp" }
   ];
   var KOS = { hidden: true, n: { fr: "L’Orphelin de Kos", en: "The Orphan of Kos", es: "El Huérfano de Kos" }, speed: 1.8, zone: .12, img: "images/orphelin-kos.webp" };
   // Ghost of Tsushima : les duels de Jin Sakai (l'Aigle vient de l'extension de l'île d'Iki)
   var TS_BOSSES = [
-    { n: { fr: "Ryuzo", en: "Ryuzo", es: "Ryuzo" }, e: "👹", speed: .65, zone: .25 },
-    { n: { fr: "Tomoe", en: "Tomoe", es: "Tomoe" }, e: "🏹", speed: .8, zone: .22 },
-    { n: { fr: "Khotun Khan", en: "Khotun Khan", es: "Khotun Khan" }, e: "🐎", speed: .95, zone: .2 },
-    { n: { fr: "L’Aigle", en: "The Eagle", es: "El Águila" }, e: "🦅", speed: 1.15, zone: .17 },
-    { n: { fr: "Le seigneur Shimura", en: "Lord Shimura", es: "El señor Shimura" }, e: "🏯", speed: 1.35, zone: .15 }
+    { n: { fr: "Ryuzo", en: "Ryuzo", es: "Ryuzo" }, e: "👹", speed: .65, zone: .25, img: "images/bosses/ryuzo.webp" },
+    { n: { fr: "Tomoe", en: "Tomoe", es: "Tomoe" }, e: "🏹", speed: .8, zone: .22, img: "images/bosses/tomoe.webp" },
+    { n: { fr: "Khotun Khan", en: "Khotun Khan", es: "Khotun Khan" }, e: "🐎", speed: .95, zone: .2, img: "images/bosses/khotun-khan.webp" },
+    { n: { fr: "L’Aigle", en: "The Eagle", es: "El Águila" }, e: "🦅", speed: 1.15, zone: .17, img: "images/bosses/aigle.webp" },
+    { n: { fr: "Le seigneur Shimura", en: "Lord Shimura", es: "El señor Shimura" }, e: "🏯", speed: 1.35, zone: .15, img: "images/bosses/shimura.webp" }
   ];
   // Astro Bot : les boss des galaxies
   var AB_BOSSES = [
-    { n: { fr: "Mighty Chewy", en: "Mighty Chewy", es: "Mighty Chewy" }, speed: .6, zone: .27 },
-    { n: { fr: "Wako Tako", en: "Wako Tako", es: "Wako Tako" }, speed: .72, zone: .24 },
-    { n: { fr: "Lady Venomara", en: "Lady Venomara", es: "Lady Venomara" }, speed: .84, zone: .22 },
-    { n: { fr: "Mecha Leon", en: "Mecha Leon", es: "Mecha Leon" }, speed: .96, zone: .2 },
-    { n: { fr: "Falcon McFly", en: "Falcon McFly", es: "Falcon McFly" }, speed: 1.1, zone: .18 },
-    { n: { fr: "Nebulax, la brute de l’espace", en: "Space Bully Nebulax", es: "Nebulax, el abusón espacial" }, speed: 1.3, zone: .15 }
+    { n: { fr: "Mighty Chewy", en: "Mighty Chewy", es: "Mighty Chewy" }, speed: .6, zone: .27, img: "images/bosses/mighty-chewy.webp" },
+    { n: { fr: "Wako Tako", en: "Wako Tako", es: "Wako Tako" }, speed: .72, zone: .24, img: "images/bosses/wako-tako.webp" },
+    { n: { fr: "Lady Venomara", en: "Lady Venomara", es: "Lady Venomara" }, speed: .84, zone: .22, img: "images/bosses/lady-venomara.webp" },
+    { n: { fr: "Mecha Leon", en: "Mecha Leon", es: "Mecha Leon" }, speed: .96, zone: .2, img: "images/bosses/mecha-leon.webp" },
+    { n: { fr: "Falcon McFly", en: "Falcon McFly", es: "Falcon McFly" }, speed: 1.1, zone: .18, img: "images/bosses/falcon-mcfly.webp" },
+    { n: { fr: "Nebulax, la brute de l’espace", en: "Space Bully Nebulax", es: "Nebulax, el abusón espacial" }, speed: 1.3, zone: .15, img: "images/bosses/nebulax.webp" }
   ];
   // God of War III : les dieux de l'Olympe
   var GODS = [
-    { n: { fr: "Poséidon", en: "Poseidon", es: "Poseidón" }, hp: 4, time: 2.2 },
-    { n: { fr: "Hadès", en: "Hades", es: "Hades" }, hp: 4, time: 1.9 },
-    { n: { fr: "Hélios", en: "Helios", es: "Helios" }, hp: 5, time: 1.7 },
-    { n: { fr: "Hermès", en: "Hermes", es: "Hermes" }, hp: 5, time: 1.5 },
-    { n: { fr: "Héraclès", en: "Hercules", es: "Hércules" }, hp: 6, time: 1.3 },
-    { n: { fr: "Zeus", en: "Zeus", es: "Zeus" }, hp: 7, time: 1.15 }
+    { n: { fr: "Poséidon", en: "Poseidon", es: "Poseidón" }, hp: 4, time: 2.2, img: "images/bosses/poseidon.webp" },
+    { n: { fr: "Hadès", en: "Hades", es: "Hades" }, hp: 4, time: 1.9, img: "images/bosses/hades.webp" },
+    { n: { fr: "Hélios", en: "Helios", es: "Helios" }, hp: 5, time: 1.7, img: "images/bosses/helios.webp" },
+    { n: { fr: "Hermès", en: "Hermes", es: "Hermes" }, hp: 5, time: 1.5, img: "images/bosses/hermes.webp" },
+    { n: { fr: "Héraclès", en: "Hercules", es: "Hércules" }, hp: 6, time: 1.3, img: "images/bosses/hercule.webp" },
+    { n: { fr: "Zeus", en: "Zeus", es: "Zeus" }, hp: 7, time: 1.15, img: "images/bosses/zeus.webp" }
   ];
   var SYMS = [{ k: "tri", g: "△" }, { k: "cir", g: "○" }, { k: "sq", g: "□" }, { k: "x", g: "✕" }];
   // God of War (le thème nordique) : de l'Étranger jusqu'à Odin
   var NORSE = [
-    { n: { fr: "L’Étranger", en: "The Stranger", es: "El Extraño" }, e: "🗡️", hp: 4, time: 2.2 },
-    { n: { fr: "Magni et Modi", en: "Magni and Modi", es: "Magni y Modi" }, e: "👬", hp: 4, time: 2, pl: true },
-    { n: { fr: "Baldur", en: "Baldur", es: "Baldur" }, e: "🛡️", hp: 5, time: 1.8 },
-    { n: { fr: "Sigrun, reine des Valkyries", en: "Sigrun, Valkyrie Queen", es: "Sigrun, reina de las valquirias" }, e: "🪽", hp: 5, time: 1.6 },
-    { n: { fr: "Heimdall", en: "Heimdall", es: "Heimdall" }, e: "🌈", hp: 6, time: 1.4 },
-    { n: { fr: "Thor", en: "Thor", es: "Thor" }, e: "⚡", hp: 6, time: 1.25 },
-    { n: { fr: "Odin", en: "Odin", es: "Odín" }, e: "👁️", hp: 7, time: 1.1 }
+    { n: { fr: "L’Étranger", en: "The Stranger", es: "El Extraño" }, e: "🗡️", hp: 4, time: 2.2, img: "images/bosses/baldur.webp" },
+    { n: { fr: "Magni et Modi", en: "Magni and Modi", es: "Magni y Modi" }, e: "👬", hp: 4, time: 2, pl: true, img: "images/bosses/magni-modi.webp" },
+    { n: { fr: "Baldur", en: "Baldur", es: "Baldur" }, e: "🛡️", hp: 5, time: 1.8, img: "images/bosses/baldur.webp" },
+    { n: { fr: "Sigrun, reine des Valkyries", en: "Sigrun, Valkyrie Queen", es: "Sigrun, reina de las valquirias" }, e: "🪽", hp: 5, time: 1.6, img: "images/bosses/sigrun.webp" },
+    { n: { fr: "Heimdall", en: "Heimdall", es: "Heimdall" }, e: "🌈", hp: 6, time: 1.4, img: "images/bosses/heimdall.webp" },
+    { n: { fr: "Thor", en: "Thor", es: "Thor" }, e: "⚡", hp: 6, time: 1.25, img: "images/bosses/thor.webp" },
+    { n: { fr: "Odin", en: "Odin", es: "Odín" }, e: "👁️", hp: 7, time: 1.1, img: "images/bosses/odin.webp" }
   ];
   // Dark Souls III : les Seigneurs des cendres
   var LORDS = [
-    { n: { fr: "Iudex Gundyr", en: "Iudex Gundyr", es: "Iudex Gundyr" }, hp: 4, time: 1.45 },
-    { n: { fr: "Vordt de la vallée Boréale", en: "Vordt of the Boreal Valley", es: "Vordt del Valle Boreal" }, hp: 5, time: 1.3 },
-    { n: { fr: "Les Veilleurs des Abysses", en: "Abyss Watchers", es: "Los Vigilantes del Abismo" }, hp: 6, time: 1.15 },
-    { n: { fr: "Pontife Sulyvahn", en: "Pontiff Sulyvahn", es: "Pontífice Sulyvahn" }, hp: 6, time: 1.05 },
-    { n: { fr: "Le Roi sans nom", en: "Nameless King", es: "El Rey sin Nombre" }, hp: 8, time: .95 },
-    { n: { fr: "L’Âme des cendres", en: "Soul of Cinder", es: "Alma de Ceniza" }, hp: 9, time: .85 }
+    { n: { fr: "Iudex Gundyr", en: "Iudex Gundyr", es: "Iudex Gundyr" }, hp: 4, time: 1.45, img: "images/bosses/iudex-gundyr.webp" },
+    { n: { fr: "Vordt de la vallée Boréale", en: "Vordt of the Boreal Valley", es: "Vordt del Valle Boreal" }, hp: 5, time: 1.3, img: "images/bosses/vordt.webp" },
+    { n: { fr: "Les Veilleurs des Abysses", en: "Abyss Watchers", es: "Los Vigilantes del Abismo" }, hp: 6, time: 1.15, img: "images/bosses/veilleurs-abysses.webp" },
+    { n: { fr: "Pontife Sulyvahn", en: "Pontiff Sulyvahn", es: "Pontífice Sulyvahn" }, hp: 6, time: 1.05, img: "images/bosses/sulyvahn.webp" },
+    { n: { fr: "Le Roi sans nom", en: "Nameless King", es: "El Rey sin Nombre" }, hp: 8, time: .95, img: "images/bosses/roi-sans-nom.webp" },
+    { n: { fr: "L’Âme des cendres", en: "Soul of Cinder", es: "Alma de Ceniza" }, hp: 9, time: .85, img: "images/bosses/ame-cendres.webp" }
   ];
   // Lies of P : de la parade d'Elysion à la Marionnette sans nom
   var LP_BOSSES = [
-    { n: { fr: "Le Maître de la parade", en: "Parade Master", es: "El Maestro del Desfile" }, hp: 4, time: 1.5 },
-    { n: { fr: "Le Gardien mis au rebut", en: "Scrapped Watchman", es: "El Vigilante Desechado" }, hp: 5, time: 1.4 },
-    { n: { fr: "Fuoco, la Flamme du roi", en: "King’s Flame, Fuoco", es: "Fuoco, la Llama del Rey" }, hp: 5, time: 1.3 },
-    { n: { fr: "L’Archevêque déchu Andreus", en: "Fallen Archbishop Andreus", es: "El Arzobispo Caído Andreus" }, hp: 6, time: 1.2 },
-    { n: { fr: "L’Aînée de la Confrérie du Lapin noir", en: "Eldest of the Black Rabbit Brotherhood", es: "La Mayor de la Hermandad del Conejo Negro" }, hp: 6, time: 1.1 },
-    { n: { fr: "Laxasia la Complète", en: "Laxasia the Complete", es: "Laxasia la Completa" }, hp: 7, time: 1 },
-    { n: { fr: "Simon Manus", en: "Simon Manus", es: "Simon Manus" }, hp: 8, time: .92 },
-    { n: { fr: "La Marionnette sans nom", en: "Nameless Puppet", es: "La Marioneta sin Nombre" }, hp: 9, time: .85 }
+    { n: { fr: "Le Maître de la parade", en: "Parade Master", es: "El Maestro del Desfile" }, hp: 4, time: 1.5, img: "images/bosses/maitre-parade.webp" },
+    { n: { fr: "Le Gardien mis au rebut", en: "Scrapped Watchman", es: "El Vigilante Desechado" }, hp: 5, time: 1.4, img: "images/bosses/gardien-rebut.webp" },
+    { n: { fr: "Fuoco, la Flamme du roi", en: "King’s Flame, Fuoco", es: "Fuoco, la Llama del Rey" }, hp: 5, time: 1.3, img: "images/bosses/fuoco.webp" },
+    { n: { fr: "L’Archevêque déchu Andreus", en: "Fallen Archbishop Andreus", es: "El Arzobispo Caído Andreus" }, hp: 6, time: 1.2, img: "images/bosses/andreus.webp" },
+    { n: { fr: "L’Aînée de la Confrérie du Lapin noir", en: "Eldest of the Black Rabbit Brotherhood", es: "La Mayor de la Hermandad del Conejo Negro" }, hp: 6, time: 1.1, img: "images/bosses/ainee-lapin-noir.webp" },
+    { n: { fr: "Laxasia la Complète", en: "Laxasia the Complete", es: "Laxasia la Completa" }, hp: 7, time: 1, img: "images/bosses/laxasia.webp" },
+    { n: { fr: "Simon Manus", en: "Simon Manus", es: "Simon Manus" }, hp: 8, time: .92, img: "images/bosses/simon-manus.webp" },
+    { n: { fr: "La Marionnette sans nom", en: "Nameless Puppet", es: "La Marioneta sin Nombre" }, hp: 9, time: .85, img: "images/bosses/marionnette-sans-nom.webp" }
   ];
   // Marvel's Spider-Man : les Sinistres Six et ceux d'avant
   var SM_BOSSES = [
-    { n: { fr: "Le Caïd", en: "Kingpin", es: "Kingpin" }, e: "🤵", hp: 4, time: 1.55 },
-    { n: { fr: "Shocker", en: "Shocker", es: "Shocker" }, e: "💥", hp: 5, time: 1.4 },
-    { n: { fr: "Electro et le Vautour", en: "Electro and Vulture", es: "Electro y el Buitre" }, e: "⚡", hp: 5, time: 1.3 },
-    { n: { fr: "Le Rhino et le Scorpion", en: "Rhino and Scorpion", es: "Rhino y Escorpión" }, e: "🦏", hp: 6, time: 1.2 },
-    { n: { fr: "Mister Negative", en: "Mister Negative", es: "Mister Negativo" }, e: "☯️", hp: 7, time: 1.05 },
-    { n: { fr: "Docteur Octopus", en: "Doctor Octopus", es: "Doctor Octopus" }, e: "🐙", hp: 8, time: .92 }
+    { n: { fr: "Le Caïd", en: "Kingpin", es: "Kingpin" }, e: "🤵", hp: 4, time: 1.55, img: "images/bosses/caid.webp" },
+    { n: { fr: "Shocker", en: "Shocker", es: "Shocker" }, e: "💥", hp: 5, time: 1.4, img: "images/bosses/shocker.webp" },
+    { n: { fr: "Electro et le Vautour", en: "Electro and Vulture", es: "Electro y el Buitre" }, e: "⚡", hp: 5, time: 1.3, img: "images/bosses/electro-vautour.webp" },
+    { n: { fr: "Le Rhino et le Scorpion", en: "Rhino and Scorpion", es: "Rhino y Escorpión" }, e: "🦏", hp: 6, time: 1.2, img: "images/bosses/rhino-scorpion.webp" },
+    { n: { fr: "Mister Negative", en: "Mister Negative", es: "Mister Negativo" }, e: "☯️", hp: 7, time: 1.05, img: "images/bosses/mister-negative.webp" },
+    { n: { fr: "Docteur Octopus", en: "Doctor Octopus", es: "Doctor Octopus" }, e: "🐙", hp: 8, time: .92, img: "images/bosses/docteur-octopus.webp" }
   ];
 
   // Textes communs
@@ -1482,6 +1482,7 @@
   // ---------------------------------------------------------------------
   function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
   var BB_CREDIT = "Bloodborne © FromSoftware / Sony Interactive Entertainment";
+  var GOW_CREDIT = "God of War © Santa Monica Studio / Sony Interactive Entertainment";
   var COMBATS = {
     lunesang: mix(PARRY, {
       key: "fx-palesang", bosses: BOSSES, credit: BB_CREDIT,
@@ -1498,14 +1499,14 @@
       }
     }),
     bloodborne: mix(PARRY, { key: "fx-hunt-bb", bosses: BB_BOSSES, credit: BB_CREDIT, winPts: 0 }),
-    ragnarok: mix(AXE, { key: "fx-norse", bosses: NORSE }),
-    gow3: mix(QTE, { key: "fx-gods", bosses: GODS }),
-    ds3: mix(SOULS, { key: "fx-ds3", bosses: LORDS }),
-    liesofp: mix(GUARD, { key: "fx-liesofp", bosses: LP_BOSSES }),
-    tsushima: mix(STANDOFF, { key: "fx-tsushima", bosses: TS_BOSSES }),
-    spiderman: mix(WEB, { key: "fx-spiderman", bosses: SM_BOSSES }),
+    ragnarok: mix(AXE, { key: "fx-norse", bosses: NORSE, credit: GOW_CREDIT }),
+    gow3: mix(QTE, { key: "fx-gods", bosses: GODS, credit: GOW_CREDIT }),
+    ds3: mix(SOULS, { key: "fx-ds3", bosses: LORDS, credit: "Dark Souls III © FromSoftware / Bandai Namco" }),
+    liesofp: mix(GUARD, { key: "fx-liesofp", bosses: LP_BOSSES, credit: "Lies of P © Round8 Studio / Neowiz" }),
+    tsushima: mix(STANDOFF, { key: "fx-tsushima", bosses: TS_BOSSES, credit: "Ghost of Tsushima © Sucker Punch Productions / Sony Interactive Entertainment" }),
+    spiderman: mix(WEB, { key: "fx-spiderman", bosses: SM_BOSSES, credit: "Marvel’s Spider-Man © Insomniac Games / Sony Interactive Entertainment / Marvel" }),
     astrobot: mix(WEAK, {
-      key: "fx-ab-boss", bosses: AB_BOSSES,
+      key: "fx-ab-boss", bosses: AB_BOSSES, credit: "Astro Bot © Team Asobi / Sony Interactive Entertainment",
       wire: function (F) {
         WEAK.wire(F);
         $b(".fx-back").addEventListener("click", function () { bfStop(); rescueOpen(); });

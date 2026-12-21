@@ -2969,8 +2969,17 @@ html[data-theme="astrobot"] .ab-fly svg [stroke="#c9d8f5"], html[data-theme="ast
 
 /* Portrait du boss dans « La chasse » (le Monstre clérical) */
 .hunt-portrait { margin: 8px 0 6px; padding: 6px; border-radius: 8px; background: #efe6dc; border: 1px solid #5a2a30; text-align: center; }
-.hunt-portrait img { display: block; width: 100%; max-height: 190px; object-fit: contain; transition: filter .3s, opacity .6s, transform .6s; }
+.hunt-portrait img { display: block; width: 100%; max-height: 170px; object-fit: contain; transition: filter .3s, opacity .6s, transform .6s; }
 .hunt-portrait figcaption { margin-top: 4px; font-size: .62rem; color: #6b4a44; }
+/* Les jeux aux images sombres : le cadre prend les couleurs du thème */
+.fx-th-gow3 .hunt-portrait, .fx-th-ragnarok .hunt-portrait, .fx-th-ds3 .hunt-portrait, .fx-th-liesofp .hunt-portrait,
+.fx-th-tsushima .hunt-portrait, .fx-th-spiderman .hunt-portrait { background: rgba(0,0,0,.35); border-color: var(--fx-border); }
+.fx-th-gow3 .hunt-portrait figcaption, .fx-th-ragnarok .hunt-portrait figcaption, .fx-th-ds3 .hunt-portrait figcaption, .fx-th-liesofp .hunt-portrait figcaption,
+.fx-th-tsushima .hunt-portrait figcaption, .fx-th-spiderman .hunt-portrait figcaption { color: var(--fx-muted); }
+.fx-th-astrobot .hunt-portrait { background: #fff; border-color: var(--fx-border); }
+.fx-th-astrobot .hunt-portrait figcaption { color: #4a5a80; }
+/* Écran peu haut : portrait plus petit pour que le combat tienne sans défiler */
+@media (max-height: 900px) { .hunt-portrait img { max-height: 110px; } .hunt-portrait { margin: 6px 0 4px; padding: 4px; } }
 .hunt-portrait.hurt img { animation: hunt-hurt .35s; }
 @keyframes hunt-hurt { 20% { transform: translateX(-6px); filter: sepia(1) saturate(6) hue-rotate(-40deg); } 60% { transform: translateX(6px); } }
 .hunt-portrait.down img { opacity: .35; transform: rotate(-6deg) translateY(10px); filter: grayscale(1); }
