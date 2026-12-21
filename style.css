@@ -2610,6 +2610,17 @@ html[data-theme="lunesang"] .ls-crow { pointer-events: auto; cursor: crosshair; 
 
 /* Phrase du défi dans le pied de page */
 .footer-quest { margin: 0 auto 10px; font-size: .9rem; font-weight: 600; text-align: center; opacity: .95; }
+.quest-riddle { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 500; font-style: italic; opacity: .8; }
+/* Indice des thèmes secrets : le score Elo brille doucement et une bulle apparaît au survol (voir theme.js) */
+.stat-value.elo-hint { position: relative; cursor: pointer; animation: elo-glow 2.8s ease-in-out infinite; }
+@keyframes elo-glow { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 10px var(--accent), 0 0 22px var(--accent); } }
+.stat-value.elo-hint::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); white-space: nowrap; padding: 5px 10px; border-radius: 8px;
+  font-size: .8rem; font-weight: 600; text-shadow: none; background: var(--navy); color: #fff; box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.stat-value.elo-hint:hover::after, .stat-value.elo-hint:focus-visible::after { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .stat-value.elo-hint { animation: none; text-decoration: underline dotted; } }
 
 /* Citations des thèmes (effets.js) : couleurs par défaut, celles du thème */
 .fx-quote { color: inherit; border-left-color: var(--accent); }

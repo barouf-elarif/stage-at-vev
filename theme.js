@@ -213,6 +213,17 @@
 
     // Score Elo : 8 clics pour trouver la section
     var elo = document.querySelector(".stat-value");
+    // Indice : tant que la section n'est pas trouvée, le score Elo brille doucement et une bulle invite à cliquer
+    var ELO_HINT = { fr: "Clique-moi… beaucoup 👀", en: "Click me… a lot 👀", es: "Haz clic… muchas veces 👀" };
+    function eloHint() {
+      if (!elo) return;
+      var on = secrets.hidden;
+      elo.classList.toggle("elo-hint", on);
+      if (on) elo.dataset.hint = ELO_HINT[document.documentElement.lang] || ELO_HINT.fr; else delete elo.dataset.hint;
+    }
+    eloHint();
+    new MutationObserver(eloHint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(eloHint).observe(secrets, { attributes: true, attributeFilter: ["hidden"] });
     if (elo) {
       var eloClicks = 0, eloTimer = null;
       elo.addEventListener("click", function () {
