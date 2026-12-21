@@ -2926,17 +2926,18 @@ html[data-theme="astrobot"] .card:hover { transform: translateY(-3px); box-shado
 .ep-puzzle { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); max-width: 380px; }
 .ep-title { margin: 0 0 2px; font-weight: 800; color: var(--heading); }
 .ep-sub { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
-.ep-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; border: 3px solid #5b4636; border-radius: 4px; overflow: hidden; }
+.ep-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; border: 3px solid color-mix(in srgb, var(--accent) 60%, #000); border-radius: 4px; overflow: hidden; }
 .ep-board.shake { animation: pz-shake .4s; }
 .ep-sq { padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; font: inherit; }
-.ep-sq.light { background: #f0d9b5; }
-.ep-sq.dark { background: #b58863; }
+/* L'échiquier prend les couleurs du thème : cases claires teintées, cases foncées dans la couleur d'accent */
+.ep-sq.light { background: color-mix(in srgb, var(--accent) 18%, #fff); }
+.ep-sq.dark { background: color-mix(in srgb, var(--accent) 80%, #fff); }
 .ep-sq:hover { box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
-.ep-sq.sel { box-shadow: inset 0 0 0 3px #2ecc71; }
+.ep-sq.sel { box-shadow: inset 0 0 0 3px var(--heading), inset 0 0 0 5px #fff; }
 .ep-sq.mate { background: #f6e27a; }
 .ep-piece { font-size: clamp(20px, 6vw, 30px); line-height: 1; }
 .ep-piece.w { color: #fffdf2; text-shadow: 0 0 2px #1d1d1d, 0 1px 0 #1d1d1d, 0 0 1px #1d1d1d; }
-.ep-piece.b { color: #1d1d1d; }
+.ep-piece.b { color: #1d1d1d; text-shadow: 0 0 2px rgba(255,255,255,.55); }
 .ep-msg { min-height: 1.4em; margin: 8px 0 4px; font-size: .88rem; font-weight: 700; }
 .ep-msg.ok { color: #2e9e5b; }
 .ep-msg.ko { color: #c0392b; }
