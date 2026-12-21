@@ -3429,6 +3429,41 @@ html[data-theme="ds3"] .fx-quote cite { color: #e3cc8f; }
   background: #1c1915; color: #e3cc8f; border: 1px solid #d9822b; border-radius: 4px; box-shadow: inset 0 0 12px rgba(217,130,43,.2); }
 .ds-roll:active { transform: scale(.98); background: #2a241d; }
 
+/* ===================== Boss des autres thèmes secrets (voir effets.js) : couleurs du bouton, du panneau et des jeux ===================== */
+html[data-theme="bloodborne"] { --fx-bg: #12161c; --fx-fg: #d8d4cc; --fx-border: #a3141b; --fx-accent: #a3141b; --fx-gold: #d9c38a; --fx-muted: #8e9198; }
+html[data-theme="ragnarok"] { --fx-bg: #1e2226; --fx-fg: #eef1f4; --fx-border: #8fb8d8; --fx-accent: #a3161d; --fx-gold: #cfe6f7; --fx-muted: #a7b1ba; }
+html[data-theme="tsushima"] { --fx-bg: #1c1a17; --fx-fg: #f1ebdf; --fx-border: #b3261e; --fx-accent: #b3261e; --fx-gold: #e8c15a; --fx-muted: #b5a994; }
+html[data-theme="liesofp"] { --fx-bg: #121011; --fx-fg: #e3ddd0; --fx-border: #c9a45c; --fx-accent: #4fb3ff; --fx-gold: #e0bf78; --fx-muted: #9a958a; }
+html[data-theme="spiderman"] { --fx-bg: #13244a; --fx-fg: #ffffff; --fx-border: #c8202e; --fx-accent: #c8202e; --fx-gold: #ffd84a; --fx-muted: #a9b8d6; }
+/* God of War : la glace et la hache Léviathan */
+.fx-norse .gods-hp span { background: linear-gradient(90deg, #5d93bd, #cfe6f7); }
+.fx-norse .gods-sym, .fx-norse .gods-key { background: #12161a; }
+/* Ghost of Tsushima : lame d'or sur papier sombre, zone rouge laque */
+.fx-ts .hunt-bar { background: #2a2520; border-color: #5a4a3a; }
+.fx-ts .hunt-zone { background: linear-gradient(180deg, #d0342a, #7a1510); box-shadow: 0 0 10px #b3261e; }
+.fx-ts .hunt-blade { background: #e8c15a; box-shadow: 0 0 8px #e8c15a; }
+.fx-ts .fx-foe-hp i.on { background: #b3261e; box-shadow: 0 0 6px #b3261e; }
+/* Astro Bot : zone bleue, poing blanc */
+.fx-abboss .hunt-bar { background: #13245c; border-color: #2f4f9a; }
+.fx-abboss .hunt-zone { background: linear-gradient(180deg, #7fd0ff, #1f6bff); box-shadow: 0 0 12px #1f6bff; }
+.fx-abboss .hunt-blade { background: #fff; }
+.fx-abboss .fx-foe-hp i { background: #1d2c5c; }
+.fx-abboss .fx-foe-hp i.on { background: #7fd0ff; box-shadow: 0 0 6px #1f6bff; }
+.fx-abboss .fx-title, .fx-abboss .fx-foe { font-family: inherit; }
+/* Lies of P : la lampe bleue et l'or de l'Hôtel Krat */
+.fx-lp .ds-hp span { background: linear-gradient(90deg, #a8843c, #e0bf78); }
+.fx-lp .ds-arena { background: radial-gradient(circle at 50% 50%, rgba(79,179,255,.18), transparent 60%), #0e0c0d; border-color: #333131; }
+.fx-lp .ds-target { border-color: #e0bf78; box-shadow: 0 0 14px rgba(224,191,120,.5); }
+.fx-lp .ds-ring { border-color: #4fb3ff; box-shadow: 0 0 10px rgba(79,179,255,.6); }
+.fx-lp .ds-roll { color: #e0bf78; border-color: #c9a45c; background: #1b1919; }
+/* Spider-Man : rouge et bleu, une toile au centre */
+.fx-sm .ds-hp span { background: linear-gradient(90deg, #c8202e, #ff5a64); }
+.fx-sm .ds-arena { background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.07) 0 2deg, transparent 2deg 30deg), radial-gradient(circle, rgba(200,32,46,.25), transparent 60%), #0f1d3d; border-color: #2f5aa8; }
+.fx-sm .ds-target { border-color: #fff; box-shadow: 0 0 14px rgba(255,255,255,.5); }
+.fx-sm .ds-ring { border-color: #c8202e; box-shadow: 0 0 10px rgba(200,32,46,.7); }
+.fx-sm .ds-roll { font-family: inherit; color: #fff; background: #c8202e; border-color: #ff5a64; }
+.fx-sm .fx-title, .fx-sm .fx-foe { font-family: inherit; text-transform: none; }
+
 /* Bouton du thème secret et son aperçu : le feu de camp dans la nuit */
 .sw-ds3 { background: radial-gradient(circle at 50% 72%, #ffd27a 0 10%, #ff7a1a 20%, rgba(217,130,43,.35) 40%, transparent 60%), linear-gradient(180deg, #2a251f, #12100d); }
 .secret-btn[data-secret="ds3"] { border-color: #d9822b; }

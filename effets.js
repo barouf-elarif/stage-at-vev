@@ -10,6 +10,8 @@
 //  - une boutique dans chaque mini-jeu : on dépense ses Échos, Orbes ou Newbucks pour des améliorations
 //  - un événement quand on arrive tout en bas de la page
 // Et des citations dans l'en-tête pour tous les autres thèmes secrets (Bloodborne, Astro, God of War, Échecs, Halloween, Noël).
+// Les boss : Bloodborne et Ghost of Tsushima utilisent la chasse, God of War le combat à boutons,
+// Lies of P et Spider-Man le duel à l'anneau (comme Dark Souls III) ; Astro Bot a ses boss dans le sauvetage.
 (function () {
   var html = document.documentElement;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,6 +86,23 @@
     miss: function () { noise(.35, .7, 200); tone(90, 50, .5, .25, "sawtooth"); },
     win: function () { [131, 196, 262, 330].forEach(function (f, i) { tone(f, 0, 2.2, .12, "sine", i * .18); }); },
     coin: function () { tone(400, 1200, .25, .07, "sine"); }
+  };
+  SND.bloodborne = SND.lunesang;
+  SND.ragnarok = SND.gow3;
+  SND.tsushima = {
+    hit: function () { noise(.08, .5, 4500, "highpass"); tone(900, 300, .18, .15, "triangle"); },
+    miss: function () { noise(.3, .6, 300); },
+    win: function () { [294, 392, 440, 587].forEach(function (f, i) { tone(f, 0, 1.6, .12, "sine", i * .2); }); }
+  };
+  SND.liesofp = {
+    hit: function () { noise(.1, .5, 3000, "highpass"); tone(700, 350, .2, .16, "square"); },
+    miss: function () { noise(.35, .6, 220); tone(110, 55, .4, .2, "sawtooth"); },
+    win: function () { [220, 262, 330, 392].forEach(function (f, i) { tone(f, 0, 1.8, .11, "triangle", i * .16); }); }
+  };
+  SND.spiderman = {
+    hit: function () { noise(.06, .4, 5000, "highpass"); tone(500, 1000, .12, .16, "square"); },
+    miss: function () { tone(260, 100, .3, .2, "sawtooth"); },
+    win: function () { [392, 523, 659, 784].forEach(function (f, i) { tone(f, 0, .5, .13, "square", i * .1); }); }
   };
   // vibrations au téléphone (tactile.js), en même temps que les sons
   var VIBE = { hit: 20, miss: [90], win: [60, 40, 60, 40, 120], coin: 8 };
@@ -547,6 +566,13 @@
   GAME_NAME.astrobot = { fr: "Sauvetage des bots", en: "Bot rescue", es: "Rescate de bots" };
   GAME_ICON.ds3 = "⚔️";
   GAME_NAME.ds3 = { fr: "Les Seigneurs des cendres", en: "Lords of Cinder", es: "Señores de la Ceniza" };
+  // Thèmes secrets sans effets sur toute la page, mais avec leurs boss (bouton en bas à droite)
+  var BOSS_ONLY = ["bloodborne", "ragnarok", "tsushima", "liesofp", "spiderman"];
+  GAME_ICON.bloodborne = "🩸"; GAME_NAME.bloodborne = { fr: "La chasse", en: "The hunt", es: "La caza" };
+  GAME_ICON.ragnarok = "🪓"; GAME_NAME.ragnarok = { fr: "Combat contre les Ases", en: "Fight the Aesir", es: "Combate contra los Æsir" };
+  GAME_ICON.tsushima = "⚔️"; GAME_NAME.tsushima = { fr: "Les duels de Tsushima", en: "The duels of Tsushima", es: "Los duelos de Tsushima" };
+  GAME_ICON.liesofp = "🎭"; GAME_NAME.liesofp = { fr: "Les marionnettes de Krat", en: "The puppets of Krat", es: "Las marionetas de Krat" };
+  GAME_ICON.spiderman = "🕷️"; GAME_NAME.spiderman = { fr: "Les super-vilains", en: "Super villains", es: "Los supervillanos" };
   var muteBtn = null, gameBtn = null, panel = null, gameStop = null;
   function showUi(on) {
     if (on) {
@@ -569,7 +595,7 @@
       }
       gameBtn.textContent = GAME_ICON[theme()];
       gameBtn.title = L(GAME_NAME[theme()]); gameBtn.setAttribute("aria-label", gameBtn.title);
-      if (!counterEl) { counterEl = el("div", "fx-counter fx-ui"); counterEl.setAttribute("aria-live", "polite"); document.body.appendChild(counterEl); }
+      if (!counterEl && COUNTER[theme()]) { counterEl = el("div", "fx-counter fx-ui"); counterEl.setAttribute("aria-live", "polite"); document.body.appendChild(counterEl); }
       paintCounter();
     } else {
       closePanel();
@@ -626,13 +652,46 @@
   // Mini-jeu de Palesang : la chasse
   // Une lame va et vient sur une barre ; il faut frapper quand elle est dans la zone rouge.
   // =====================================================================
+  // Palesang : les boss qui arrivent après Rom, puis ceux du DLC The Old Hunters (l'Orphelin de Kos reste caché)
   var BOSSES = [
-    { n: { fr: "Le Monstre clérical", en: "Cleric Beast", es: "Bestia clerical" }, speed: .6, zone: .26, img: "images/monstre-clerical.webp" },
-    { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .7, zone: .24, img: "images/pere-gascoigne.webp" },
-    { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: .9, zone: .21, img: "images/ludwig.webp" },
-    { n: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, speed: 1.1, zone: .18, img: "images/lady-maria.webp" },
-    { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.3, zone: .16, img: "images/gehrman.webp" },
+    { n: { fr: "Le Ressuscité", en: "The One Reborn", es: "El Renacido" }, speed: .7, zone: .24 },
+    { n: { fr: "Micolash, l’Hôte du Cauchemar", en: "Micolash, Host of the Nightmare", es: "Micolash, Anfitrión de la Pesadilla" }, speed: .78, zone: .23 },
+    { n: { fr: "Le Martyr Logarius", en: "Martyr Logarius", es: "El Mártir Logarius" }, speed: .86, zone: .22 },
+    { n: { fr: "Ebrietas, Fille du Cosmos", en: "Ebrietas, Daughter of the Cosmos", es: "Ebrietas, Hija del Cosmos" }, speed: .94, zone: .21 },
+    { n: { fr: "La Nourrice de Mergo", en: "Mergo’s Wet Nurse", es: "La Nodriza de Mergo" }, speed: 1.02, zone: .2 },
+    { n: { fr: "Ludwig, l’Épée sacrée", en: "Ludwig, the Holy Blade", es: "Ludwig, la Espada Sagrada" }, speed: 1.1, zone: .19, img: "images/ludwig.webp" },
+    { n: { fr: "Les Ratés vivants", en: "Living Failures", es: "Los Fracasos Vivientes" }, speed: 1.18, zone: .18 },
+    { n: { fr: "Lady Maria", en: "Lady Maria", es: "Lady María" }, speed: 1.26, zone: .17, img: "images/lady-maria.webp" },
+    { n: { fr: "Laurence, le premier vicaire", en: "Laurence, the First Vicar", es: "Laurence, el Primer Vicario" }, speed: 1.34, zone: .16 },
+    { n: { fr: "Gehrman, le premier chasseur", en: "Gehrman, the First Hunter", es: "Gehrman, el Primer Cazador" }, speed: 1.44, zone: .15, img: "images/gehrman.webp" },
     { n: { fr: "La Présence de la Lune", en: "Moon Presence", es: "La Presencia Lunar" }, speed: 1.55, zone: .14 }
+  ];
+  // Bloodborne : les premiers boss, jusqu'à Rom
+  var BB_BOSSES = [
+    { n: { fr: "Le Monstre clérical", en: "Cleric Beast", es: "Bestia clerical" }, speed: .55, zone: .28, img: "images/monstre-clerical.webp" },
+    { n: { fr: "Père Gascoigne", en: "Father Gascoigne", es: "Padre Gascoigne" }, speed: .62, zone: .26, img: "images/pere-gascoigne.webp" },
+    { n: { fr: "La Bête assoiffée de sang", en: "Blood-starved Beast", es: "La Bestia hambrienta de sangre" }, speed: .7, zone: .24 },
+    { n: { fr: "La Vicaire Amelia", en: "Vicar Amelia", es: "La Vicaria Amelia" }, speed: .8, zone: .22 },
+    { n: { fr: "La Sorcière de Hemwick", en: "Witch of Hemwick", es: "La Bruja de Hemwick" }, speed: .9, zone: .21 },
+    { n: { fr: "Les Ombres de Yharnam", en: "Shadow of Yharnam", es: "Las Sombras de Yharnam" }, speed: 1, zone: .19 },
+    { n: { fr: "Rom, l’Araignée vacuitée", en: "Rom, the Vacuous Spider", es: "Rom, la Araña Vacua" }, speed: 1.12, zone: .17 }
+  ];
+  // Ghost of Tsushima : les duels de Jin Sakai (l'Aigle vient de l'extension de l'île d'Iki)
+  var TS_BOSSES = [
+    { n: { fr: "Ryuzo", en: "Ryuzo", es: "Ryuzo" }, speed: .65, zone: .25 },
+    { n: { fr: "Tomoe", en: "Tomoe", es: "Tomoe" }, speed: .8, zone: .22 },
+    { n: { fr: "Khotun Khan", en: "Khotun Khan", es: "Khotun Khan" }, speed: .95, zone: .2 },
+    { n: { fr: "L’Aigle", en: "The Eagle", es: "El Águila" }, speed: 1.15, zone: .17 },
+    { n: { fr: "Le seigneur Shimura", en: "Lord Shimura", es: "El señor Shimura" }, speed: 1.35, zone: .15 }
+  ];
+  // Astro Bot : les boss des galaxies
+  var AB_BOSSES = [
+    { n: { fr: "Mighty Chewy", en: "Mighty Chewy", es: "Mighty Chewy" }, speed: .6, zone: .27 },
+    { n: { fr: "Wako Tako", en: "Wako Tako", es: "Wako Tako" }, speed: .72, zone: .24 },
+    { n: { fr: "Lady Venomara", en: "Lady Venomara", es: "Lady Venomara" }, speed: .84, zone: .22 },
+    { n: { fr: "Mecha Leon", en: "Mecha Leon", es: "Mecha Leon" }, speed: .96, zone: .2 },
+    { n: { fr: "Falcon McFly", en: "Falcon McFly", es: "Falcon McFly" }, speed: 1.1, zone: .18 },
+    { n: { fr: "Nebulax, la brute de l’espace", en: "Space Bully Nebulax", es: "Nebulax, el abusón espacial" }, speed: 1.3, zone: .15 }
   ];
   var KOS = { hidden: true, n: { fr: "L’Orphelin de Kos", en: "The Orphan of Kos", es: "El Huérfano de Kos" }, speed: 1.8, zone: .12, img: "images/orphelin-kos.webp" };
   var HT = {
@@ -652,30 +711,75 @@
     kosWin: { fr: "L’Orphelin de Kos est vaincu. Ta Lucidité grandit…", en: "The Orphan of Kos is defeated. Your Insight grows…", es: "El Huérfano de Kos ha sido derrotado. Tu Perspicacia crece…" },
     next7: { fr: "Prochain secret à ", en: "Next secret at ", es: "Próximo secreto con " }
   };
+  var TT = {
+    title: { fr: "Les duels de Tsushima", en: "The duels of Tsushima", es: "Los duelos de Tsushima" },
+    help: { fr: "Dégaine quand la lame est dans la zone rouge (clic, ou barre d’espace) : coup parfait !", en: "Draw your sword when the blade is in the red zone (click, or space bar): perfect strike!", es: "Desenvaina cuando la hoja esté en la zona roja (clic o barra espaciadora): ¡golpe perfecto!" },
+    strike: { fr: "⚔ Dégainer", en: "⚔ Draw", es: "⚔ Desenvainar" },
+    hit: { fr: "Coup parfait !", en: "Perfect strike!", es: "¡Golpe perfecto!" },
+    miss: { fr: "Trop tôt… l’adversaire te touche !", en: "Too soon… your opponent cuts you!", es: "Demasiado pronto… ¡el rival te alcanza!" },
+    win: { fr: "DUEL REMPORTÉ", en: "DUEL WON", es: "DUELO GANADO" },
+    dead: { fr: "TU ES TOMBÉ", en: "YOU HAVE FALLEN", es: "HAS CAÍDO" },
+    next: { fr: "Duel suivant ›", en: "Next duel ›", es: "Siguiente duelo ›" },
+    retry: { fr: "Réessayer", en: "Try again", es: "Reintentar" },
+    all: { fr: "Tsushima est libre. Le Fantôme veille sur l’île.", en: "Tsushima is free. The Ghost watches over the island.", es: "Tsushima es libre. El Fantasma vela por la isla." },
+    count: { fr: "Duels gagnés", en: "Duels won", es: "Duelos ganados" },
+    vials: { fr: "Détermination", en: "Resolve", es: "Determinación" }
+  };
+  var AT = {
+    title: { fr: "Les boss de la galaxie", en: "Galaxy bosses", es: "Jefes de la galaxia" },
+    help: { fr: "Frappe quand le poing est dans la zone bleue (clic, ou barre d’espace) !", en: "Punch when the fist is in the blue zone (click, or space bar)!", es: "¡Golpea cuando el puño esté en la zona azul (clic o barra espaciadora)!" },
+    strike: { fr: "👊 Coup de poing", en: "👊 Punch", es: "👊 Puñetazo" },
+    hit: { fr: "Bam ! En plein dans le mille !", en: "Bam! Right on target!", es: "¡Pum! ¡Justo en el blanco!" },
+    miss: { fr: "Raté… le boss te renvoie en arrière !", en: "Missed… the boss knocks you back!", es: "Fallaste… ¡el jefe te hace retroceder!" },
+    win: { fr: "BOSS VAINCU !", en: "BOSS DEFEATED!", es: "¡JEFE DERROTADO!" },
+    dead: { fr: "Oups ! Astro doit recommencer", en: "Oops! Astro has to try again", es: "¡Uy! Astro tiene que volver a intentarlo" },
+    next: { fr: "Boss suivant ›", en: "Next boss ›", es: "Siguiente jefe ›" },
+    retry: { fr: "Réessayer", en: "Try again", es: "Reintentar" },
+    all: { fr: "Nebulax est vaincu : le vaisseau mère est sauvé !", en: "Nebulax is beaten: the mothership is saved!", es: "Nebulax ha sido derrotado: ¡la nave nodriza está a salvo!" },
+    count: { fr: "Boss vaincus", en: "Bosses defeated", es: "Jefes derrotados" },
+    vials: { fr: "Vies", en: "Lives", es: "Vidas" },
+    open: { fr: "👾 Affronter les boss", en: "👾 Fight the bosses", es: "👾 Enfrentar a los jefes" },
+    back: { fr: "‹ Retour au sauvetage", en: "‹ Back to the rescue", es: "‹ Volver al rescate" }
+  };
+  // Chaque thème qui utilise la chasse : sa liste de boss, ses textes, l'endroit où on garde la progression
+  var BB_CREDIT = "Bloodborne © FromSoftware / Sony Interactive Entertainment";
+  var HUNTS = {
+    lunesang: { key: "fx-palesang", bosses: BOSSES, t: HT, icon: "🩸", credit: BB_CREDIT, kos: true },
+    bloodborne: { key: "fx-hunt-bb", bosses: BB_BOSSES, t: HT, icon: "🩸", credit: BB_CREDIT },
+    tsushima: { key: "fx-tsushima", bosses: TS_BOSSES, t: TT, icon: "⚔️", cls: "fx-ts", pip: "🌸" },
+    astrobot: { key: "fx-ab-boss", bosses: AB_BOSSES, t: AT, icon: "👾", cls: "fx-abboss", pip: "💙" }
+  };
+  // Une amélioration achetée ne sert que dans le thème où on l'a achetée
+  function has(id) { var s = SHOP[theme()]; return !!s && s.some(function (x) { return x.id === id; }) && owned(id); }
   var hunt = null;
   function huntOpen(i) {
-    var kills = load("fx-hunt", 0);
+    var H = HUNTS[theme()], T = H.t, BOSSES = H.bosses;
+    var kills = load(H.key, 0);
     if (i === undefined) i = Math.min(kills, BOSSES.length - 1);
     var B = i === "kos" ? KOS : BOSSES[i];
-    var zone = B.zone * (owned("rune") ? 1.4 : 1), vials = owned("fiole") ? 4 : 3;
-    hunt = { i: i, B: B, boss: B.hidden ? 5 : 3, maxBoss: B.hidden ? 5 : 3, hp: vials, maxHp: vials, dmg: owned("lame") ? 2 : 1, p: 0, dir: 1, zone: zone, zl: rnd(.1, .9 - zone), over: false, last: 0, raf: 0 };
-    panel.className = "fx-panel fx-ui fx-hunt" + (B.hidden ? " fx-kos" : "");
-    var step = nextInsightStep();
+    var zone = B.zone * (has("rune") ? 1.4 : 1), vials = has("fiole") ? 4 : 3;
+    hunt = { H: H, i: i, B: B, boss: B.hidden ? 5 : 3, maxBoss: B.hidden ? 5 : 3, hp: vials, maxHp: vials, dmg: has("lame") ? 2 : 1, p: 0, dir: 1, zone: zone, zl: rnd(.1, .9 - zone), over: false, last: 0, raf: 0 };
+    panel.className = "fx-panel fx-ui fx-hunt" + (H.cls ? " " + H.cls : "") + (B.hidden ? " fx-kos" : "");
+    var step = H.kos && nextInsightStep();
     panel.innerHTML = closeBtn() +
-      '<p class="fx-title">🩸 ' + L(HT.title) + "</p>" +
+      '<p class="fx-title">' + H.icon + " " + L(T.title) + "</p>" +
       '<p class="fx-foe">' + L(B.n) + '</p><p class="fx-foe-hp"></p>' +
-      (B.img ? '<figure class="hunt-portrait"><img src="' + B.img + '" alt="' + L(B.n) + '"><figcaption>Bloodborne © FromSoftware / Sony Interactive Entertainment</figcaption></figure>' : "") +
-      '<p class="fx-help">' + L(HT.help) + "</p>" +
+      (B.img ? '<figure class="hunt-portrait"><img src="' + B.img + '" alt="' + L(B.n) + '"><figcaption>' + H.credit + "</figcaption></figure>" : "") +
+      '<p class="fx-help">' + L(T.help) + "</p>" +
       '<div class="hunt-bar"><span class="hunt-zone"></span><span class="hunt-blade"></span></div>' +
-      '<button type="button" class="fx-action hunt-strike">' + L(HT.strike) + "</button>" +
+      '<button type="button" class="fx-action hunt-strike">' + L(T.strike) + "</button>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
-      '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(HT.count) + " : " + kills + " / " + BOSSES.length + '</span></div>' +
-      '<p class="fx-insight-line">👁️ ' + L(INSIGHT_NAME) + " : <b>" + insight() + "</b>" + (step ? " · " + L(HT.next7) + step.lv + " : " + L(step.n) : "") + "</p>" +
+      '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(T.count) + " : " + kills + " / " + BOSSES.length + '</span></div>' +
+      (H.kos ? '<p class="fx-insight-line">👁️ ' + L(INSIGHT_NAME) + " : <b>" + insight() + "</b>" + (step ? " · " + L(HT.next7) + step.lv + " : " + L(step.n) : "") + "</p>" : "") +
       '<button type="button" class="fx-next" hidden></button>' +
-      (insight() >= 7 && !B.hidden ? '<button type="button" class="fx-next fx-kos-btn">' + L(HT.kos) + "</button>" : "") + shopButton() +
+      (H.kos && insight() >= 7 && !B.hidden ? '<button type="button" class="fx-next fx-kos-btn">' + L(HT.kos) + "</button>" : "") +
+      (theme() === "astrobot" ? '<button type="button" class="fx-next fx-back">' + L(AT.back) + "</button>" : "") +
+      (SHOP[theme()] ? shopButton() : "") +
       (kills > 0 ? resetButton() : "");
     wireClose(); wireShop();
-    wireReset("fx-hunt", function () { cancelAnimationFrame(hunt.raf); huntOpen(0); });
+    var back = panel.querySelector(".fx-back");
+    if (back) back.addEventListener("click", function () { cancelAnimationFrame(hunt.raf); hunt = null; rescueOpen(); });
+    wireReset(H.key, function () { cancelAnimationFrame(hunt.raf); huntOpen(0); });
     var kb = panel.querySelector(".fx-kos-btn");
     if (kb) kb.addEventListener("click", function () { cancelAnimationFrame(hunt.raf); huntOpen("kos"); });
     panel.querySelector(".hunt-strike").addEventListener("click", huntStrike);
@@ -686,7 +790,7 @@
   function huntPaint() {
     if (!panel || !hunt) return;
     panel.querySelector(".fx-foe-hp").innerHTML = pips(Math.max(0, hunt.boss), hunt.maxBoss, '<i class="on"></i>', "<i></i>");
-    panel.querySelector(".fx-me").innerHTML = L(HT.vials) + " " + pips(hunt.hp, hunt.maxHp, "🩸", '<span class="off">🩸</span>');
+    panel.querySelector(".fx-me").innerHTML = L(hunt.H.t.vials) + " " + pips(hunt.hp, hunt.maxHp, hunt.H.pip || "🩸", '<span class="off">' + (hunt.H.pip || "🩸") + "</span>");
     var z = panel.querySelector(".hunt-zone");
     z.style.left = (hunt.zl * 100) + "%"; z.style.width = (hunt.zone * 100) + "%";
   }
@@ -703,6 +807,7 @@
   }
   function huntStrike() {
     if (!hunt || hunt.over) return;
+    var HT = hunt.H.t, BOSSES = hunt.H.bosses, KEY = hunt.H.key;
     var msg = panel.querySelector(".fx-msg");
     var inZone = hunt.p >= hunt.zl && hunt.p <= hunt.zl + hunt.zone;
     if (inZone) {
@@ -721,15 +826,15 @@
         huntNext(L(HT.retry), "kos");
       } else if (hunt.boss <= 0) {
         hunt.over = true;
-        var firstTime = load("fx-hunt", 0) < hunt.i + 1;
-        var kills = Math.max(load("fx-hunt", 0), hunt.i + 1);
-        save("fx-hunt", kills);
+        var firstTime = load(KEY, 0) < hunt.i + 1;
+        var kills = Math.max(load(KEY, 0), hunt.i + 1);
+        save(KEY, kills);
         addPoints(300 * (hunt.i + 1));
         snd("win");
         msg.innerHTML = '<span class="fx-big win">' + L(HT.win) + "</span>" + (kills >= BOSSES.length && hunt.i === BOSSES.length - 1 ? " " + L(HT.all) : "");
         panel.querySelector(".fx-count").textContent = L(HT.count) + " : " + kills + " / " + BOSSES.length;
         huntNext(hunt.i + 1 < BOSSES.length ? L(HT.next) : L(HT.retry), hunt.i + 1 < BOSSES.length ? hunt.i + 1 : hunt.i);
-        if (firstTime) gainInsight(1);   // première victoire contre ce boss
+        if (firstTime && hunt.H.kos) gainInsight(1);   // première victoire contre ce boss
       }
     } else {
       hunt.hp--; snd("miss"); shake();
@@ -778,25 +883,52 @@
     retry: { fr: "Réessayer", en: "Try again", es: "Reintentar" },
     count: { fr: "Dieux vaincus", en: "Gods defeated", es: "Dioses derrotados" }
   };
+  // God of War (le thème nordique) : de l'Étranger jusqu'à Odin
+  var NORSE = [
+    { n: { fr: "L’Étranger", en: "The Stranger", es: "El Extraño" }, hp: 4, time: 2.2 },
+    { n: { fr: "Magni et Modi", en: "Magni and Modi", es: "Magni y Modi" }, hp: 4, time: 2, pl: true },
+    { n: { fr: "Baldur", en: "Baldur", es: "Baldur" }, hp: 5, time: 1.8 },
+    { n: { fr: "Sigrun, reine des Valkyries", en: "Sigrun, Valkyrie Queen", es: "Sigrun, reina de las valquirias" }, hp: 5, time: 1.6 },
+    { n: { fr: "Heimdall", en: "Heimdall", es: "Heimdall" }, hp: 6, time: 1.4 },
+    { n: { fr: "Thor", en: "Thor", es: "Thor" }, hp: 6, time: 1.25 },
+    { n: { fr: "Odin", en: "Odin", es: "Odín" }, hp: 7, time: 1.1 }
+  ];
+  var NT = {
+    title: { fr: "Combat contre les Ases", en: "Fight the Aesir", es: "Combate contra los Æsir" },
+    help: GT.help, start: GT.start, hit: GT.hit, retry: GT.retry,
+    miss: { fr: "Trop lent… il riposte !", en: "Too slow… they strike back!", es: "Demasiado lento… ¡contraataca!" },
+    wrong: { fr: "Mauvais bouton… il riposte !", en: "Wrong button… they strike back!", es: "Botón equivocado… ¡contraataca!" },
+    win: { fr: "est vaincu !", en: "is defeated!", es: "ha sido derrotado!" },
+    winPl: { fr: "sont vaincus !", en: "are defeated!", es: "han sido derrotados!" },
+    zeus: { fr: "Odin est vaincu. Les Neuf Royaumes sont libres !", en: "Odin is defeated. The Nine Realms are free!", es: "Odín ha sido derrotado. ¡Los Nueve Reinos son libres!" },
+    dead: { fr: "Kratos est tombé… « Ne sois pas désolé. Sois meilleur. »", en: "Kratos has fallen… “Don’t be sorry. Be better.”", es: "Kratos ha caído… «No lo sientas. Sé mejor.»" },
+    next: { fr: "Boss suivant ›", en: "Next boss ›", es: "Siguiente jefe ›" },
+    count: { fr: "Boss vaincus", en: "Bosses defeated", es: "Jefes derrotados" }
+  };
+  var FIGHTS = {
+    gow3: { key: "fx-gods", bosses: GODS, t: GT, icon: "⚡" },
+    ragnarok: { key: "fx-norse", bosses: NORSE, t: NT, icon: "🪓", cls: "fx-norse" }
+  };
   var fight = null;
   function fightOpen(i) {
-    var won = load("fx-gods", 0);
+    var F = FIGHTS[theme()], GT = F.t, GODS = F.bosses;
+    var won = load(F.key, 0);
     if (i === undefined) i = Math.min(won, GODS.length - 1);
     var G = GODS[i];
-    var hearts = owned("toison") ? 4 : 3;
-    fight = { i: i, hp: G.hp, kr: hearts, maxKr: hearts, dmg: owned("arc") ? 2 : 1, time: G.time + (owned("bottes") ? .45 : 0), want: null, t0: 0, raf: 0, over: false, started: false };
-    panel.className = "fx-panel fx-ui fx-gods";
+    var hearts = has("toison") ? 4 : 3;
+    fight = { F: F, i: i, hp: G.hp, kr: hearts, maxKr: hearts, dmg: has("arc") ? 2 : 1, time: G.time + (has("bottes") ? .45 : 0), want: null, t0: 0, raf: 0, over: false, started: false };
+    panel.className = "fx-panel fx-ui fx-gods" + (F.cls ? " " + F.cls : "");
     panel.innerHTML = closeBtn() +
-      '<p class="fx-title">⚡ ' + L(GT.title) + "</p>" +
+      '<p class="fx-title">' + F.icon + " " + L(GT.title) + "</p>" +
       '<p class="fx-foe">' + L(G.n) + '</p><div class="gods-hp"><span></span></div>' +
       '<p class="fx-help">' + L(GT.help) + "</p>" +
       '<div class="gods-prompt"><span class="gods-sym">⚔</span></div><div class="gods-time"><span></span></div>' +
       '<div class="gods-pad">' + SYMS.map(function (s) { return '<button type="button" class="gods-key k-' + s.k + '" data-k="' + s.k + '">' + s.g + "</button>"; }).join("") + "</div>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
       '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(GT.count) + " : " + won + " / " + GODS.length + "</span></div>" +
-      '<button type="button" class="fx-next">' + L(GT.start) + "</button>" + shopButton() + (won > 0 ? resetButton() : "");
+      '<button type="button" class="fx-next">' + L(GT.start) + "</button>" + (SHOP[theme()] ? shopButton() : "") + (won > 0 ? resetButton() : "");
     wireClose(); wireShop();
-    wireReset("fx-gods", function () { cancelAnimationFrame(fight.raf); fightOpen(0); });
+    wireReset(F.key, function () { cancelAnimationFrame(fight.raf); fightOpen(0); });
     panel.querySelectorAll(".gods-key").forEach(function (b) { b.addEventListener("click", function () { fightPress(b.dataset.k, b); }); });
     panel.querySelector(".fx-next").onclick = function () { this.hidden = true; fight.started = true; fightPrompt(); };
     fightPaint();
@@ -804,7 +936,7 @@
   }
   function fightPaint() {
     if (!panel || !fight) return;
-    panel.querySelector(".gods-hp span").style.width = (Math.max(0, fight.hp) / GODS[fight.i].hp * 100) + "%";
+    panel.querySelector(".gods-hp span").style.width = (Math.max(0, fight.hp) / fight.F.bosses[fight.i].hp * 100) + "%";
     panel.querySelector(".fx-me").innerHTML = "Kratos " + pips(fight.kr, fight.maxKr, "❤️", '<span class="off">❤️</span>');
   }
   function fightPrompt() {
@@ -819,11 +951,12 @@
       if (!fight || fight.over || !panel) return;
       var left = 1 - (now - fight.t0) / (fight.time * 1000);
       panel.querySelector(".gods-time span").style.width = Math.max(0, left * 100) + "%";
-      if (left <= 0) { fightMiss(GT.miss); return; }
+      if (left <= 0) { fightMiss(fight.F.t.miss); return; }
       fight.raf = requestAnimationFrame(tick);
     })(fight.t0);
   }
   function fightPress(k, btn) {
+    var GT = fight && fight.F.t, GODS = fight && fight.F.bosses;
     if (!fight || !fight.started || fight.over || !fight.want) return;
     cancelAnimationFrame(fight.raf);
     // le symbole est « consommé » : les clics en trop avant le symbole suivant sont ignorés
@@ -836,12 +969,12 @@
       fightPaint();
       if (fight.hp <= 0) {
         fight.over = true;
-        var won = Math.max(load("fx-gods", 0), fight.i + 1);
-        save("fx-gods", won);
+        var won = Math.max(load(fight.F.key, 0), fight.i + 1);
+        save(fight.F.key, won);
         addPoints(150 * (fight.i + 1));
         snd("win");
         var last = fight.i === GODS.length - 1;
-        msg.innerHTML = '<span class="fx-big win">' + (last ? L(GT.zeus) : L(GODS[fight.i].n) + " " + L(GT.win)) + "</span>";
+        msg.innerHTML = '<span class="fx-big win">' + (last ? L(GT.zeus) : L(GODS[fight.i].n) + " " + L(GODS[fight.i].pl ? GT.winPl : GT.win)) + "</span>";
         panel.querySelector(".fx-count").textContent = L(GT.count) + " : " + won + " / " + GODS.length;
         fightNext(last ? L(GT.retry) : L(GT.next), last ? fight.i : fight.i + 1);
         return;
@@ -859,8 +992,8 @@
     fightPaint();
     if (fight.kr <= 0) {
       fight.over = true;
-      msg.innerHTML = '<span class="fx-big dead">' + L(GT.dead) + "</span>";
-      fightNext(L(GT.retry), fight.i);
+      msg.innerHTML = '<span class="fx-big dead">' + L(fight.F.t.dead) + "</span>";
+      fightNext(L(fight.F.t.retry), fight.i);
       return;
     }
     setTimeout(fightPrompt, 600);
@@ -900,24 +1033,77 @@
     count: { fr: "Boss vaincus", en: "Bosses defeated", es: "Jefes derrotados" },
     phase: { fr: "Le boss entre dans sa seconde phase !", en: "The boss enters its second phase!", es: "¡El jefe entra en su segunda fase!" }
   };
+  // Lies of P : de la parade d'Elysion à la Marionnette sans nom
+  var LP_BOSSES = [
+    { n: { fr: "Le Maître de la parade", en: "Parade Master", es: "El Maestro del Desfile" }, hp: 4, time: 1.5 },
+    { n: { fr: "Le Gardien mis au rebut", en: "Scrapped Watchman", es: "El Vigilante Desechado" }, hp: 5, time: 1.4 },
+    { n: { fr: "Fuoco, la Flamme du roi", en: "King’s Flame, Fuoco", es: "Fuoco, la Llama del Rey" }, hp: 5, time: 1.3 },
+    { n: { fr: "L’Archevêque déchu Andreus", en: "Fallen Archbishop Andreus", es: "El Arzobispo Caído Andreus" }, hp: 6, time: 1.2 },
+    { n: { fr: "L’Aînée de la Confrérie du Lapin noir", en: "Eldest of the Black Rabbit Brotherhood", es: "La Mayor de la Hermandad del Conejo Negro" }, hp: 6, time: 1.1 },
+    { n: { fr: "Laxasia la Complète", en: "Laxasia the Complete", es: "Laxasia la Completa" }, hp: 7, time: 1 },
+    { n: { fr: "Simon Manus", en: "Simon Manus", es: "Simon Manus" }, hp: 8, time: .92 },
+    { n: { fr: "La Marionnette sans nom", en: "Nameless Puppet", es: "La Marioneta sin Nombre" }, hp: 9, time: .85 }
+  ];
+  var LT = {
+    title: { fr: "Les marionnettes de Krat", en: "The puppets of Krat", es: "Las marionetas de Krat" },
+    help: { fr: "Garde parfaite (bouton ou barre d’espace) quand l’anneau touche le cercle : le coup se brise, puis riposte !", en: "Perfect guard (button or space bar) when the ring touches the circle: the blow breaks, then strike back!", es: "Guardia perfecta (botón o barra espaciadora) cuando el anillo toque el círculo: ¡el golpe se rompe y contraatacas!" },
+    start: { fr: "⚔ Affronter", en: "⚔ Face", es: "⚔ Enfrentar" },
+    roll: { fr: "Garde parfaite", en: "Perfect guard", es: "Guardia perfecta" },
+    hit: { fr: "Garde parfaite ! Riposte !", en: "Perfect guard! Riposte!", es: "¡Guardia perfecta! ¡Contraataque!" },
+    early: { fr: "Trop tôt… le coup passe ta garde !", en: "Too early… the blow breaks through!", es: "Demasiado pronto… ¡el golpe atraviesa tu guardia!" },
+    late: { fr: "Trop tard… le coup t’atteint !", en: "Too late… the blow hits you!", es: "Demasiado tarde… ¡el golpe te alcanza!" },
+    win: { fr: "ENNEMI VAINCU", en: "ENEMY DEFEATED", es: "ENEMIGO DERROTADO" },
+    last: { fr: "La Marionnette sans nom est tombée. Tu es devenu un vrai garçon ?", en: "The Nameless Puppet has fallen. Have you become a real boy?", es: "La Marioneta sin Nombre ha caído. ¿Te has convertido en un niño de verdad?" },
+    dead: { fr: "TU T’ES BRISÉ", en: "YOU BROKE", es: "TE HAS ROTO" },
+    next: DT.next, retry: DT.retry, count: DT.count, phase: DT.phase
+  };
+  // Marvel's Spider-Man : les Sinistres Six et ceux d'avant
+  var SM_BOSSES = [
+    { n: { fr: "Le Caïd", en: "Kingpin", es: "Kingpin" }, hp: 4, time: 1.55 },
+    { n: { fr: "Shocker", en: "Shocker", es: "Shocker" }, hp: 5, time: 1.4 },
+    { n: { fr: "Electro et le Vautour", en: "Electro and Vulture", es: "Electro y el Buitre" }, hp: 5, time: 1.3 },
+    { n: { fr: "Le Rhino et le Scorpion", en: "Rhino and Scorpion", es: "Rhino y Escorpión" }, hp: 6, time: 1.2 },
+    { n: { fr: "Mister Negative", en: "Mister Negative", es: "Mister Negativo" }, hp: 7, time: 1.05 },
+    { n: { fr: "Docteur Octopus", en: "Doctor Octopus", es: "Doctor Octopus" }, hp: 8, time: .92 }
+  ];
+  var MT = {
+    title: { fr: "Les super-vilains de New York", en: "New York’s super villains", es: "Los supervillanos de Nueva York" },
+    help: { fr: "Ton sens d’araignée picote : esquive (bouton ou barre d’espace) quand l’anneau touche le cercle, puis contre-attaque !", en: "Your Spider-Sense is tingling: dodge (button or space bar) when the ring touches the circle, then strike back!", es: "Tu sentido arácnido te avisa: esquiva (botón o barra espaciadora) cuando el anillo toque el círculo, ¡y contraataca!" },
+    start: { fr: "🕸 Y aller", en: "🕸 Go", es: "🕸 Vamos" },
+    roll: { fr: "Esquiver", en: "Dodge", es: "Esquivar" },
+    hit: { fr: "Esquive parfaite ! Toile dans la figure !", en: "Perfect dodge! Web to the face!", es: "¡Esquiva perfecta! ¡Telaraña en la cara!" },
+    early: { fr: "Trop tôt… il t’a eu !", en: "Too early… got you!", es: "Demasiado pronto… ¡te ha dado!" },
+    late: { fr: "Trop tard… il t’a eu !", en: "Too late… got you!", es: "Demasiado tarde… ¡te ha dado!" },
+    win: { fr: "VILAIN À L’OMBRE !", en: "VILLAIN WEBBED UP!", es: "¡VILLANO ATRAPADO!" },
+    last: { fr: "Docteur Octopus est arrêté. New York est sauvée !", en: "Doctor Octopus is stopped. New York is saved!", es: "El Doctor Octopus ha sido detenido. ¡Nueva York está a salvo!" },
+    dead: { fr: "K.O. … Peter se relève toujours", en: "K.O. … Peter always gets back up", es: "K.O. … Peter siempre se levanta" },
+    next: { fr: "Vilain suivant ›", en: "Next villain ›", es: "Siguiente villano ›" },
+    retry: DT.retry, count: { fr: "Vilains arrêtés", en: "Villains stopped", es: "Villanos detenidos" }, phase: { fr: "Il passe à la vitesse supérieure !", en: "They step it up!", es: "¡Sube la intensidad!" }
+  };
+  var DUELS = {
+    ds3: { key: "fx-ds3", bosses: LORDS, t: DT, icon: "⚔", heal: { n: "Estus", g: "🧪" } },
+    liesofp: { key: "fx-liesofp", bosses: LP_BOSSES, t: LT, icon: "🎭", cls: "fx-lp", heal: { n: { fr: "Cellule Pulse", en: "Pulse Cell", es: "Célula Pulso" }, g: "🔋" } },
+    spiderman: { key: "fx-spiderman", bosses: SM_BOSSES, t: MT, icon: "🕷", cls: "fx-sm", heal: { n: { fr: "Santé", en: "Health", es: "Salud" }, g: "❤️" } }
+  };
   var ds = null;
   function dsOpen(i) {
-    var won = load("fx-ds3", 0);
+    var D = DUELS[theme()], DT = D.t, LORDS = D.bosses;
+    var won = load(D.key, 0);
     if (i === undefined) i = Math.min(won, LORDS.length - 1);
-    var B = LORDS[i], flasks = owned("estus") ? 4 : 3;
-    ds = { i: i, hp: B.hp, es: flasks, maxEs: flasks, dmg: owned("cendre") ? 2 : 1, win: owned("anneau") ? .16 : .1, time: B.time, phase2: false, s: 3, raf: 0, on: false, over: false, started: false };
-    panel.className = "fx-panel fx-ui fx-ds3";
+    var B = LORDS[i], flasks = has("estus") ? 4 : 3;
+    ds = { D: D, i: i, hp: B.hp, es: flasks, maxEs: flasks, dmg: has("cendre") ? 2 : 1, win: has("anneau") ? .16 : .1, time: B.time, phase2: false, s: 3, raf: 0, on: false, over: false, started: false };
+    panel.className = "fx-panel fx-ui fx-ds3" + (D.cls ? " " + D.cls : "");
     panel.innerHTML = closeBtn() +
-      '<p class="fx-title">⚔ ' + L(DT.title) + "</p>" +
+      '<p class="fx-title">' + D.icon + " " + L(DT.title) + "</p>" +
       '<p class="fx-foe">' + L(B.n) + '</p><div class="gods-hp ds-hp"><span></span></div>' +
       '<p class="fx-help">' + L(DT.help) + "</p>" +
       '<div class="ds-arena"><span class="ds-target"></span><span class="ds-ring"></span></div>' +
       '<button type="button" class="ds-roll">' + L(DT.roll) + "</button>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
       '<div class="fx-foot"><span class="fx-me"></span><span class="fx-count">' + L(DT.count) + " : " + won + " / " + LORDS.length + "</span></div>" +
-      '<button type="button" class="fx-next">' + L(DT.start) + "</button>" + shopButton() + (won > 0 ? resetButton() : "");
+      '<button type="button" class="fx-next">' + L(DT.start) + "</button>" + (SHOP[theme()] ? shopButton() : "") + (won > 0 ? resetButton() : "");
     wireClose(); wireShop();
-    wireReset("fx-ds3", function () { cancelAnimationFrame(ds.raf); dsOpen(0); });
+    wireReset(D.key, function () { cancelAnimationFrame(ds.raf); dsOpen(0); });
     panel.querySelector(".ds-roll").addEventListener("click", dsRoll);
     panel.querySelector(".fx-next").onclick = function () { this.hidden = true; ds.started = true; dsAttack(); };
     dsPaint();
@@ -925,8 +1111,9 @@
   }
   function dsPaint() {
     if (!panel || !ds) return;
-    panel.querySelector(".ds-hp span").style.width = (Math.max(0, ds.hp) / LORDS[ds.i].hp * 100) + "%";
-    panel.querySelector(".fx-me").innerHTML = L({ fr: "Estus ", en: "Estus ", es: "Estus " }) + pips(ds.es, ds.maxEs, "🧪", '<span class="off">🧪</span>');
+    panel.querySelector(".ds-hp span").style.width = (Math.max(0, ds.hp) / ds.D.bosses[ds.i].hp * 100) + "%";
+    var h = ds.D.heal;
+    panel.querySelector(".fx-me").innerHTML = L(h.n) + " " + pips(ds.es, ds.maxEs, h.g, '<span class="off">' + h.g + "</span>");
   }
   // Chaque attaque a sa propre vitesse ; à partir du 2e boss, certaines sont retardées
   // (l'anneau s'arrête un instant puis repart plus vite), comme les coups piégeux des boss
@@ -947,12 +1134,13 @@
       } else prog += dt / dur;
       ds.s = 3 - 2.4 * Math.min(1, prog);
       ring.style.transform = "translate(-50%, -50%) scale(" + ds.s.toFixed(3) + ")";
-      if (ds.s <= 1 - ds.win - .02) { dsHurt(DT.late); return; }
+      if (ds.s <= 1 - ds.win - .02) { dsHurt(ds.D.t.late); return; }
       ds.raf = requestAnimationFrame(tick);
     })(last);
   }
   function dsRoll() {
     if (!ds || !ds.started || ds.over || !ds.on) return;
+    var DT = ds.D.t, LORDS = ds.D.bosses;
     var s = ds.s;
     ds.on = false; cancelAnimationFrame(ds.raf);
     var msg = panel.querySelector(".fx-msg");
@@ -965,8 +1153,8 @@
       dsPaint();
       if (ds.hp <= 0) {
         ds.over = true;
-        var won = Math.max(load("fx-ds3", 0), ds.i + 1);
-        save("fx-ds3", won);
+        var won = Math.max(load(ds.D.key, 0), ds.i + 1);
+        save(ds.D.key, won);
         addPoints(400 * (ds.i + 1));
         snd("win");
         var last = ds.i === LORDS.length - 1;
@@ -995,8 +1183,8 @@
     dsPaint();
     if (ds.es <= 0) {
       ds.over = true;
-      msg.innerHTML = '<span class="fx-big dead">' + L(DT.dead) + "</span>";
-      dsNext(L(DT.retry), ds.i);
+      msg.innerHTML = '<span class="fx-big dead">' + L(ds.D.t.dead) + "</span>";
+      dsNext(L(ds.D.t.retry), ds.i);
       return;
     }
     setTimeout(dsAttack, 800);
@@ -1280,10 +1468,12 @@
       '<div class="rs-time"><span></span></div><div class="rs-grid">' + holes + "</div>" +
       '<p class="fx-msg" role="status" aria-live="polite"></p>' +
       '<div class="fx-foot"><span class="rs-score">' + L(RS.score) + " : 0</span><span class=\"rs-best\">" + L(RS.best) + " : " + best + "</span></div>" +
-      '<button type="button" class="fx-next">' + L(RS.start) + "</button>" + shopButton();
+      '<button type="button" class="fx-next">' + L(RS.start) + "</button>" +
+      '<button type="button" class="fx-next fx-boss-btn">' + L(AT.open) + "</button>" + shopButton();
     wireClose(); wireShop();
+    panel.querySelector(".fx-boss-btn").addEventListener("click", function () { if (gameStop) gameStop(); huntOpen(); });
     panel.querySelectorAll(".rs-hole").forEach(function (h) { h.addEventListener("click", function () { rescueHit(h); }); });
-    panel.querySelector(".fx-next").onclick = function () { this.hidden = true; rescueStart(); };
+    panel.querySelector(".fx-next").onclick = function () { this.hidden = true; panel.querySelector(".fx-boss-btn").hidden = true; rescueStart(); };
     gameStop = function () { if (rescue) cancelAnimationFrame(rescue.raf); rescue = null; };
   }
   function rescueStart() {
@@ -1353,7 +1543,9 @@
     panel.querySelector(".rs-best").textContent = L(RS.best) + " : " + Math.max(best, rescue.score);
     var b = panel.querySelector(".fx-next");
     b.textContent = L(RS.again); b.hidden = false;
-    b.onclick = function () { this.hidden = true; rescueStart(); };
+    var bb = panel.querySelector(".fx-boss-btn");
+    bb.hidden = false;
+    b.onclick = function () { this.hidden = true; bb.hidden = true; rescueStart(); };
   }
 
   // =====================================================================
@@ -1450,6 +1642,9 @@
   }
 
   var GAMES = { lunesang: { open: function () { huntOpen(); } }, gow3: { open: function () { fightOpen(); } }, slime: { open: ranchOpen }, astrobot: { open: rescueOpen }, ds3: { open: function () { dsOpen(); } } };
+  GAMES.bloodborne = GAMES.tsushima = GAMES.lunesang;
+  GAMES.ragnarok = GAMES.gow3;
+  GAMES.liesofp = GAMES.spiderman = GAMES.ds3;
 
   // =====================================================================
   // Clics sur la page : explosion de particules ; orbes rouges pour God of War III
@@ -1536,6 +1731,8 @@
     if (now === was) return;
     var fxNow = FX.indexOf(now) > -1, fxWas = FX.indexOf(was) > -1;
     if (fxWas) { stopCanvas(); showQuotes(false); showUi(false); stopSlimes(); showInsight(false); showBeast(false); stopAstro(); endShown = false; }
+    if (BOSS_ONLY.indexOf(was) > -1) showUi(false);
+    if (BOSS_ONLY.indexOf(now) > -1) showUi(true);
     if (QUOTE_ONLY.indexOf(was) > -1) showQuotes(false);
     if (QUOTE_ONLY.indexOf(now) > -1) showQuotes(true);
     if (fxNow) {
@@ -1552,7 +1749,7 @@
   new MutationObserver(update).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
   new MutationObserver(function () {
     paintQuote();
-    if (!isFx()) return; paintCounter(); paintMute();
+    if (!isFx() && BOSS_ONLY.indexOf(theme()) < 0) return; paintCounter(); paintMute();
     if (theme() === "lunesang") showInsight(true);
     if (gameBtn) { gameBtn.title = L(GAME_NAME[theme()]); gameBtn.setAttribute("aria-label", gameBtn.title); }
     if (panel) openPanel();
