@@ -303,7 +303,29 @@
     { a: { fr: "Charles Dickens, Un chant de Noël", en: "Charles Dickens, A Christmas Carol", es: "Charles Dickens, Cuento de Navidad" }, fr: "J’honorerai Noël dans mon cœur, et j’essaierai de le garder toute l’année.", en: "I will honour Christmas in my heart, and try to keep it all the year.", es: "Honraré la Navidad en mi corazón y trataré de conservarla todo el año." },
     { a: "Clement Clarke Moore", fr: "Joyeux Noël à tous, et à tous une bonne nuit !", en: "Happy Christmas to all, and to all a good night!", es: "¡Feliz Navidad a todos, y a todos buenas noches!" }
   ];
-  var QUOTE_ONLY = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel"];   // thèmes secrets avec seulement des citations
+  QUOTES.tsushima = [
+    { a: "Miyamoto Musashi", fr: "Aujourd’hui, c’est la victoire sur ce que tu étais hier.", en: "Today is victory over yourself of yesterday.", es: "Hoy es la victoria sobre quien eras ayer." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Tsushima est une vraie île, entre le Japon et la Corée.", en: "Tsushima is a real island, between Japan and Korea.", es: "Tsushima es una isla real, entre Japón y Corea." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le jeu s’inspire de la première invasion mongole du Japon, en 1274.", en: "The game is inspired by the first Mongol invasion of Japan, in 1274.", es: "El juego se inspira en la primera invasión mongola de Japón, en 1274." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le mode Kurosawa passe le jeu en noir et blanc, comme les films d’Akira Kurosawa.", en: "Kurosawa Mode turns the game black and white, like Akira Kurosawa’s films.", es: "El modo Kurosawa pone el juego en blanco y negro, como las películas de Akira Kurosawa." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Pas de flèche à l’écran : c’est le vent qui guide Jin vers sa destination.", en: "No arrow on screen: the wind guides Jin to where he is going.", es: "Sin flecha en pantalla: el viento guía a Jin hacia su destino." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Ghost of Tsushima est sorti en 2020, développé par Sucker Punch Productions.", en: "Ghost of Tsushima came out in 2020, made by Sucker Punch Productions.", es: "Ghost of Tsushima salió en 2020, desarrollado por Sucker Punch Productions." }
+  ];
+  QUOTES.liesofp = [
+    { a: { fr: "Carlo Collodi, Pinocchio", en: "Carlo Collodi, Pinocchio", es: "Carlo Collodi, Pinocho" }, fr: "Les mensonges se découvrent tout de suite : il y a ceux qui ont les jambes courtes, et ceux qui ont le nez long.", en: "Lies are found out at once: some have short legs, and some have long noses.", es: "Las mentiras se descubren enseguida: unas tienen las piernas cortas y otras la nariz larga." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Lies of P s’inspire des Aventures de Pinocchio, le livre de Carlo Collodi publié en 1883.", en: "Lies of P is inspired by The Adventures of Pinocchio, Carlo Collodi’s book from 1883.", es: "Lies of P se inspira en Las aventuras de Pinocho, el libro de Carlo Collodi de 1883." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "La ville de Krat ressemble à une ville européenne de la Belle Époque, vers 1900.", en: "The city of Krat looks like a European city of the Belle Époque, around 1900.", es: "La ciudad de Krat parece una ciudad europea de la Belle Époque, hacia 1900." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le jeu est sorti en 2023, créé par le studio sud-coréen Round8.", en: "The game came out in 2023, made by the South Korean studio Round8.", es: "El juego salió en 2023, creado por el estudio surcoreano Round8." },
+    { a: { fr: "Conseil", en: "Tip", es: "Consejo" }, fr: "Mentir ou dire la vérité : chaque réponse de P change la fin de l’histoire.", en: "Lie or tell the truth: every answer P gives changes the ending.", es: "Mentir o decir la verdad: cada respuesta de P cambia el final." }
+  ];
+  QUOTES.spiderman = [
+    { a: { fr: "Oncle Ben", en: "Uncle Ben", es: "Tío Ben" }, fr: "Un grand pouvoir implique de grandes responsabilités.", en: "With great power comes great responsibility.", es: "Un gran poder conlleva una gran responsabilidad." },
+    { a: "Stan Lee", fr: "Excelsior !", en: "Excelsior!", es: "¡Excelsior!" },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Spider-Man est apparu pour la première fois en 1962, créé par Stan Lee et Steve Ditko.", en: "Spider-Man first appeared in 1962, created by Stan Lee and Steve Ditko.", es: "Spider-Man apareció por primera vez en 1962, creado por Stan Lee y Steve Ditko." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Marvel’s Spider-Man est sorti en 2018, développé par Insomniac Games.", en: "Marvel’s Spider-Man came out in 2018, made by Insomniac Games.", es: "Marvel’s Spider-Man salió en 2018, desarrollado por Insomniac Games." },
+    { a: { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" }, fr: "Le sens d’araignée prévient Peter d’un danger juste avant qu’il arrive.", en: "Spider-Sense warns Peter of danger just before it happens.", es: "El sentido arácnido avisa a Peter del peligro justo antes de que ocurra." }
+  ];
+  var QUOTE_ONLY = ["bloodborne", "astro", "ragnarok", "echecs", "halloween", "noel", "tsushima", "liesofp", "spiderman"];   // thèmes secrets sans effets sur toute la page, mais avec des citations
   // La citation garde la hauteur de la plus longue déjà affichée : la page ne bouge plus quand elle change
   // (sinon un menu déroulant ouvert plus bas, comme « Voiture » du simulateur, se refermait tout seul)
   function holdHeight(q) {
