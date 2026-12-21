@@ -2621,6 +2621,13 @@ html[data-theme="lunesang"] .ls-crow { pointer-events: auto; cursor: crosshair; 
 }
 .stat-value.elo-hint:hover::after, .stat-value.elo-hint:focus-visible::after { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .stat-value.elo-hint { animation: none; text-decoration: underline dotted; } }
+/* Au téléphone, pas de survol : la bulle reste affichée à droite du score */
+@media (hover: none) {
+  .stat-value.elo-hint { width: max-content; align-self: flex-start; }
+  .stat-value.elo-hint::after { left: calc(100% + 10px); bottom: auto; top: 50%; transform: translateY(-50%); opacity: 1; white-space: normal; width: max-content; max-width: 120px;
+    animation: elo-bob 2.8s ease-in-out infinite; }
+}
+@keyframes elo-bob { 0%, 100% { transform: translateY(-50%); } 50% { transform: translate(4px, -50%); } }
 
 /* Citations des thèmes (effets.js) : couleurs par défaut, celles du thème */
 .fx-quote { color: inherit; border-left-color: var(--accent); }
