@@ -2964,6 +2964,23 @@ html[data-theme="magnat"] .ep-board { --sq-l: #f0e3cc; --sq-d: #b8683f; --sq-b: 
 a.genre { text-decoration: none; cursor: pointer; transition: background .15s, transform .1s; }
 a.genre:hover { background: var(--chip-hover); transform: translateY(-1px); text-decoration: underline; }
 .ep-puzzle[hidden] { display: none; }
+
+/* Une partie d'échecs à côté du puzzle : seulement si le thème Premium est débloqué, dans tous les thèmes */
+.ep-toggles { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.ep-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.ep-row .ep-puzzle { flex: 1 1 300px; min-width: 0; }
+.ep-game-toggle { display: none; }
+html.has-premium .ep-game-toggle { display: inline-block; }
+html:not(.has-premium) #ep-game { display: none !important; }
+.eg-opts { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+.eg-opts select { font: inherit; font-size: .82rem; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+.eg-btns { display: inline-flex; gap: 6px; }
+.ep-next:disabled { opacity: .45; cursor: default; }
+.ep-sq.dot::after { content: ""; width: 28%; height: 28%; border-radius: 50%; background: rgba(0,0,0,.28); position: absolute; }
+.ep-sq.cap { box-shadow: inset 0 0 0 3px rgba(0,0,0,.4); }
+.ep-sq.last:not(.sel) { box-shadow: inset 0 0 0 100px rgba(255,214,10,.32); }
+.ep-sq.chk { box-shadow: inset 0 0 14px 4px rgba(220,30,30,.85); }
+.ep-sq { position: relative; }
 .ep-toggle { margin-top: 14px; padding: 8px 14px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; border-radius: 10px;
   background: var(--card); color: var(--accent); border: 2px solid var(--accent); transition: background .15s, transform .1s; }
 .ep-toggle:hover { background: var(--chip-bg); transform: translateY(-1px); }

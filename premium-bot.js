@@ -296,5 +296,5 @@
   new MutationObserver(function () { showCard(isPremium()); }).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
   new MutationObserver(function () { paintCard(); draw(); }).observe(html, { attributes: true, attributeFilter: ["lang"] });
   showCard(isPremium());
-  window.premiumBot = { startPos: startPos, legal: legal, play: play, inCheck: inCheck };   // pour les tests
+  window.premiumBot = { startPos: startPos, legal: legal, play: play, inCheck: inCheck, botMove: botMove, kingSq: kingSq, own: own };   // pour les tests
 })();

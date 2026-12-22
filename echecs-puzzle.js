@@ -75,7 +75,8 @@
   var toggle = document.createElement("button");
   toggle.type = "button"; toggle.className = "ep-toggle";
   toggle.setAttribute("aria-controls", "ep-puzzle");
-  box.parentNode.insertBefore(toggle, box);
+  var holder = document.getElementById("ep-toggles");
+  if (holder) holder.appendChild(toggle); else box.parentNode.insertBefore(toggle, box);
   function paintToggle() { toggle.textContent = L(box.hidden ? BTN.show : BTN.hide); toggle.setAttribute("aria-expanded", box.hidden ? "false" : "true"); }
   toggle.addEventListener("click", function () { box.hidden = !box.hidden; paintToggle(); });
   box.hidden = true;
