@@ -2926,18 +2926,34 @@ html[data-theme="astrobot"] .card:hover { transform: translateY(-3px); box-shado
 .ep-puzzle { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); max-width: 380px; }
 .ep-title { margin: 0 0 2px; font-weight: 800; color: var(--heading); }
 .ep-sub { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
-.ep-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; border: 3px solid color-mix(in srgb, var(--accent) 60%, #000); border-radius: 4px; overflow: hidden; }
+.ep-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; border: 3px solid var(--sq-b, color-mix(in srgb, var(--accent) 60%, #000)); border-radius: 4px; overflow: hidden; }
 .ep-board.shake { animation: pz-shake .4s; }
 .ep-sq { padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; font: inherit; }
 /* L'échiquier prend les couleurs du thème : cases claires teintées, cases foncées dans la couleur d'accent */
-.ep-sq.light { background: color-mix(in srgb, var(--accent) 18%, #fff); }
-.ep-sq.dark { background: color-mix(in srgb, var(--accent) 80%, #fff); }
+.ep-sq.light { background: var(--sq-l, color-mix(in srgb, var(--accent) 18%, #fff)); }
+.ep-sq.dark { background: var(--sq-d, color-mix(in srgb, var(--accent) 80%, #fff)); }
 .ep-sq:hover { box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
 .ep-sq.sel { box-shadow: inset 0 0 0 3px var(--heading), inset 0 0 0 5px #fff; }
 .ep-sq.mate { background: #f6e27a; }
 .ep-piece { font-size: clamp(20px, 6vw, 30px); line-height: 1; }
 .ep-piece.w { color: #fffdf2; text-shadow: 0 0 2px #1d1d1d, 0 1px 0 #1d1d1d, 0 0 1px #1d1d1d; }
-.ep-piece.b { color: #1d1d1d; text-shadow: 0 0 2px rgba(255,255,255,.55); }
+.ep-piece.b { color: #1d1d1d; text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 4px rgba(255,255,255,.55); }
+
+/* Échiquier du puzzle : les thèmes rouges avaient tous des cases rose pâle, chacun a maintenant ses propres couleurs */
+html[data-theme="carnet"] .ep-board { --sq-l: #faf5e6; --sq-d: #a8bfdc; --sq-b: #6f86a8; }
+html[data-theme="lego"] .ep-board { --sq-l: #fcd34a; --sq-d: #2a66c9; --sq-b: #b3170f; }
+html[data-theme="eclipse"] .ep-board { --sq-l: #6a6a72; --sq-d: #2a2a30; --sq-b: #e0162b; }
+html[data-theme="noel"] .ep-board { --sq-l: #f6f2ea; --sq-d: #2f7d4a; --sq-b: #c8102e; }
+html[data-theme="bloodborne"] .ep-board { --sq-l: #bfae98; --sq-d: #5a3a3d; --sq-b: #a3141b; }
+html[data-theme="ragnarok"] .ep-board { --sq-l: #d3dbe0; --sq-d: #566a7a; --sq-b: #a3161d; }
+html[data-theme="lunesang"] .ep-board { --sq-l: #d9dde6; --sq-d: #6a4a63; --sq-b: #b3121f; }
+html[data-theme="gow3"] .ep-board { --sq-l: #e3d6bc; --sq-d: #9a6a3e; --sq-b: #b3121f; }
+html[data-theme="ninjago"] .ep-board { --sq-l: #ebe3d0; --sq-d: #3f4f5f; --sq-b: #d62828; }
+html[data-theme="tsushima"] .ep-board { --sq-l: #eee5d1; --sq-d: #6a6e6c; --sq-b: #b3261e; }
+html[data-theme="spiderman"] .ep-board { --sq-l: #d4e3f6; --sq-d: #2c5db5; --sq-b: #c8202e; }
+html[data-theme="yotei"] .ep-board { --sq-l: #e8eff5; --sq-d: #667b90; --sq-b: #a3262a; }
+html[data-theme="miles"] .ep-board { --sq-l: #dfe6ef; --sq-d: #3d4252; --sq-b: #e0182d; }
+html[data-theme="magnat"] .ep-board { --sq-l: #f0e3cc; --sq-d: #b8683f; --sq-b: #7a3a22; }
 .ep-msg { min-height: 1.4em; margin: 8px 0 4px; font-size: .88rem; font-weight: 700; }
 .ep-msg.ok { color: #2e9e5b; }
 .ep-msg.ko { color: #c0392b; }
